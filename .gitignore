@@ -2,6 +2,8 @@ Makefile.coq
 Makefile.coq.conf
 Makefile.bb33
 Makefile.bb33.conf
+Makefile.bb25
+Makefile.bb25.conf
 *.vo
 *.vos
 *.vok

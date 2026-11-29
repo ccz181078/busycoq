@@ -19,6 +19,15 @@ BB33_HOLDOUT_VFILES := BB33_400.v BB33_494.v BB33_543.v CTL3x3v1.v CTLCert3x3.v 
 	RWLAcc_3x3.v RWLAcc3x3Haltv1.v Enumerate33Reduction.v Enumerate33Certificates.v \
 	BB33HoldoutPairs.v Enumerate33Holdouts.v
 
+BB25_HOLDOUT_VFILES := BC_2x5.v BEC_2x5.v BMO3.v BTC_2x5.v Bouncer2x5v1.v CEC_2x5.v \
+	CTL2x5v1.v CTLCert2x5.v FAR2x5v1.v Fractal2x5v3.v Fractal_2x5.v Fractalv2_2x5.v \
+	Ind2x5v1.v Ind2x5v2.v LA2x5Halts.v LA2x5Haltsv2.v LA2x5_4.v LongAcc2x5v1.v \
+	Loop4ExpList_2x5.v Loop4Mono_2x5.v Loop4_2x5.v RRBA2x5Haltv1.v RRBA2x5v1.v \
+	RRBA2x5v2.v RWLAcc2x5.v RWLAcc2x5Haltv1.v SOBC_2x5.v SOC2x5v1.v SOC2x5v2.v \
+	SOCSS_2x5.v SOMDC2x5v1.v SOMDC2x5v2.v SRec_2x5.v Sk17_2x5.v TC2x5v1.v \
+	UBRRBA2x5Haltv1.v _1RB0LB2LA4LB3LA_2LAHHH3RA4RB2RB.v \
+	Enumerate25Reduction.v Enumerate25Certificates.v Enumerate25Holdouts.v
+
 all: check #verify skelet1
 
 Makefile.coq: Makefile $(ALLVFILES)
@@ -34,12 +43,18 @@ Makefile.bb33: Makefile $(ALLVFILES) $(BB33_HOLDOUT_VFILES)
 bb33-holdouts: Makefile.bb33
 	$(MAKE) -f Makefile.bb33 Enumerate33Holdouts.vo
 
+# Likewise for BB(2,5), which also replays long halting computations.
+Makefile.bb25: Makefile $(ALLVFILES) $(BB25_HOLDOUT_VFILES)
+	coq_makefile $(COQMFFLAGS) -o $@ $(ALLVFILES) $(BB25_HOLDOUT_VFILES)
+
+bb25-holdouts: Makefile.bb25
+	$(MAKE) -f Makefile.bb25 Enumerate25Holdouts.vo
+
 %.vo: %.v Makefile.coq
 
 clean::
-	if [ -e Makefile.bb33 ]; then $(MAKE) -f Makefile.bb33 cleanall; \
-	elif [ -e Makefile.coq ]; then $(MAKE) -f Makefile.coq cleanall; fi
-	$(RM) $(wildcard Makefile.coq Makefile.coq.conf Makefile.bb33 Makefile.bb33.conf) extraction.ml extraction.mli skelet1.mli skelet1.ml *.cmi *.cmx *.o verify skelet1 decider Inductive.mli Inductive.ml
+	for f in $(wildcard Makefile.coq Makefile.bb33 Makefile.bb25); do $(MAKE) -f $$f cleanall || exit; done
+	$(RM) $(wildcard Makefile.coq Makefile.coq.conf Makefile.bb33 Makefile.bb33.conf Makefile.bb25 Makefile.bb25.conf) extraction.ml extraction.mli skelet1.mli skelet1.ml *.cmi *.cmx *.o verify skelet1 decider Inductive.mli Inductive.ml
 
 #verify: extraction.mli extraction.ml main.ml
 #	ocamlopt.opt -o $@ $^
@@ -55,4 +70,4 @@ decider:
 
 -include Makefile.coq
 
-.PHONY: build clean decider bb33-holdouts
+.PHONY: build clean decider bb33-holdouts bb25-holdouts
