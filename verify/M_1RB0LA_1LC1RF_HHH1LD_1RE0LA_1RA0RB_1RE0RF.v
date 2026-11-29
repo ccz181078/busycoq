@@ -1,4 +1,6 @@
-(* 1RB0LA_1LC1RF_---1LD_1RE0LA_1RA0RB_1RE0RF never halts. *)
+(** PR #110: two blank-tape entries into the same column closure.
+    The second machine uses the same transition graph in different state
+    coordinates, but its blank-tape startup reaches a different era. *)
 
 From Coq Require Import Bool List Lists.Streams PeanoNat Lia ZifyNat QArith Lqa ZArith String.
 From BusyCoq Require Import Individual62.
@@ -7,10 +9,9 @@ Import ListNotations.
 Set Default Goal Selector "!".
 Ltac Zify.zify_convert_to_euclidean_division_equations_flag ::= constr:(true).
 
-Definition tm : TM := TM_from_str "1RB0LA_1LC1RF_---1LD_1RE0LA_1RA0RB_1RE0RF".
+Definition tm := Eval compute in (TM_from_str "1RB0LA_1LC1RF_---1LD_1RE0LA_1RA0RB_1RE0RF").
 Arguments tm _ : simpl never.
 
-Notation tm_core := tm (only parsing).
 Local Notation rat := QArith_base.Q.
 
 Close Scope sym_scope.
@@ -41,23 +42,23 @@ Definition hF (l r : side) : Q * tape := l {{F}}> r.
 Definition hA (l r : side) : Q * tape := l <{{A}} r.
 
 Lemma ptrans {c1 c2 c3 : Q * tape} :
-  c1 -[ tm_core ]->+ c2 -> c2 -[ tm_core ]->+ c3 -> c1 -[ tm_core ]->+ c3.
+  c1 -[ tm ]->+ c2 -> c2 -[ tm ]->+ c3 -> c1 -[ tm ]->+ c3.
 Proof. apply progress_trans. Qed.
 
 Lemma ps_trans {c1 c2 c3 : Q * tape} :
-  c1 -[ tm_core ]->+ c2 -> c2 -[ tm_core ]->* c3 -> c1 -[ tm_core ]->+ c3.
+  c1 -[ tm ]->+ c2 -> c2 -[ tm ]->* c3 -> c1 -[ tm ]->+ c3.
 Proof. apply progress_evstep_trans. Qed.
 
 Lemma sp_trans {c1 c2 c3 : Q * tape} :
-  c1 -[ tm_core ]->* c2 -> c2 -[ tm_core ]->+ c3 -> c1 -[ tm_core ]->+ c3.
+  c1 -[ tm ]->* c2 -> c2 -[ tm ]->+ c3 -> c1 -[ tm ]->+ c3.
 Proof. apply evstep_progress_trans. Qed.
 
 Lemma etrans {c1 c2 c3 : Q * tape} :
-  c1 -[ tm_core ]->* c2 -> c2 -[ tm_core ]->* c3 -> c1 -[ tm_core ]->* c3.
+  c1 -[ tm ]->* c2 -> c2 -[ tm ]->* c3 -> c1 -[ tm ]->* c3.
 Proof. apply evstep_trans. Qed.
 
 Lemma pev {c1 c2 : Q * tape} :
-  c1 -[ tm_core ]->+ c2 -> c1 -[ tm_core ]->* c2.
+  c1 -[ tm ]->+ c2 -> c1 -[ tm ]->* c2.
 Proof. apply progress_evstep. Qed.
 
 Lemma zero_cons_0inf : S0 >> 0inf = 0inf.
@@ -91,55 +92,55 @@ Ltac run_micro :=
   repeat (try solve [fast_finish]; fast_step).
 
 Lemma micro_R1 (l r : side) :
-  hF l (wE *> r) -[ tm_core ]->+ hF (l00 *> l) r.
+  hF l (wE *> r) -[ tm ]->+ hF (l00 *> l) r.
 Proof. run_micro. Qed.
 
 Lemma micro_R2 (l r : side) :
-  hF l (w1 *> r) -[ tm_core ]->+ hF (l101 *> l) r.
+  hF l (w1 *> r) -[ tm ]->+ hF (l101 *> l) r.
 Proof. run_micro. Qed.
 
 Lemma micro_R3 (l r : side) :
-  hF l (w3 *> r) -[ tm_core ]->+ hF (l1111 *> l) r.
+  hF l (w3 *> r) -[ tm ]->+ hF (l1111 *> l) r.
 Proof. run_micro. Qed.
 
 Lemma micro_R4 (l r : side) :
-  hF l (w2 *> r) -[ tm_core ]->+ hA l (w3 *> r).
+  hF l (w2 *> r) -[ tm ]->+ hA l (w3 *> r).
 Proof. run_micro. Qed.
 
 Lemma micro_R5 (l r : side) :
-  hF l (w4 *> (S0 >> r)) -[ tm_core ]->+ hA l (w0 *> r).
+  hF l (w4 *> (S0 >> r)) -[ tm ]->+ hA l (w0 *> r).
 Proof. run_micro. Qed.
 
 Lemma micro_R5_fuse (l r : side) :
-  hF l (w4 *> wE *> r) -[ tm_core ]->+ hA l (w5 *> r).
+  hF l (w4 *> wE *> r) -[ tm ]->+ hA l (w5 *> r).
 Proof. run_micro. Qed.
 
 Lemma micro_R6 (l r : side) :
-  hF l (w0 *> r) -[ tm_core ]->+ hA l (w2 *> r).
+  hF l (w0 *> r) -[ tm ]->+ hA l (w2 *> r).
 Proof. run_micro. Qed.
 
 Lemma micro_R7 (l r : side) :
-  hA (l101 *> l) r -[ tm_core ]->+ hA l (w1 *> r).
+  hA (l101 *> l) r -[ tm ]->+ hA l (w1 *> r).
 Proof. run_micro. Qed.
 
 Lemma micro_R8 (l r : side) :
-  hA (l1111 *> l) r -[ tm_core ]->+ hA l (w0 *> r).
+  hA (l1111 *> l) r -[ tm ]->+ hA l (w0 *> r).
 Proof. run_micro. Qed.
 
 Lemma micro_R9 (l r : side) :
-  hA (l00 *> l) (S0 >> r) -[ tm_core ]->+ hF (l101 *> l) r.
+  hA (l00 *> l) (S0 >> r) -[ tm ]->+ hF (l101 *> l) r.
 Proof. run_micro. Qed.
 
 Lemma micro_R10 (r : side) :
-  hA 0inf (S0 >> r) -[ tm_core ]->+ hF (l101 *> 0inf) r.
+  hA 0inf (S0 >> r) -[ tm ]->+ hF (l101 *> 0inf) r.
 Proof. run_micro. Qed.
 
 Lemma micro_5_fwd (l r : side) :
-  hF l (w5 *> r) -[ tm_core ]->+ hF (l01111 *> l) r.
+  hF l (w5 *> r) -[ tm ]->+ hF (l01111 *> l) r.
 Proof. run_micro. Qed.
 
 Lemma micro_5_ret (l r : side) :
-  hA (l01111 *> l) (S0 >> r) -[ tm_core ]->+ hA l (w0 *> wE *> r).
+  hA (l01111 *> l) (S0 >> r) -[ tm ]->+ hA l (w0 *> wE *> r).
 Proof. run_micro. Qed.
 
 Inductive Ev : Type :=
@@ -148,7 +149,7 @@ Inductive Ev : Type :=
 
 Definition StepEv (e : Ev) (r r' : side) : Prop :=
   match e with
-  | EvB => forall l : side, hF l r -[ tm_core ]->+ hA l r'
+  | EvB => forall l : side, hF l r -[ tm ]->+ hA l r'
   | EvS => r = S0 >> r'
   end.
 
@@ -322,7 +323,7 @@ Proof.
 Qed.
 
 Lemma sweep_R2 (n : nat) (l r : side) :
-  hF l (w1 ^^ n *> r) -[ tm_core ]->* hF (l101 ^^ n *> l) r.
+  hF l (w1 ^^ n *> r) -[ tm ]->* hF (l101 ^^ n *> l) r.
 Proof.
   revert l.
   induction n as [| n IH]; intro l.
@@ -336,7 +337,7 @@ Proof.
 Qed.
 
 Lemma sweep_R7 (n : nat) (l r : side) :
-  hA (l101 ^^ n *> l) r -[ tm_core ]->* hA l (w1 ^^ n *> r).
+  hA (l101 ^^ n *> l) r -[ tm ]->* hA l (w1 ^^ n *> r).
 Proof.
   revert r.
   induction n as [| n IH]; intro r.
@@ -351,7 +352,7 @@ Qed.
 
 Lemma launch_era (k k' : nat) (t : side) :
   k = k' + 1 ->
-  hA 0inf (w1 ^^ k *> t) -[ tm_core ]->+
+  hA 0inf (w1 ^^ k *> t) -[ tm ]->+
     hF (l101 ^^ k' *> l00 *> l101 ^^ 1 *> 0inf) t.
 Proof.
   intros ->.
@@ -365,7 +366,7 @@ Qed.
 
 Lemma bounce_advance (a a' b b' : nat) (t : side) :
   b = b' + 1 -> a' = a + 1 ->
-  hA (l101 ^^ b *> l00 *> l101 ^^ a *> 0inf) t -[ tm_core ]->+
+  hA (l101 ^^ b *> l00 *> l101 ^^ a *> 0inf) t -[ tm ]->+
     hF (l101 ^^ b' *> l00 *> l101 ^^ a' *> 0inf) t.
 Proof.
   intros -> ->.
@@ -380,7 +381,7 @@ Proof.
 Qed.
 
 Lemma loop_3b_one (a b : nat) {r r' : side} (hB : StepEv EvB r r') :
-  hA (l101 ^^ (b + 3) *> l00 *> l101 ^^ a *> 0inf) (w0 *> w1 *> r) -[ tm_core ]->+
+  hA (l101 ^^ (b + 3) *> l00 *> l101 ^^ a *> 0inf) (w0 *> w1 *> r) -[ tm ]->+
     hA (l101 ^^ b *> l00 *> l101 ^^ (a + 3) *> 0inf) (w0 *> w1 *> r').
 Proof.
   pose proof (bounce_advance a (a + 1) (b + 3) (b + 2) (w0 *> w1 *> r) ltac:(lia) ltac:(lia)) as s1.
@@ -394,7 +395,7 @@ Qed.
 
 Lemma loop_3b (m a b : nat) {r r' : side}
     (hBs : RunEv (repB m) r r') :
-  hA (l101 ^^ (b + 3 * m) *> l00 *> l101 ^^ a *> 0inf) (w0 *> w1 *> r) -[ tm_core ]->*
+  hA (l101 ^^ (b + 3 * m) *> l00 *> l101 ^^ a *> 0inf) (w0 *> w1 *> r) -[ tm ]->*
     hA (l101 ^^ b *> l00 *> l101 ^^ (a + 3 * m) *> 0inf) (w0 *> w1 *> r').
 Proof.
   revert a r hBs.
@@ -414,7 +415,7 @@ Qed.
 
 Lemma finish_b0 (a a' : nat) (r : side) :
   a' = a + 1 ->
-  hA (l00 *> l101 ^^ a *> 0inf) (w0 *> w1 *> r) -[ tm_core ]->+
+  hA (l00 *> l101 ^^ a *> 0inf) (w0 *> w1 *> r) -[ tm ]->+
     hA 0inf (w1 ^^ a' *> w2 *> wE *> r).
 Proof.
   intros ->.
@@ -428,7 +429,7 @@ Qed.
 
 Lemma finish_b2 (a a' : nat) (r : side) :
   a' = a + 3 ->
-  hA (l101 ^^ 2 *> l00 *> l101 ^^ a *> 0inf) (w0 *> w1 *> r) -[ tm_core ]->+
+  hA (l101 ^^ 2 *> l00 *> l101 ^^ a *> 0inf) (w0 *> w1 *> r) -[ tm ]->+
     hA 0inf (w1 ^^ a' *> w0 *> wE *> r).
 Proof.
   intros ->.
@@ -451,7 +452,7 @@ Definition eraEvents (k : nat) : list Ev := [EvB; EvS] ++ repB (k / 3).
 
 Lemma era_step (k : nat) (hk : 3 <= k) {r r' : side}
     (hev : RunEv (eraEvents k) r r') :
-  eraCfg k r -[ tm_core ]->+ eraCfg (k + 1) r'.
+  eraCfg k r -[ tm ]->+ eraCfg (k + 1) r'.
 Proof.
   set (m := k / 3 - 1).
   assert (hm : k / 3 = S m) by (unfold m; lia).
@@ -2772,94 +2773,114 @@ Proof.
         exact (runEv_append hrun_pref hrun_suff).
 Qed.
 
-(* ========================================================================== *)
-(* Section 8: Era Stream Construction & Final Non-Halting Proof               *)
-(* ========================================================================== *)
-
-Fixpoint eraStream (N : nat) : list Ev :=
+(* Share the finite era stream, its translation into gaps, and the
+   end-potential induction. Only the interpretation at the initial right
+   tape differs: the blank tape versus one w2 token. *)
+Fixpoint eraStream (k N : nat) : list Ev :=
   match N with
   | 0 => []
-  | S N' => eraStream N' ++ eraEvents (6 + N')
+  | S N' => eraStream k N' ++ eraEvents (k + N')
   end.
 
-Fixpoint gapSeq (N : nat) : list nat :=
+Fixpoint tailSeq (k N : nat) : list nat :=
   match N with
-  | 0 => [1]
-  | S N' => gapSeq N' ++ [(6 + N') / 3 + 1]
+  | 0 => []
+  | S N' => tailSeq k N' ++ [(k + N') / 3 + 1]
   end.
 
-Lemma eraStream_eq_gapsEv (N : nat) :
-  eraStream N ++ [EvB; EvS] = gapsEv (gapSeq N).
+Lemma eraStream_eq_gapsEv (k N : nat) :
+  eraStream k N ++ [EvB; EvS] = gapsEv (1 :: tailSeq k N).
 Proof.
   induction N as [| N IH]; [reflexivity |].
-  cbn [eraStream gapSeq].
-  rewrite gapsEv_append. cbn [gapsEv List.app]. rewrite app_nil_r.
-  rewrite <- IH. unfold eraEvents, gapEv.
+  cbn [eraStream].
+  change (1 :: tailSeq k (S N)) with ((1 :: tailSeq k N) ++ [(k + N) / 3 + 1]).
+  rewrite gapsEv_append, <- IH.
+  change (gapsEv [(k + N) / 3 + 1]) with (gapEv ((k + N) / 3 + 1) ++ []).
+  rewrite app_nil_r.
+  unfold eraEvents, gapEv.
   rewrite repB_add. cbn [repB].
   repeat rewrite <- app_assoc; cbn [List.app]; reflexivity.
 Qed.
 
-Lemma gapSeq_allPos (N : nat) : forall x, In x (gapSeq N) -> 1 <= x.
+Lemma tailSeq_allPos (k N : nat) : forall x, In x (tailSeq k N) -> 1 <= x.
 Proof.
   induction N as [| N IH]; intros x hx.
-  - cbn [gapSeq In] in hx. destruct hx as [<- | []]; lia.
-  - cbn [gapSeq] in hx. apply in_app_iff in hx.
+  - inversion hx.
+  - cbn [tailSeq] in hx. apply in_app_iff in hx.
     destruct hx as [hx | [<- | []]]; [exact (IH x hx) | lia].
 Qed.
 
-Lemma gapSeq_good_and_endP (N : nat) :
-  Good (gapSeq N) /\ (2 * endP 0%Q (gapSeq N) <= 3 * Q_of_nat ((6 + N) / 3 + 1))%Q.
+Lemma tailSeq_good (k N : nat) (p : rat)
+    (hbase : (2 * p <= 3 * Q_of_nat (k / 3 + 1))%Q) :
+  AdjGoodFrom p (tailSeq k N) /\
+  (2 * endP p (tailSeq k N) <= 3 * Q_of_nat ((k + N) / 3 + 1))%Q.
 Proof.
   induction N as [| N [hgN hendN]].
-  - unfold Good; cbn; unfold nextP.
-    split; [split; [qlra | exact I] | qlra].
-  - set (x := (6 + N) / 3 + 1). fold x in hendN.
-    assert (hstep_ag : AdjGoodFrom (endP 0%Q (gapSeq N)) [x]).
+  - cbn [tailSeq endP AdjGoodFrom]. rewrite Nat.add_0_r. exact (conj I hbase).
+  - set (x := (k + N) / 3 + 1). fold x in hendN.
+    assert (hstep_ag : AdjGoodFrom (endP p (tailSeq k N)) [x]).
     { cbn [AdjGoodFrom]. split; [qlra | exact I]. }
     pose proof (adjGood_append hgN hstep_ag) as hgood_succ.
-    assert (hmono : x <= (6 + S N) / 3 + 1) by (unfold x; lia).
-    pose proof (Q_of_nat_le x ((6 + S N) / 3 + 1) hmono) as hmonoQ.
-    cbn [gapSeq]; fold x. split; [exact hgood_succ |].
+    assert (hmono : x <= (k + S N) / 3 + 1) by (unfold x; lia).
+    pose proof (Q_of_nat_le x ((k + S N) / 3 + 1) hmono) as hmonoQ.
+    cbn [tailSeq]; fold x. split; [exact hgood_succ |].
     rewrite endP_append. cbn [endP]; unfold nextP. qlra.
 Qed.
 
-Lemma eraStream_runs (N : nat) : exists r', RunEv (eraStream N) 0inf r'.
+Lemma eraStream_blank (N : nat) : exists r', RunEv (eraStream 6 N) 0inf r'.
 Proof.
-  pose proof (proj1 (gapSeq_good_and_endP N)) as hg.
-  pose proof (isSafeZero_of_allPos (gapSeq_allPos N)) as hs.
-  destruct (main_stream (List.length (gapSeq N)) (sum_list (gapSeq N)) (gapSeq N) 0
+  set (gs := 1 :: tailSeq 6 N).
+  assert (hg : Good gs).
+  { unfold gs, Good. cbn [AdjGoodFrom].
+    split; [qlra |].
+    apply (proj1 (tailSeq_good 6 N (nextP 0 1) ltac:(vm_compute; discriminate))). }
+  assert (hs : isSafeZero gs = true).
+  { apply isSafeZero_of_allPos. intros x [<- | hx]; [lia | exact (tailSeq_allPos 6 N x hx)]. }
+  destruct (main_stream (List.length gs) (sum_list gs) gs 0
     (Nat.le_refl _) ltac:(lia) hg hs) as [r_end hrun].
   cbn [repB] in hrun; rewrite app_nil_r in hrun.
-  rewrite <- (eraStream_eq_gapsEv N) in hrun.
+  unfold gs in hrun. rewrite <- eraStream_eq_gapsEv in hrun.
   destruct (runEv_prefix hrun) as [r' [hr' _]].
   exists r'. exact hr'.
 Qed.
 
-Lemma multi_era_reach (N : nat) {r r' : side}
-    (h : RunEv (eraStream N) r r') :
-  exists M, N <= M /\ eraCfg 6 r -[ tm_core ]->> M / eraCfg (6 + N) r'.
+Lemma multi_era_reach (k N : nat) (hk : 3 <= k) {r r' : side}
+    (h : RunEv (eraStream k N) r r') :
+  exists M, N <= M /\ eraCfg k r -[ tm ]->> M / eraCfg (k + N) r'.
 Proof.
   revert r' h.
   induction N as [| N IH]; intros r' h.
   - inversion h; subst. exists 0. split; [lia |].
-    replace (6 + 0) with 6 by lia. constructor.
+    rewrite Nat.add_0_r. constructor.
   - cbn [eraStream] in h.
     destruct (runEv_prefix h) as [r_mid [hpre hlast]].
     destruct (IH r_mid hpre) as [M1 [hM1 hms1]].
-    pose proof (era_step (6 + N) ltac:(lia) hlast) as hp2.
+    pose proof (era_step (k + N) ltac:(lia) hlast) as hp2.
     destruct (progress_multistep _ _ _ hp2) as [d hms2].
     exists (M1 + S d). split; [lia |].
-    replace (6 + S N) with ((6 + N) + 1) by lia.
+    replace (k + S N) with ((k + N) + 1) by lia.
     exact (multistep_trans _ _ _ _ _ _ hms1 hms2).
+Qed.
+
+(* Transport the realized runs, not the blank-tape initial state. *)
+Lemma entry_nonhalt (tm' : TM) (embed : Q * tape -> Q * tape)
+    (transport : forall n c c', c -[ tm ]->> n / c' ->
+                               embed c -[ tm' ]->> n / embed c')
+    (k : nat) (hk : 3 <= k) (r : side)
+    (entry : c0 -[ tm' ]->* embed (eraCfg k r))
+    (runs : forall N, exists r', RunEv (eraStream k N) r r') :
+  ~ halts tm' c0.
+Proof.
+  eapply multistep_nonhalt; [exact entry |].
+  intros [n Hhalt].
+  destruct (runs (S n)) as [r' hr'].
+  destruct (multi_era_reach k (S n) hk hr') as [M [hM hms]].
+  exact (exceeds_halt tm' _ _ M n Hhalt ltac:(lia) (transport M _ _ hms)).
 Qed.
 
 Theorem nonhalt : ~ halts tm c0.
 Proof.
-  eapply multistep_nonhalt.
+  apply (entry_nonhalt tm (fun c => c) (fun _ _ _ h => h) 6 ltac:(lia) 0inf).
   - exact init_reaches_era6.
-  - intros [k Hhalt].
-    destruct (eraStream_runs (S k)) as [r' hr'].
-    destruct (multi_era_reach (S k) hr') as [M [hM hms]].
-    change (eraCfg 6 0inf) with (hA 0inf (w1 ^^ 6 *> w0 *> wE *> 0inf)) in hms.
-    exact (exceeds_halt tm _ _ M k Hhalt ltac:(lia) hms).
+  - exact eraStream_blank.
 Qed.
