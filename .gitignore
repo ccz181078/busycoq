@@ -1,5 +1,7 @@
 Makefile.coq
 Makefile.coq.conf
+Makefile.bb33
+Makefile.bb33.conf
 *.vo
 *.vos
 *.vok
