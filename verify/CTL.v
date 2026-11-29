@@ -2299,15 +2299,46 @@ Proof.
   inverts H0; eauto.
 Qed.
 
+(* Eliminate [Ins_WF] by matching on the instruction, so its hidden type
+   is obtained by pattern matching instead of dependent-pair injection. *)
+Local Definition ins_view (i : Ins) (P' : Event -> Prop) : Prop :=
+  match i with
+  | ins_1 x => P' x
+  | @ins_all T p f =>
+      exists ls : list T, (forall x, p x -> In x ls) /\
+        (forall x, In x (List.map f ls) -> P' x)
+  | @ins_all' T p f =>
+      exists (ls : list T) gs rs gs',
+        (forall x, p x -> In x ls) /\
+        ins_all'_rec f ls gs = Some (rs,gs') /\ (forall x, In x rs -> P' x)
+  end.
+
+Local Lemma inspect_ins_wf i P P' : Ins_WF i P P' -> ins_view i P'.
+Proof. intros H; destruct H; cbn; eauto 10. Qed.
+
+Local Lemma ins_mono i P P' : Ins_WF i P P' -> forall e, P e -> P' e.
+Proof. intros H; destruct H; cbn; eauto. Qed.
+
+Ltac peel_ins H :=
+  let Hmono := fresh "Hmono" in pose proof (ins_mono _ _ _ H) as Hmono;
+  let v := fresh "_view" in pose proof (inspect_ins_wf _ _ _ H) as v;
+  cbn [ins_view] in v; clear H;
+  let Hls := fresh "Hls" in let Hres := fresh "Hres" in let Hins := fresh "Hins" in
+  lazymatch type of v with
+  | ex (fun (xs:list ?T) => ex _) =>
+      destruct v as (?ls & ?gs & ?res & ?gs' & Hls & Hres & Hins)
+  | ex (fun (xs:list ?T) => _) => destruct v as (?ls & Hls & Hins)
+  | _ => rename v into Hins
+  end.
+
 Ltac inv :=
-repeat
-match goal with
-| [H: Ins_WF _ _ _ |- _] => inverts H
-| [H: Inss_WF _ _ _ |- _] => inverts H
-end;
-match goal with
-| [H: Closed' _ _ |- _] => inverts H
-end.
+  repeat match goal with
+  | [H: Ins_WF _ _ _ |- _] => peel_ins H
+  | [H: Inss_WF _ _ _ |- _] => inverts H
+  end;
+  match goal with
+  | [H: Closed' _ _ |- _] => inverts H
+  end.
 
 Ltac rw1 HIns P :=
 repeat
@@ -2890,38 +2921,12 @@ Lemma ins_all'_c_spec{T}(ls:list T) f gs p x dt gs0:
   EventSet.hmap_WF x ->
   Ins_WF (ins_all' p f) (Px' x) (Px' (batch_ins x dt)).
 Proof.
-  unfold ins_all'_c.
-  intros H H0 HWF.
-  gen p gs gs0 dt.
-  induction ls; cbn[ins_all'_rec]; intros.
-  - inverts H0.
-    cbn[batch_ins].
-    econstructor.
-    + apply H.
-    + reflexivity.
-    + cbn[In]; tauto.
-    + tauto.
-  - pose proof H0 as H0'.
-    unfold if_Some in H0.
-    destruct (ins_all'_rec f ls gs) as [[res' gs']|] eqn:E.
-    2: congruence.
-    pose proof E as E'.
-    destruct (f a gs') as [[res'0 gs'0]|] eqn:E0.
-    2: congruence.
-    inverts H0.
-    eapply (IHls (fun x1 => In x1 ls) (fun x y => y)) in E.
-    inverts E.
-    econstructor.
-    + apply H.
-    + cbn[ins_all'_rec].
-      rewrite E'.
-      apply H0'.
-    + intros.
-      apply Px'_batch_ins; tauto.
-    + intros.
-      apply Px'_batch_ins; tauto.
-  Unshelve.
-  apply gs0.
+  intros Hls Hres Hwf.
+  eapply Ins_all'_WF with (ls:=ls) (gs:=gs) (res:=dt) (gs':=gs0).
+  - exact Hls.
+  - exact Hres.
+  - intros; eapply Px'_batch_ins; eauto.
+  - intros; eapply Px'_batch_ins; eauto.
 Qed.
 
 Lemma batch_ins_trans x ls ls0 :
