@@ -11,8 +11,7 @@ Open Scope nat_scope.
 
 Set Default Goal Selector "!".
 
-Definition tm := Eval compute in
-  (TM_from_str "1RB0RA_0RC0LD_1LA1RF_1LE1LD_1LB1RE_---1RA").
+Definition tm := Eval compute in (TM_from_str "1RB0RA_0RC0LD_1LA1RF_1LE1LD_1LB1RE_---1RA").
 
 Definition config := (Q * tape)%type.
 
@@ -1829,6 +1828,11 @@ Qed.
 (* Section 6: Blank-tape entry & top-level `nonhalt`                         *)
 (* ========================================================================= *)
 
+
+(* The root proof is independent of the blank-tape entry. *)
+Lemma root_nonhalt (c : config) (H : RootInv c) : ~ halts tm c.
+Proof. exact (decreasing_halt_budget RootInv root_advances c H). Qed.
+
 Lemma entry_h23 : c0 -->+ Bev 0 [] 4 [].
 Proof.
   unfold c0, tape0, q0, s0, Bev, encL, encS.
@@ -1844,6 +1848,6 @@ Lemma nonhalt : ~ halts tm c0.
 Proof.
   eapply multistep_nonhalt.
   - exact (pev entry).
-  - eapply (decreasing_halt_budget RootInv root_advances).
+  - apply root_nonhalt.
     exact (root_of_5 validL_nil).
 Qed.
