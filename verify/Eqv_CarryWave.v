@@ -3,44 +3,44 @@ Require Import Lia List PeanoNat.
 Import ListNotations.
 Require Import String.
 
-(** * Three holdouts that halt iff one carry-wave map gets stuck
+(** * Two holdouts that halt iff one carry-wave map gets stuck
 
     tm1 = 1RB1RA_1LC0RC_1RE0LD_0RE0LF_1RA---_1RB1LF   (bbchallenge 141118)
     tm2 = 1RB1RC_1LC0LE_1RD1RC_1LB0RA_---0LF_1RD1LF   (bbchallenge 41157)
-    tm3 = 1RB0LD_1LC1RD_0LE1LA_0RB1RD_---0LF_1RA1LF   (bbchallenge 141594)
 
-    All three are BB(6) holdouts.  Their tables are several transitions apart,
+    Both are BB(6) holdouts.  Their tables are several transitions apart,
     even up to renaming states, so no table-level reduction links them.  They
-    are linked through one map [next] on lists of digits:
+    write the same tapes, and are linked through one map [next] on lists of
+    digits:
 
-        halts tmK c0 <-> iter_halts next [26; 13; 9; 6]      (K = 1, 2, 3)
+        halts tmK c0 <-> iter_halts next [26; 13; 9; 6]      (K = 1, 2)
 
-    and so [eqv12], [eqv13]: the three machines halt together.  Neither of the
-    three is decided; this turns three open holdouts into one question.
+    and so [eqv12]: the two machines halt together.  Neither is decided; this
+    turns two open holdouts into one question.  (Eqv_CarryWave3.v adds a third
+    machine with the same map.)
 
     The tape.  Digits are blocks of 1s, each followed by one 0; lists of digits
-    are written nearest the head first.  At a cycle start ([S1], [S2], [P3])
-    the four lowest digits are 14 7 6 4, at the right end of the tape.  A cycle
-    adds 48 to the next digit [x] and starts a carry wave of value [a = x+61]
-    on it ([W1], [W2], [W3]).  The wave walks left, one digit per pass:
+    are written nearest the head first.  At a cycle start ([S1], [S2]) the four
+    lowest digits are 14 7 6 4, at the right end of the tape.  A cycle adds 48
+    to the next digit [x] and starts a carry wave of value [a = x+61] on it
+    ([W1], [W2]).  The wave walks left, one digit per pass, zigzagging inside
+    the digit:
 
     - odd [a = 2j+3] on a digit [y]: the digit [j+2] stays behind and the wave
-      goes on with value [y+j+1] (tm1, tm2: zigzags inside the digit; tm3: a
-      gap of two 0s moves left and halves the block, which holds [a+1] 1s);
+      goes on with value [y+j+1];
     - even [a = 2j+2] on a digit [y]: the digit becomes [j+4], its left
-      neighbour [y+j+1], and the head runs back right to the next cycle start;
-    - at the left end of the tape [y = 0]; there [a = 1] halts all three.
+      neighbour [y+j+1], and the head runs back right to the next cycle start
+      (tm1 in state D, tm2 in state C);
+    - at the left end of the tape [y = 0]; there [a = 1] halts both.
 
     [wave], [waveL] and [next] are this map ([waveL] with explicit fuel; the
     fuel is never used up, see [waveL_fuel]).  The step rules of each machine
     are proved for all values of their parameters by [execute] and
-    [execute_with_shift_rule]; the zigzags, rounds and sweeps by induction.
+    [execute_with_shift_rule]; the zigzags and sweeps by induction.
     [wave_sim] composes them for any machine that has the five rules of the
     section [Sim]; [halts_iff] from [TM.v] finishes each machine.
 
-    Lean versions: holdouts/<machine>/lean/Wave.lean ([halts_iff]) for tm1 and
-    tm2, and holdouts/1RB0LD_1LC1RD_0LE1LA_0RB1RD_---0LF_1RA1LF/lean/SameOrbit.lean
-    ([halts_iff_iter]) for tm3, in
+    Lean versions: holdouts/<machine>/lean/Wave.lean ([halts_iff]) in
     https://github.com/fractal-geometry-explorer/busy-beaver-explorer. *)
 
 Module CarryWave.
@@ -48,15 +48,12 @@ Module CarryWave.
 Open Scope string.
 Definition tm1 := Eval compute in (TM_from_str "1RB1RA_1LC0RC_1RE0LD_0RE0LF_1RA---_1RB1LF").
 Definition tm2 := Eval compute in (TM_from_str "1RB1RC_1LC0LE_1RD1RC_1LB0RA_---0LF_1RD1LF").
-Definition tm3 := Eval compute in (TM_from_str "1RB0LD_1LC1RD_0LE1LA_0RB1RD_---0LF_1RA1LF").
 Close Scope string.
 Open Scope list.
 Notation "c -1->+ c'" := (c -[ tm1 ]->+ c') (at level 40).
 Notation "c -1->* c'" := (c -[ tm1 ]->* c') (at level 40).
 Notation "c -2->+ c'" := (c -[ tm2 ]->+ c') (at level 40).
 Notation "c -2->* c'" := (c -[ tm2 ]->* c') (at level 40).
-Notation "c -3->+ c'" := (c -[ tm3 ]->+ c') (at level 40).
-Notation "c -3->* c'" := (c -[ tm3 ]->* c') (at level 40).
 
 (** * The carry-wave map *)
 
@@ -584,153 +581,11 @@ Proof.
   apply (sim_halts_iff tm2 S2 W2 t2_cyc (fun j y rs ps _ => t2_odd j y rs ps) t2_even t2_nil t2_one t2_start).
 Qed.
 
-(** * tm3 = 1RB0LD_1LC1RD_0LE1LA_0RB1RD_---0LF_1RA1LF
-
-    The tape is a row of digits with one gap, two 0s side by side, the head in
-    state B on the second.  [G3 b ls rs] is [(ls) 0 1^b 0 B>0 (rs)].  One round
-    moves two 1s out of the block [b] at the gap, one to each neighbour.  An
-    even block is used up and the gap moves on to the block on its left; an odd
-    block keeps one 1, the gap closes, and D runs to the right end of the tape
-    to start the next gap.  The wave of value [a] of tm1 is the gap at a block
-    of [a + 1] 1s here ([W3]). *)
-
-Definition G3 (b : nat) (ls rs : list nat) : Q * tape :=
-  enc ls <* [0] <* [1]^^b <* [0] {{B}}> [0] *> enc rs.
-
-(** A cycle start: [G3 2 (4 :: 6 :: 7 :: 14 :: ds) []], the gap at the right end. *)
-Definition P3 (ds : list nat) : Q * tape :=
-  enc ds <* [0] <* [1]^^14 <* [0] <* [1]^^7 <* [0] <* [1]^^6 <* [0] <* [1]^^4 <* [0] <* [1;1] <* [0]
-    {{B}}> const 0.
-
-Definition W3 (a : nat) (rs ps : list nat) : Q * tape := G3 (S a) rs (0%nat :: ps ++ F5).
-
-Lemma t3_cycle x L :
-  L <* [0] <* [1]^^x <* [0] <* [1]^^14 <* [0] <* [1]^^7 <* [0] <* [1]^^6 <* [0] <* [1]^^4 <* [0]
-    <* [1;1] <* [0] {{B}}> const 0 -3->+
-  L <* [0] <* [1]^^x <* [1]^^62 <* [0] {{B}}> [0;0] *> enc F5.
-Proof. cbn [enc F5]. execute. Qed.
-
-Lemma t3_round b L R :
-  L <* [0] <* [1]^^(S (S (S b))) <* [0] {{B}}> [0] *> R -3->+
-  L <* [1] <* [0] <* [1]^^(S b) <* [0] {{B}}> [0;1] *> R.
-Proof. execute_with_shift_rule. Qed.
-
-Lemma t3_round2 L R :
-  L <* [0] <* [1;1] <* [0] {{B}}> [0] *> R -3->+ L <* [1] <* [0] {{B}}> [0;0;1] *> R.
-Proof. execute. Qed.
-
-Lemma t3_dissolve L R :
-  L <* [1] <* [0] <* [1] <* [0] {{B}}> [0] *> R -3->+ L <* [1] {{D}}> [0;1;1;1] *> R.
-Proof. execute. Qed.
-
-Lemma t3_dblock x L R :
-  L {{D}}> [0] *> [1]^^(S x) *> R -3->+ L <* [0] <* [1]^^(S x) {{D}}> R.
-Proof. execute_with_shift_rule. Qed.
-
-Lemma t3_dend L : L {{D}}> [0] *> const 0 -3->+ L <* [0] {{B}}> const 0.
-Proof. execute. Qed.
-
-Lemma t3_halt R :
-  const 0 <* [1] <* [0] {{B}}> [0;0;1;0] *> R -3->* const 0 {{E}}> [0;0;1;1;1;1;0;1;0] *> R.
-Proof. execute. Qed.
-
-Lemma t3_start : c0 -3->* P3 d0.
-Proof. unfold P3, d0. cbn [enc]. run_from_blank 7741. Qed.
-
-Lemma t3_rounds m : forall b k n L R,
-  L <* [1]^^k <* [0] <* [1]^^(S b + 2 * m) <* [0] {{B}}> [0] *> [1]^^n *> R -3->*
-  L <* [1]^^(k + m) <* [0] <* [1]^^(S b) <* [0] {{B}}> [0] *> [1]^^(n + m) *> R.
-Proof.
-  induction m as [|m IH]; intros b k n L R.
-  - rewrite !Nat.add_0_r. apply evstep_refl.
-  - replace (Datatypes.S b + 2 * Datatypes.S m) with (Datatypes.S (Datatypes.S (Datatypes.S (b + 2 * m)))) by lia.
-    eapply evstep_trans; [apply progress_evstep, (t3_round (b + 2 * m) (L <* [1]^^k) ([1]^^n *> R)) |].
-    replace (k + Datatypes.S m) with (Datatypes.S k + m) by lia.
-    replace (n + Datatypes.S m) with (Datatypes.S n + m) by lia.
-    apply (IH b (Datatypes.S k) (Datatypes.S n) L R).
-Qed.
-
-Lemma t3_drun rs : forall ls, Pos rs ->
-  enc ls {{D}}> [0] *> enc rs -3->* enc (rev rs ++ ls) {{D}}> [0] *> const 0.
-Proof.
-  induction rs as [|r rs IH]; intros ls Hr.
-  - apply evstep_refl.
-  - apply pos_cons in Hr. destruct Hr as [Hr1 Hr].
-    destruct r as [|x]; [lia|].
-    eapply evstep_trans; [apply progress_evstep, (t3_dblock x (enc ls) ([0] *> enc rs)) |].
-    rewrite enc_rev_app. apply (IH (Datatypes.S x :: ls) Hr).
-Qed.
-
-Lemma t3_odd j y rs ps : W3 (2 * j + 3) (y :: rs) ps -3->+ W3 (y + j + 1) rs (j + 2 :: ps).
-Proof.
-  unfold W3, G3. cbn [enc app].
-  replace (Datatypes.S (2 * j + 3)) with (Datatypes.S 1 + 2 * (j + 1)) by lia.
-  eapply evstep_progress_trans;
-    [apply (t3_rounds (j + 1) 1 y 0 (enc rs <* [0]) ([0] *> enc (ps ++ F5))) |].
-  replace (Datatypes.S (y + j + 1)) with (Datatypes.S (y + (j + 1))) by lia.
-  replace (j + 2) with (Datatypes.S (0 + (j + 1))) by lia.
-  apply (t3_round2 (enc rs <* [0] <* [1]^^(y + (j + 1))) ([1]^^(0 + (j + 1)) *> [0] *> enc (ps ++ F5))).
-Qed.
-
-Lemma rev_F5 u ps ls : rev (u :: ps ++ F5) ++ ls = 2 :: 4 :: 6 :: 7 :: 14 :: (rev ps ++ u :: ls).
-Proof. cbn [rev]. rewrite rev_app_distr. cbn. rewrite <- !app_assoc. reflexivity. Qed.
-
-Lemma t3_even j y rs ps : Big ps ->
-  W3 (2 * j + 2) (y :: rs) ps -3->+ P3 (rev ps ++ (j + 4) :: (y + j + 1) :: rs).
-Proof.
-  intros Hp. unfold W3, P3, G3. cbn [enc app].
-  replace (Datatypes.S (2 * j + 2)) with (Datatypes.S 0 + 2 * (j + 1)) by lia.
-  eapply evstep_progress_trans;
-    [apply (t3_rounds (j + 1) 0 y 0 (enc rs <* [0]) ([0] *> enc (ps ++ F5))) |].
-  replace (y + (j + 1)) with (Datatypes.S (y + j)) by lia.
-  eapply progress_evstep_trans;
-    [apply (t3_dissolve (enc rs <* [0] <* [1]^^(y + j)) ([1]^^(0 + (j + 1)) *> [0] *> enc (ps ++ F5))) |].
-  replace (j + 4) with (Datatypes.S (Datatypes.S (Datatypes.S (j + 1)))) by lia.
-  match goal with |- ?c -[ tm3 ]->* _ =>
-    replace c with (enc (Datatypes.S (y + j) :: rs) {{D}}>
-      [0] *> enc (Datatypes.S (Datatypes.S (Datatypes.S (j + 1))) :: ps ++ F5)) by reflexivity end.
-  eapply evstep_trans;
-    [apply (t3_drun (Datatypes.S (Datatypes.S (Datatypes.S (j + 1))) :: ps ++ F5) (Datatypes.S (y + j) :: rs)) |].
-  - apply pos_cons. split; [lia|]. intros x Hx. apply in_app_or in Hx. destruct Hx as [Hx | Hx].
-    + apply Hp in Hx. lia.
-    + repeat destruct Hx as [<- | Hx]; try lia. destruct Hx.
-  - rewrite rev_F5. replace (y + j + 1) with (Datatypes.S (y + j)) by lia.
-    apply progress_evstep, t3_dend.
-Qed.
-
-Lemma t3_nil a ps : W3 a [] ps = W3 a [0%nat] ps.
-Proof. unfold W3, G3. rewrite enc_nil0. reflexivity. Qed.
-
-Lemma t3_one ps : halts tm3 (W3 1 [] ps).
-Proof.
-  unfold W3, G3. cbn [enc].
-  eapply halts_evstep; [| eapply progress_evstep, (t3_round2 (const 0) ([0] *> enc (ps ++ F5)))].
-  eapply halts_evstep; [| apply t3_halt]. apply halted_halts. reflexivity.
-Qed.
-
-Lemma t3_cyc x rs : P3 (x :: rs) -3->+ W3 (x + 61) rs [].
-Proof.
-  unfold P3, W3, G3. cbn [enc app].
-  replace ([1]^^(Datatypes.S (x + 61)) *> [0] *> enc rs) with ([1]^^62 *> [1]^^x *> [0] *> enc rs)
-    by (rewrite lpow1_add; f_equal; f_equal; lia).
-  apply t3_cycle.
-Qed.
-
-Theorem halts3_iff : halts tm3 c0 <-> iter_halts next d0.
-Proof.
-  apply (sim_halts_iff tm3 P3 W3 t3_cyc (fun j y rs ps _ => t3_odd j y rs ps) t3_even t3_nil
-    (fun ps _ => t3_one ps) t3_start).
-Qed.
-
-(** * The three machines halt together *)
+(** * The two machines halt together *)
 
 Theorem eqv12 : halts tm1 c0 <-> halts tm2 c0.
 Proof. rewrite halts1_iff, halts2_iff. reflexivity. Qed.
 
-Theorem eqv13 : halts tm1 c0 <-> halts tm3 c0.
-Proof. rewrite halts1_iff, halts3_iff. reflexivity. Qed.
-
 End CarryWave.
 
 Print Assumptions CarryWave.eqv12.
-Print Assumptions CarryWave.eqv13.
