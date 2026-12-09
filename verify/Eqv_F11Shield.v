@@ -578,3 +578,5 @@ Proof. rewrite <- partner. symmetry. exact halts_E_iff_A. Qed.
 
 End F11Shield.
 
+
+Print Assumptions F11Shield.eqv.
