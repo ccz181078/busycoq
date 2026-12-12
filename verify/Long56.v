@@ -1,40 +1,17 @@
-(** BB(6) holdout 1RB---_0LC0RB_1RA1LD_0RD1LE_1LF0LA_1LB0LE does not halt.
+(* Long56, adapting FireflySentinel's PRs #152--155.
+   Both directions implement the same seven visits, on words read
+   away from the head: D = 1100 doubles, o = 0110 and i = 0010 count
+   in binary. A D in the representation also owes one visit to its
+   suffix. In four rounds a fixed front F grows a copy of P = 00110.
+   The two fronts give different initial carries (4 and 256002). *)
 
-    A visit [Visit X Y] of a left half tape [X] starts in state F on the first
-    cell of [X] and ends in state B one cell to the right, with [X] replaced by
-    [Y] and everything to the right untouched.  Seven local rules ([r1] .. [r7])
-    express visits of longer half tapes through visits of shorter ones.  With
-    the 4-cell letters D = 1100, o = 0110, i = 0010, a visit acts on a word over
-    {o, i} as a binary increment, and V (D X) = D (V (V X)).
-
-    At the top level the tape is X <F] 111 and one round maps X to 0 (V X)
-    ([hround]).  With P = 00110 and a fixed 90-cell front [Fc], four rounds map
-    P^m Fc B to P^(m+1) Fc B', where S = V^2047 B, V (110 S) = D L and
-    B' = V^253952 L ([epoch]; the rounds are run by the evaluator [ev]).
-
-    A half tape is represented by a word over {D, o, i} in which each D also
-    records one pending visit of the rest ([Rep]).  [visit_main] shows that if
-    [T] represents [S] and the integer rewriting [paint]/[lastA] started at [a]
-    keeps a >= 7 at every cut ([safeb]), then V (110 S) = D L exists and
-    V^(a-3) L is represented by the rewritten word followed by the binary digits
-    of the last integer.  Starting each epoch at a = 256002 gives the word map
-    [advance].
-
-    The first five words [T12] .. [T16] are safe by computation.  From the
-    sixth on the words satisfy [Inv]: a fixed prefix of 80 letters, a fixed
-    suffix of 32 letters and a linear balance condition, which is closed under
-    [advance] and implies safety ([closure]). *)
-From Coq Require Import Bool List Streams PeanoNat NArith ZArith Lia String.
+From Coq Require Import String Bool List Streams PeanoNat NArith ZArith Lia.
 From BusyCoq Require Import Individual62.
 Import ListNotations.
 Local Close Scope sym_scope.
 Set Default Goal Selector "!".
 
-Definition tm := Eval compute in (TM_from_str "1RB---_0LC0RB_1RA1LD_0RD1LE_1LF0LA_1LB0LE").
-
-(* ------------------------------------------------------------------ *)
-(* Words and the carry                                                 *)
-(* ------------------------------------------------------------------ *)
+(* Words and the carry *)
 
 Inductive Letter := Ld | Lo | Li.
 
@@ -42,6 +19,17 @@ Local Open Scope Z_scope.
 
 Definition carry (a : Z) (t : Letter) : Z :=
   match t with Ld => 2 * a - 2 | Lo => 2 * a | Li => (a - 1) / 2 end.
+
+Definition okc (a : Z) (c : Letter) : Prop :=
+  match c with Li => 7 <= a | _ => 3 <= a end.
+
+Fixpoint legal (a : Z) (T : list Letter) : Prop :=
+  match T with [] => 3 <= a | c :: t => okc a c /\ legal (carry a c) t end.
+Fixpoint legalb (a : Z) (T : list Letter) : bool :=
+  match T with
+  | [] => 3 <=? a
+  | c :: t => (match c with Li => 7 <=? a | _ => 3 <=? a end) && legalb (carry a c) t
+  end.
 
 Definition mark (a : Z) (t : Letter) : Letter :=
   match t with Li => if Z.odd a then Lo else Li | _ => Ld end.
@@ -98,9 +86,6 @@ Proof. sm. rewrite andb_true_r. apply Z.leb_le. Qed.
 Lemma safeb_cons a t w : safeb a (t :: w) = true <-> 7 <= a /\ safeb (carry a t) w = true.
 Proof. sm. rewrite andb_true_iff, Z.leb_le. tauto. Qed.
 
-Lemma safeb_head a w : safeb a w = true -> 7 <= a.
-Proof. destruct w; [apply safeb_nil | intro H; apply safeb_cons in H; tauto]. Qed.
-
 Lemma lastA_app a u v : lastA a (u ++ v) = lastA (lastA a u) v.
 Proof. revert a; induction u as [|t u IH]; intro a; sm; auto. Qed.
 
@@ -110,17 +95,28 @@ Proof. revert a; induction u as [|t u IH]; intro a; sm; [auto | rewrite IH; auto
 Lemma turns_app a u v : turns a (u ++ v) = (turns a u + turns (lastA a u) v)%nat.
 Proof. revert a; induction u as [|t u IH]; intro a; sm; [auto | rewrite IH; lia]. Qed.
 
-Lemma safeb_app a u v : safeb a (u ++ v) = true -> safeb a u = true /\ safeb (lastA a u) v = true.
+Lemma legalb_ok T : forall a, legalb a T = true -> legal a T.
 Proof.
-  revert a; induction u as [|t u IH]; intros a H.
-  - sma. split; [apply safeb_nil; apply (safeb_head _ _ H) | exact H].
-  - rewrite <- app_comm_cons in H. apply safeb_cons in H. destruct H as [H1 H2].
-    destruct (IH _ H2) as [H3 H4]. split; [apply safeb_cons; auto | exact H4].
+  induction T as [|c t IH]; intros a H; simpl in *.
+  - lia.
+  - apply andb_true_iff in H. destruct H as [H1 H2]. split; [|auto].
+    destruct c; simpl; lia.
 Qed.
 
-(* ------------------------------------------------------------------ *)
-(* Integer state (q, p, x): scale m = p/q and balance x/q               *)
-(* ------------------------------------------------------------------ *)
+Lemma legal_app T1 : forall a T2,
+  legal a T1 -> legal (lastA a T1) T2 -> legal a (T1 ++ T2).
+Proof.
+  induction T1 as [|c t IH]; intros a T2 H1 H2; simpl in *.
+  - exact H2.
+  - destruct H1. split; auto.
+Qed.
+
+Lemma safeb_legal w : forall a, safeb a w = true -> legal a w.
+Proof.
+  induction w as [|t w IH]; intros a H.
+  - apply safeb_nil in H. simpl. lia.
+  - apply safeb_cons in H as [Ha H]. split; [destruct t; simpl; lia|auto].
+Qed.
 
 Lemma run_app s u v : run s (u ++ v) = run (run s u) v.
 Proof. revert s; induction u as [|t u IH]; intro s; sm; auto. Qed.
@@ -158,7 +154,8 @@ Proof.
       pose proof (half_bounds a) as Hh. set (a' := (a - 1) / 2) in *. clearbody a'. nia.
 Qed.
 
-Definition bconst : Z := 8388378848.
+Section Balance.
+Variable bconst : Z.
 
 Lemma lower w : forall a s, 0 < sq s -> safeb a w = true ->
   bconst * sp s + sx s + 2 * sq s <= a * sq s ->
@@ -214,18 +211,7 @@ Proof.
         apply (IH _ (stp s Li) (stp u Li) f); sm;
           first [exact Hs | lia | rewrite Ec; set (c := a / 2) in *; clearbody c; subst a; nia].
 Qed.
-
-Lemma turn_ooii a : (1 <= turns a [Lo; Lo; Li; Li])%nat.
-Proof.
-  cbn [turns turn carry].
-  assert (E : (2 * (2 * a) - 1) / 2 = 2 * a - 1) by lia.
-  rewrite E.
-  assert (O : Z.odd (2 * a - 1) = true) by (apply Z.odd_spec; exists (a - 1); lia).
-  rewrite O. lia.
-Qed.
-
-Lemma turns_block a u : (1 <= turns a (u ++ [Lo; Lo; Li; Li]))%nat.
-Proof. rewrite turns_app. pose proof (turn_ooii (lastA a u)). lia. Qed.
+End Balance.
 
 Lemma bitsZ_double x : 0 < x -> bitsZ (2 * x) = Lo :: bitsZ x.
 Proof. destruct x; try lia. reflexivity. Qed.
@@ -249,9 +235,8 @@ Proof.
     + replace (c * (2 * P) + r) with (2 * (c * P + r / 2)) by lia.
       rewrite bitsZ_double by exact Hpos. rewrite IH by lia. reflexivity.
 Qed.
-
-Lemma bal_low k : forall u s, 0 < sq s -> 0 <= u -> (17 * u + 13) * sq s <= sx s ->
-  13 * sq (run s (low k u)) <= sx (run s (low k u)).
+Lemma bal_low M (Hm : 4 <= M) k : forall u s, 0 < sq s -> 0 <= u ->
+  ((M+4) * u + M) * sq s <= sx s -> M * sq (run s (low k u)) <= sx (run s (low k u)).
 Proof.
   induction k as [|k IH]; intros u s Hq Hu Hb.
   - sm. nia.
@@ -264,80 +249,126 @@ Proof.
 Qed.
 
 Lemma scale_low k : forall u s j, 0 <= j -> sp s = 2 ^ (Z.of_nat k + j) * sq s ->
-  exists j', 0 <= j' /\ sp (run s (low k u)) = 2 ^ j' * sq (run s (low k u)).
+  exists j', j <= j' /\ sp (run s (low k u)) = 2 ^ j' * sq (run s (low k u)).
 Proof.
   induction k as [|k IH]; intros u s j Hj Hp.
-  - exists j. sma. change (Z.of_nat 0 + j) with j in Hp. auto.
+  - exists j. sma. change (Z.of_nat 0 + j) with j in Hp. split; [lia|exact Hp].
   - cbn [low run].
     replace (Z.of_nat (S k) + j) with (Z.succ (Z.of_nat k + j)) in Hp by lia.
     rewrite Z.pow_succ_r in Hp by lia.
     destruct (Z.odd u).
     + apply (IH _ _ j); [lia|]. sm. lia.
-    + apply (IH _ _ (j + 2)); [lia|]. sm.
-      replace (Z.of_nat k + (j + 2)) with (Z.succ (Z.succ (Z.of_nat k + j))) by lia.
-      rewrite !Z.pow_succ_r by lia. lia.
+    + assert (E : sp (stp s Lo) = 2 ^ (Z.of_nat k + (j+2)) * sq (stp s Lo)).
+      { sm.
+        replace (Z.of_nat k + (j + 2)) with (Z.succ (Z.succ (Z.of_nat k + j))) by lia.
+        rewrite !Z.pow_succ_r by lia. lia. }
+      destruct (IH (u/2) (stp s Lo) (j+2) ltac:(lia) E) as [j' [Hj' H]].
+      exists j'. split; [lia|exact H].
 Qed.
 
-(* ------------------------------------------------------------------ *)
-(* The invariant and its closure                                       *)
-(* ------------------------------------------------------------------ *)
+(* From a = -[s] modulo 2^v, count the forced odd visits to i. *)
+Fixpoint lbK (s : bool) (v : nat) (T : list Letter) : nat :=
+  match T with
+  | [] => O
+  | Ld :: t => lbK false 1 t
+  | Lo :: t => if s then lbK false 1 t else lbK false (S v) t
+  | Li :: t =>
+    match v with
+    | O => lbK false O t
+    | S v' => if s then S (lbK true v' t) else lbK true v' t
+    end
+  end.
 
-Definition a0 : Z := 256002.
-Definition s0 : St := mkSt 32768 1 229152.
+Definition knows (s : bool) (v : nat) (a : Z) : Prop :=
+  exists t, a = (2 ^ Z.of_nat v * t - (if s then 1 else 0))%Z.
 
-Definition Qw : list Letter := [Li;Ld;Ld;Li;Ld;Ld;Ld;Ld;Ld;Li;Ld;Ld;Li;Li;Ld;Ld;Li;Ld;Li;Li;Ld;Li;Ld;Li;Ld;Ld;Ld;Li;Ld;Ld;Li;Ld;Li;Li;Li;Ld;Ld;Ld;Ld;Li;Ld;Li;Ld;Ld;Li;Ld;Li;Ld;Ld;Ld;Ld;Ld;Li;Ld;Ld;Li;Ld;Li;Ld;Li;Ld;Li;Ld;Ld;Li;Li;Ld;Ld;Ld;Li;Ld;Ld;Ld;Ld;Ld;Ld;Ld;Ld;Li;Ld].
+Lemma knows_0 s a : knows s 0 a.
+Proof. exists (a + (if s then 1 else 0))%Z. change (2 ^ Z.of_nat 0)%Z with 1%Z. lia. Qed.
 
-Definition tau : list Letter := [Lo;Lo;Lo;Lo;Lo;Li;Li;Li;Lo;Lo;Lo;Lo;Lo;Lo;Lo;Li;Lo;Lo;Li;Li;Li;Li;Li;Li;Li;Li;Lo;Lo;Li;Li;Li;Li].
-
-Definition advance (T : list Letter) : list Letter := paint a0 T ++ bitsZ (lastA a0 T).
-
-Definition Inv (T : list Letter) : Prop :=
-  (exists mid, T = Qw ++ mid ++ tau) /\
-  exists K : nat, sp (run s0 T) = 2 ^ Z.of_nat K * sq (run s0 T) /\
-    4 * sq (run s0 T) <= sx (run s0 T).
-
-Lemma tau_bits : bitsZ bconst = tau.
-Proof. reflexivity. Qed.
-
-Lemma tau_turns a : (3 <= turns a tau)%nat.
+Lemma lbK_ok T : forall s v a, knows s v a -> (lbK s v T <= turns a T)%nat.
 Proof.
-  set (A := [Lo; Lo; Lo] ++ [Lo; Lo; Li; Li]).
-  set (B := [Li; Lo; Lo; Lo; Lo; Lo; Lo; Lo; Li] ++ [Lo; Lo; Li; Li]).
-  set (C := [Li; Li; Li; Li; Li; Li] ++ [Lo; Lo; Li; Li]).
-  change tau with (A ++ B ++ C ++ [Li; Li]).
-  rewrite (turns_app a A), (turns_app _ B), (turns_app _ C).
-  pose proof (turns_block a [Lo; Lo; Lo]) as H1. fold A in H1.
-  pose proof (turns_block (lastA a A) [Li; Lo; Lo; Lo; Lo; Lo; Lo; Lo; Li]) as H2. fold B in H2.
-  pose proof (turns_block (lastA (lastA a A) B) [Li; Li; Li; Li; Li; Li]) as H3. fold C in H3.
-  lia.
+  induction T as [|c t IH]; intros s v a Hk; cbn [lbK turns]; [lia|].
+  destruct c; cbn [turn carry].
+  - apply IH. exists (a - 1)%Z. change (2 ^ Z.of_nat 1)%Z with 2%Z. lia.
+  - destruct s.
+    + apply IH. exists a. change (2 ^ Z.of_nat 1)%Z with 2%Z. lia.
+    + apply IH. destruct Hk as [u Hu]. exists u.
+      rewrite Nat2Z.inj_succ, Z.pow_succ_r by lia. lia.
+  - destruct v as [|v'].
+    + specialize (IH false O ((a - 1) / 2)%Z (knows_0 _ _)).
+      destruct (Z.odd a); lia.
+    + destruct Hk as [u Hu].
+      rewrite Nat2Z.inj_succ, Z.pow_succ_r in Hu by lia.
+      set (w := (2 ^ Z.of_nat v' * u)%Z) in *.
+      assert (Hw : (2 * 2 ^ Z.of_nat v' * u = 2 * w)%Z) by (unfold w; ring).
+      rewrite Hw in Hu. clear Hw.
+      assert (Hn : knows true v' ((a - 1) / 2)%Z).
+      { exists u. fold w. destruct s; lia. }
+      specialize (IH true v' _ Hn).
+      destruct s.
+      * destruct (odd_cases a) as [[E _]|[_ E]]; [rewrite E|]; lia.
+      * destruct (Z.odd a); lia.
 Qed.
 
-Lemma run_tau s : run s tau =
-  mkSt (65536 * sq s) (65536 * sp s) (65536 * sx s - 553344 * sq s).
-Proof. destruct s as [q p x]. unfold tau. cbn [run stp sq sp sx]. f_equal; ring. Qed.
-
-Lemma Qw_paint : paint a0 Qw = Qw.
-Proof. vm_compute. reflexivity. Qed.
-
-Lemma Qw_upper : lastA a0 Qw * sq (run s0 Qw) < (bconst + 1) * sp (run s0 Qw).
-Proof. vm_compute. reflexivity. Qed.
-
-Theorem closure T : Inv T -> safeb a0 T = true /\ Inv (advance T).
+(* Applying the same suffix at a different scale preserves the comparison. *)
+Lemma transfer w p q : forall s t, sq s = q * sq t -> sp s = p * sp t ->
+  q * sx t <= sx s ->
+  sq (run s w) = q * sq (run t w) /\ sp (run s w) = p * sp (run t w) /\
+  q * sx (run t w) <= sx (run s w).
 Proof.
-  intros [[mid ET] [K [Hp Hx]]].
-  assert (Hq0 : 0 < sq s0) by (unfold s0; sm; lia).
+  induction w as [|c w IH]; intros s t Hq Hp Hx; sm; [auto|].
+  apply IH; destruct c; sm; rewrite ?Hq, ?Hp; first [ring | nia].
+Qed.
+
+Definition balanced s :=
+  (exists k:nat, sp s = 2 ^ Z.of_nat k * sq s) /\ 4 * sq s <= sx s.
+Definition start M := mkSt 1 1 M.
+
+Lemma append_tau M tau d s j :
+  let v := run (start M) tau in
+  sq v = 2^d * sp v -> 4 * sq v <= sx v ->
+  0 <= d <= j -> 0 < sq s -> M * sq s <= sx s -> sp s = 2^j * sq s ->
+  balanced (run s tau).
+Proof.
+  intros v E B Hj Hq Hb Hp.
+  destruct (transfer tau (sp s) (sq s) s (start M) ltac:(unfold start; sm; lia)
+    ltac:(unfold start; sm; lia) ltac:(unfold start; sm; nia)) as [Q [P X]]. fold v in Q,P,X.
+  split; [|rewrite Q; eapply Z.le_trans; [|exact X]; nia]. exists (Z.to_nat (j-d)).
+  rewrite Z2Nat.id by lia. rewrite Q,P,E,Hp.
+  replace j with ((j-d)+d) at 1 by lia.
+  rewrite Z.pow_add_r by lia. ring.
+Qed.
+
+Definition next a T := paint a T ++ bitsZ (lastA a T).
+Definition Inv s tau T :=
+  (exists mid, T = mid ++ tau) /\ balanced (run s T).
+
+Section Invariant.
+Variables a0 bconst M d : Z.
+Variable s0 : St.
+Let tau := bitsZ bconst.
+Let L := Z.of_nat (lbK false 0 tau).
+Let vt := run (start M) tau.
+
+(* Each odd i gains a factor four. The guaranteed L such gains pay
+   for the low digits of the residue and the scale loss d of tau. *)
+Definition bounds :=
+  0 < sq s0 /\ 0 < bconst /\ 7 <= a0 /\
+  5 * sx s0 + 2 * sq s0 <= a0 * sq s0 /\
+  a0 * sq s0 = bconst * sp s0 + sx s0 + 2 * sq s0 /\
+  a0 * sq s0 < (bconst + 1) * sp s0 /\
+  4 <= M /\ 2 * (M+4) <= 2^(2*L) /\ 0 <= d <= 2*L /\
+  sq vt = 2^d * sp vt /\ 4 * sq vt <= sx vt.
+
+Lemma closure (valid : bounds) T : Inv s0 tau T -> legal a0 T /\ Inv s0 tau (next a0 T).
+Proof.
+  destruct valid as (Hq0 & Hb & Ha & Hinit & E & Hup0 & HM & HF & Hd & Ed & Bd).
+  intros [[mid ET] [[K Hp] Hx]].
   assert (Hqe : 0 < sq (run s0 T)) by (apply run_q_pos, Hq0).
-  assert (Hsafe : safeb a0 T = true).
-  { apply (safe_of_bal T a0 s0); [exact Hq0 | lia | unfold a0; lia | unfold a0, s0; sm; lia]. }
-  split; [exact Hsafe|].
-  (* bounds on the last carry *)
-  pose proof (lower T a0 s0 Hq0 Hsafe) as Hlow.
-  assert (Hlow0 : bconst * sp s0 + sx s0 + 2 * sq s0 <= a0 * sq s0) by (unfold bconst, a0, s0; sm; lia).
-  specialize (Hlow Hlow0). clear Hlow0.
-  assert (Hup : lastA a0 T * sq (run s0 T) < (bconst + 1) * sp (run s0 T)).
-  { rewrite ET in Hsafe |- *. apply safeb_app in Hsafe. destruct Hsafe as [_ Hs2].
-    rewrite lastA_app, run_app.
-    apply upper; [apply run_q_pos, Hq0 | exact Hs2 | exact Qw_upper]. }
+  assert (Hsafe : safeb a0 T = true) by (apply (safe_of_bal T a0 s0); lia).
+  split; [apply safeb_legal, Hsafe|].
+  pose proof (lower bconst T a0 s0 Hq0 Hsafe ltac:(lia)) as Hlow.
+  pose proof (upper bconst T a0 s0 Hq0 Hsafe Hup0) as Hup.
   set (A := lastA a0 T) in *.
   set (PK := 2 ^ Z.of_nat K) in *.
   assert (HPK : 0 < PK) by (apply Z.pow_pos_nonneg; lia).
@@ -346,60 +377,118 @@ Proof.
   { unfold r. rewrite Hp in Hlow, Hup. set (q := sq (run s0 T)) in *. clearbody q.
     set (x := sx (run s0 T)) in *. clearbody x. split; nia. }
   (* the painted word *)
-  pose proof (amplify T a0 s0 s0 1 Hq0 ltac:(lia) Hsafe ltac:(lia) ltac:(lia)) as Hamp.
-  assert (Hamp0 : 1 * (sx s0 + a0 * sq s0 - bconst * sp s0 - 2 * sq s0) <= 2 * sx s0)
-    by (unfold bconst, a0, s0; sm; lia).
-  specialize (Hamp Hamp0). clear Hamp0. fold A in Hamp.
+  pose proof (amplify bconst T a0 s0 s0 1 Hq0 ltac:(lia) Hsafe
+      ltac:(lia) ltac:(lia) ltac:(lia)) as Hamp. fold A in Hamp.
   rewrite !Z.mul_1_l in Hamp.
   set (c := turns a0 T) in *.
-  assert (Hc : (3 <= c)%nat).
-  { unfold c. rewrite ET, app_assoc, turns_app. pose proof (tau_turns (lastA a0 (Qw ++ mid))). lia. }
-  set (Fv := 2 ^ Z.of_nat c) in *.
-  assert (HFv : 8 <= Fv).
-  { unfold Fv. change 8 with (2 ^ 3). apply Z.pow_le_mono_r; lia. }
+  assert (Hc : L <= Z.of_nat c).
+  { unfold L, c. rewrite ET, turns_app.
+    pose proof (lbK_ok tau false O (lastA a0 mid) (knows_0 _ _)). lia. }
+  set (Fv := 2 ^ Z.of_nat c).
+  assert (HFv : 2*(M+4) <= Fv * Fv).
+  { unfold Fv. rewrite <- Z.pow_add_r by lia.
+    eapply Z.le_trans; [exact HF|apply Z.pow_le_mono_r; lia]. }
   set (ue := run s0 (paint a0 T)) in *.
   assert (Hque : 0 < sq ue) by (apply run_q_pos, Hq0).
   destruct Hamp as [Hq' [Hp' Hamp]].
-  assert (Hbal : (17 * r + 13) * sq ue <= sx ue).
+  assert (Hbal : ((M+4) * r + M) * sq ue <= sx ue).
   { assert (E1 : (r + 2) * sq (run s0 T) <=
       sx (run s0 T) + A * sq (run s0 T) - bconst * sp (run s0 T) - 2 * sq (run s0 T)).
-    { rewrite Hp. unfold r. lia. }
-    assert (E2 : Fv * ((r + 2) * sq (run s0 T)) <= 2 * sx ue) by nia.
-    rewrite Hq' in E2.
-    assert (E3 : 64 <= Fv * Fv) by nia.
-    assert (E4 : 0 <= (r + 2) * sq ue) by nia.
-    assert (E5 : 64 * ((r + 2) * sq ue) <= Fv * ((r + 2) * (Fv * sq ue))) by nia.
-    assert (E6 : 0 <= (15 * r + 51) * sq ue) by (apply Z.mul_nonneg_nonneg; lia).
-    lia. }
-  (* the new word *)
-  assert (EA : A = bconst * PK + r) by (unfold r; lia).
+    { rewrite Hp. unfold r. nia. }
+    assert (Fpos : 0 < Fv) by (unfold Fv; apply Z.pow_pos_nonneg; lia).
+    apply (Z.mul_le_mono_nonneg_l _ _ Fv ltac:(lia)) in E1.
+    rewrite Hq' in E1,Hamp.
+    apply (Z.mul_le_mono_nonneg_r _ _ ((r+2)*sq ue) ltac:(nia)) in HFv.
+    assert (B0 : 0 <= (M+8)*sq ue) by (apply Z.mul_nonneg_nonneg; lia).
+    clear - E1 Hamp HFv B0. ring_simplify in HFv. ring_simplify in E1.
+    ring_simplify in Hamp. ring_simplify in B0. ring_simplify. lia. }
   assert (Ebits : bitsZ A = low K r ++ tau).
-  { rewrite EA. unfold PK. rewrite split_bits; [rewrite tau_bits; reflexivity | unfold bconst; lia | lia]. }
-  assert (Eadv : advance T = paint a0 T ++ low K r ++ tau).
-  { unfold advance. fold A. rewrite Ebits. reflexivity. }
+  { replace A with (bconst*PK+r) by (unfold r; lia).
+    unfold PK. rewrite split_bits by lia. reflexivity. }
+  unfold next. fold A. rewrite Ebits.
   split.
-  - exists (paint (lastA a0 Qw) (mid ++ tau) ++ low K r).
-    rewrite Eadv. rewrite ET at 1. rewrite paint_app, Qw_paint.
-    rewrite <- !app_assoc. reflexivity.
-  - rewrite Eadv, !run_app. fold ue.
+  - exists (paint a0 T ++ low K r). rewrite app_assoc. reflexivity.
+  - rewrite !run_app. fold ue.
     set (u1 := run ue (low K r)).
     assert (Hq1 : 0 < sq u1) by (apply run_q_pos, Hque).
-    assert (Hb1 : 13 * sq u1 <= sx u1) by (apply bal_low; [exact Hque | lia | exact Hbal]).
     assert (Hsc : sp ue = 2 ^ (Z.of_nat K + 2 * Z.of_nat c) * sq ue).
     { rewrite Hp', Hp, Hq'. rewrite Z.pow_add_r by lia.
       replace (2 * Z.of_nat c) with (Z.of_nat c + Z.of_nat c) by lia.
       rewrite Z.pow_add_r by lia. fold Fv. fold PK. ring. }
     destruct (scale_low K r ue (2 * Z.of_nat c) ltac:(lia) Hsc) as [j' [Hj' Hs1]].
     fold u1 in Hs1.
-    exists (Z.to_nat j'). rewrite Z2Nat.id by exact Hj'.
-    rewrite run_tau. sm. split; [rewrite Hs1; ring | lia].
+    eapply (append_tau M tau d _ j'); [exact Ed|exact Bd|lia|exact Hq1| |exact Hs1].
+    apply bal_low; [exact HM|exact Hque|lia|exact Hbal].
 Qed.
+End Invariant.
+
+(* Check a finite prefix of the orbit, then strip the part Q that
+   paint leaves fixed. Only its exit carry and the suffix now matter. *)
+Fixpoint warm a n T :=
+  match n with O => true | S k => andb (legalb a T) (warm a k (next a T)) end.
+Fixpoint after a n T :=
+  match n with O => T | S k => after a k (next a T) end.
+
+Definition Safe a T := forall n, legal a (after a n T).
+
+Lemma safe_step a T : Safe a T -> legal a T /\ Safe a (next a T).
+Proof. intro H. split; [apply (H O)|intro n; apply (H (S n))]. Qed.
+
+Lemma warm_ok a n : forall T, warm a n T = true -> Safe a (after a n T) -> Safe a T.
+Proof.
+  induction n as [|n IH]; intros T H L; [exact L|].
+  apply andb_true_iff in H as [H H']. intros [|m].
+  - apply legalb_ok,H.
+  - apply (IH _ H' L m).
+Qed.
+
+Lemma fixed a Q b M d s :
+  legal a Q -> paint a Q = Q -> bounds (lastA a Q) b M d s ->
+  forall u, Inv s (bitsZ b) u -> Safe a (Q ++ u).
+Proof.
+  intros L P H u I n. revert u I.
+  induction n as [|n IH]; intros u I;
+    destruct (closure _ _ _ _ _ H u I) as [Lu Hu].
+  - apply legal_app; auto.
+  - cbn [after]. unfold next at 1. rewrite paint_app, lastA_app, P, <- app_assoc.
+    apply IH, Hu.
+Qed.
+
+Definition seed a k := mkSt 1 (2^k) ((a-2) mod 2^k).
+Definition high a k := (a-2)/2^k.
+
+(* Arguments: warm-up epochs, fixed prefix length, scale exponent
+   there, required balance before tau, scale loss of tau, initial
+   exponent after the entire word. No word is supplied as data. *)
+Ltac certify n prefix k M d height :=
+  match goal with |- Safe ?a ?T =>
+    apply (warm_ok a n T); [vm_compute; reflexivity |];
+    let W := eval vm_compute in (after a n T) in
+    let Q := eval vm_compute in (firstn prefix W) in
+    let U := eval vm_compute in (skipn prefix W) in
+    let A := eval vm_compute in (lastA a Q) in
+    let b := eval vm_compute in (high A k) in
+    let s := eval vm_compute in (seed A k) in
+    let m := eval vm_compute in (List.length U - List.length (bitsZ b))%nat in
+    let mid := eval vm_compute in (firstn m U) in
+    let E := fresh in
+    assert (E : after a n T = Q ++ U) by (vm_compute; reflexivity);
+    rewrite E; clear E;
+    apply (fixed a Q b M d s);
+    [ apply legalb_ok; vm_compute; reflexivity
+    | vm_compute; reflexivity
+    | unfold bounds; repeat apply conj;
+      first [apply Z.leb_le | apply Z.ltb_lt | apply Z.eqb_eq]; vm_compute; reflexivity
+    | split; [exists mid; vm_compute; reflexivity|];
+      split; [exists height; vm_compute; reflexivity | apply Z.leb_le; vm_compute; reflexivity] ]
+  end.
+
+Lemma short_ok : Safe 4 [Lo;Lo].
+Proof. certify 25%nat 1296%nat 80 (2^44) 40 358%nat. Qed.
 
 Local Close Scope Z_scope.
 
-(* ------------------------------------------------------------------ *)
-(* Tapes                                                               *)
-(* ------------------------------------------------------------------ *)
+(* Tapes *)
 
 Notation cD := [S1; S1; S0; S0].
 Notation cO := [S0; S1; S1; S0].
@@ -440,9 +529,7 @@ Fixpoint repP' (m : nat) (X : side) : side :=
 Lemma cons_rep m Y : S0 >> repP' m Y = repP m (S0 >> Y).
 Proof. induction m as [|m IH]; cbn [repP repP' Str_app]; [reflexivity | rewrite <- IH; reflexivity]. Qed.
 
-(* ------------------------------------------------------------------ *)
-(* The batched evaluator of the visit rules                            *)
-(* ------------------------------------------------------------------ *)
+(* The batched evaluator of the visit rules *)
 
 Definition seqb (a b : Sym) : bool :=
   match a, b with S0, S0 | S1, S1 => true | _, _ => false end.
@@ -480,7 +567,7 @@ Definition ev_step (N1 N2 : N) (rec : N -> list Sym -> N -> option (list Sym * N
   if isnil c then
     (if (k + n <=? N1) || ((N1 <? k) && (k + n <=? N1 + 1 + N2)) then Some ([], k + n) else None)
   else if is110 c then
-    (if (k =? N1) && (0 <? N2) then rec (n - 1) cD (N1 + 1) else None)
+    (if (k =? N1) && (0 <? N1) then rec (n - 1) cD (N1 + 1) else None)
   else match strip cD c with
   | Some r =>
     match rec (2 * n) r k with Some (r', k') => Some (cD ++ r', k') | None => None end
@@ -546,25 +633,34 @@ Fixpoint evRn (N1 N2 : N) (j : nat) (x : list Sym * N) : option (list Sym * N) :
 
 Local Close Scope N_scope.
 
-(* The front. *)
-Definition Fc : list Sym := [S0; S0; S1; S1; S1; S0; S0; S1; S1; S0; S0; S1; S1; S0; S0; S1; S1; S0; S0; S1; S1; S0; S0; S1; S1; S0; S0; S1; S1; S0; S0; S1; S1; S0; S0; S1; S1; S0; S0; S0; S1; S1; S0; S0; S1; S0; S1; S1; S0; S0; S1; S1; S0; S0; S1; S1; S0; S0; S1; S1; S0; S0; S1; S1; S0; S0; S1; S1; S0; S0; S1; S1; S0; S0; S1; S1; S0; S0; S1; S1; S0; S0; S1; S1; S0; S0; S1; S1; S0; S0].
-
-(* The counter at top-level visit 48, as a word. *)
-Definition W12 : list Letter := [Lo;Ld;Ld;Lo;Ld;Ld;Ld;Ld;Ld;Lo;Ld;Ld;Lo;Lo;Ld;Ld;Lo;Ld;Lo;Lo;Ld;Lo;Ld;Lo;Ld;Ld;Ld;Lo;Ld;Ld;Lo;Ld;Lo;Lo;Lo;Ld;Ld;Ld;Ld;Lo;Ld;Lo;Ld;Ld;Lo;Ld;Lo;Ld;Ld;Ld;Ld;Ld;Lo;Ld;Ld;Lo;Ld;Lo;Li;Li;Ld;Lo;Li;Lo;Li;Li;Li;Ld;Ld;Lo;Li;Li;Li;Li;Li;Li;Li;Li;Lo;Lo;Lo;Li;Li;Li;Li;Li;Li;Li;Li;Li;Li;Lo;Li;Li;Li].
+(* Extract both the 90-cell front and the counter after 44 rounds.
+   base_run checks the split by re-encoding, including all padding. *)
+Definition base_in : list Sym := [S0; S0; S1; S1; S1] ++ repeat S0 604.
+Definition entry := Eval vm_compute in
+  match evRn 0 0 44 (base_in, 1%N) with
+  | Some (xs,_) => skipn (11*5) xs
+  | None => []
+  end.
+Fixpoint decode (xs : list Sym) : list Letter :=
+  match xs with
+  | S1 :: S1 :: S0 :: S0 :: ys => Ld :: decode ys
+  | S0 :: S1 :: S1 :: S0 :: ys => Lo :: decode ys
+  | S0 :: S0 :: S1 :: S0 :: ys => Li :: decode ys
+  | _ => []
+  end.
+Definition Fc := Eval vm_compute in firstn 90 entry.
+Definition W12 := Eval vm_compute in decode (skipn 90 entry).
 
 Lemma front_run : evRn 2047 253952 4 (Fc, 0%N) = Some (cP ++ Fc, 256000%N).
 Proof. vm_compute. reflexivity. Qed.
 
-Definition base_in : list Sym := [S0; S0; S1; S1; S1] ++ repeat S0 604.
-Definition base_pre : list Sym := List.concat (repeat cP 11) ++ Fc ++ encl W12.
+Definition base_pre : list Sym := concat (repeat cP 11) ++ Fc ++ encl W12.
 Definition base_out : list Sym := base_pre ++ repeat S0 128.
 
 Lemma base_run : evRn 0 0 44 (base_in, 1%N) = Some (base_out, 1%N).
 Proof. vm_compute. reflexivity. Qed.
 
-(* ------------------------------------------------------------------ *)
-(* The word after 2047 visits, and the first six words                 *)
-(* ------------------------------------------------------------------ *)
+(* The word after 2047 visits *)
 
 Fixpoint padv (p : Z) (w : list Letter) : list Letter :=
   match w with
@@ -575,104 +671,25 @@ Fixpoint padv (p : Z) (w : list Letter) : list Letter :=
   end.
 
 Definition T12 : list Letter := Eval vm_compute in padv 2047 W12.
-Definition T13 : list Letter := Eval vm_compute in advance T12.
-Definition T14 : list Letter := Eval vm_compute in advance T13.
-Definition T15 : list Letter := Eval vm_compute in advance T14.
-Definition T16 : list Letter := Eval vm_compute in advance T15.
+Lemma long_ok : Safe 256002 T12.
+Proof. certify 5%nat 80%nat 9%Z 13%Z 0%Z 60%nat. Qed.
 
-Lemma T12_eq : padv 2047 W12 = T12.
-Proof. vm_compute. reflexivity. Qed.
-
-Definition Good (T : list Letter) : Prop :=
-  T = T12 \/ T = T13 \/ T = T14 \/ T = T15 \/ T = T16 \/ Inv T.
-
-Lemma inv17 : Inv (advance T16).
-Proof.
-  set (T := advance T16).
-  split.
-  - exists (firstn 225 (skipn 80 T)). vm_compute. reflexivity.
-  - exists 60. split; [vm_compute; reflexivity | apply Z.leb_le; vm_compute; reflexivity].
-Qed.
-
-Lemma good_step T : Good T -> safeb a0 T = true /\ Good (advance T).
-Proof.
-  intros [->|[->|[->|[->|[->|H]]]]].
-  - split; [vm_compute; reflexivity | right; left; vm_compute; reflexivity].
-  - split; [vm_compute; reflexivity | right; right; left; vm_compute; reflexivity].
-  - split; [vm_compute; reflexivity | right; right; right; left; vm_compute; reflexivity].
-  - split; [vm_compute; reflexivity | right; right; right; right; left; vm_compute; reflexivity].
-  - split; [vm_compute; reflexivity | right; right; right; right; right; exact inv17].
-  - destruct (closure T H) as [H1 H2]. split; [exact H1 | right; right; right; right; right; exact H2].
-Qed.
-
-(* ------------------------------------------------------------------ *)
-(* The machine                                                         *)
-(* ------------------------------------------------------------------ *)
-
-(* A visit of the left half tape X: from the head on its first cell in state
-   F to the head one cell to the right in state B, leaving Y. *)
-Definition Visit (X Y : side) : Prop :=
-  forall r, X <{{F}} r -[tm]->* Y {{B}}> r.
-
-Lemma r1 X : Visit ([S0; S1] *> X) ([S0; S0] *> X).
-Proof. intro r. execute. Qed.
-
-Lemma r2 X : Visit ([S0; S0; S0] *> X) ([S0; S1; S1] *> X).
-Proof. intro r. execute. Qed.
-
-Lemma r3 X Y : Visit X Y -> Visit ([S0; S0; S1; S0] *> X) ([S0; S1; S1; S0] *> Y).
-Proof.
-  intros H r.
-  eapply evstep_trans with (c' := X <{{F}} [S1; S1; S0; S1] *> r); [execute|].
-  eapply evstep_trans; [apply H|]. execute.
-Qed.
-
-Lemma r4 X Y Z : Visit X Y -> Visit Y Z -> Visit ([S1; S1; S0; S0] *> X) ([S1; S1; S0; S0] *> Z).
-Proof.
-  intros H1 H2 r.
-  eapply evstep_trans with (c' := X <{{F}} [S1; S1; S0; S0] *> r); [execute|].
-  eapply evstep_trans; [apply H1|].
-  eapply evstep_trans with (c' := Y <{{F}} [S1; S1; S1; S0] *> r); [execute|].
-  eapply evstep_trans; [apply H2|]. execute.
-Qed.
-
-Lemma r5 X Y : Visit X Y -> Visit ([S0; S0; S1; S1; S0] *> X) ([S0; S1; S1; S0; S0] *> Y).
-Proof.
-  intros H r.
-  eapply evstep_trans with (c' := X <{{F}} [S1; S1; S1; S0; S1] *> r); [execute|].
-  eapply evstep_trans; [apply H|]. execute.
-Qed.
-
-Lemma r6 X Y : Visit X Y ->
+(* A visit works in opposite directions in the two pairs. Only these
+   local rules and the interpretation of a round depend on the machine. *)
+Section Visits.
+Variable tm : TM.
+Variable Visit : side -> side -> Prop.
+Variable top : side -> Q * tape.
+Hypothesis r1 : forall X, Visit ([S0; S1] *> X) ([S0; S0] *> X).
+Hypothesis r2 : forall X, Visit ([S0; S0; S0] *> X) ([S0; S1; S1] *> X).
+Hypothesis r3 : forall X Y, Visit X Y -> Visit ([S0; S0; S1; S0] *> X) ([S0; S1; S1; S0] *> Y).
+Hypothesis r4 : forall X Y Z, Visit X Y -> Visit Y Z -> Visit ([S1; S1; S0; S0] *> X) ([S1; S1; S0; S0] *> Z).
+Hypothesis r5 : forall X Y, Visit X Y -> Visit ([S0; S0; S1; S1; S0] *> X) ([S0; S1; S1; S0; S0] *> Y).
+Hypothesis r6 : forall X Y, Visit X Y ->
   Visit ([S0; S0; S1; S1; S1; S0; S0] *> X) ([S0; S1; S1; S0; S1; S1; S0] *> Y).
-Proof.
-  intros H r.
-  eapply evstep_trans with (c' := X <{{F}} [S1; S1; S0; S1; S1; S0; S1] *> r); [execute|].
-  eapply evstep_trans; [apply H|]. execute.
-Qed.
-
-Lemma r7 X Y Z : Visit X Y -> Visit ([S1; S1; S0] *> Y) Z ->
+Hypothesis r7 : forall X Y Z, Visit X Y -> Visit ([S1; S1; S0] *> Y) Z ->
   Visit ([S1; S1; S0; S1; S1; S0; S0] *> X) ([S1; S1; S0; S0] *> Z).
-Proof.
-  intros H1 H2 r.
-  eapply evstep_trans with (c' := X <{{F}} [S1; S1; S0; S1; S1; S0; S0] *> r); [execute|].
-  eapply evstep_trans; [apply H1|].
-  eapply evstep_trans with (c' := ([S1; S1; S0] *> Y) <{{F}} [S1; S1; S1; S0] *> r).
-  { destruct Y as [y Y]. destruct y; execute. }
-  eapply evstep_trans; [apply H2|]. execute.
-Qed.
-
-Lemma hround Y Z :
-  Y {{B}}> [S1; S1; S1; S0; S0] *> Z -[tm]->+ (S0 >> Y) <{{F}} [S1; S1; S1; S0] *> Z.
-Proof. start_progress. Qed.
-
-Lemma hstart :
-  c0 -[tm]->* ([S0; S0; S1; S1; S1] *> blank) <{{F}} [S1; S1; S1] *> blank.
-Proof.
-  replace ([S1; S1; S1] *> blank) with ([S1; S1; S1; S0] *> blank)
-    by (cbn [Str_app]; rewrite !blank_cons; reflexivity).
-  unfold c0, tape0. execute.
-Qed.
+Hypothesis round_top : forall X Y, Visit X Y -> top X -[tm]->+ top (S0 >> Y).
 
 Inductive VisitN : nat -> side -> side -> Prop :=
 | VN0 X : VisitN 0 X X
@@ -815,13 +832,13 @@ Lemma Rep_bits a : Rep (bitsZ a) (enc (bitsZ a) blank).
 Proof. destruct a; cbn [bitsZ enc]; try constructor; apply Rep_bitsP. Qed.
 
 (* The visit lemma. *)
-Lemma visit_main T : forall (a : Z) X, Rep T X -> safeb a T = true ->
+Lemma visit_main T : forall (a : Z) X, Rep T X -> legal a T ->
   exists H Lt R', Visit ([S0; S0; S1] *> X) (cO *> H) /\ Visit H Lt /\
     Visit ([S1; S1; S0] *> X) (cD *> Lt) /\
     VisitN (Z.to_nat (a - 3)) Lt R' /\ Rep (paint a T ++ bitsZ (lastA a T)) R'.
 Proof.
   induction T as [|t T IH]; intros a X HR Hs.
-  - apply Rep_inv_nil in HR. subst X. apply safeb_nil in Hs.
+  - apply Rep_inv_nil in HR. subst X. cbn [legal] in Hs.
     exists (cO *> blank), (cI *> blank), (enc (bitsZ a) blank).
     split; [|split; [|split; [|split]]].
     + pose proof (r3 _ _ v_blank) as H.
@@ -837,7 +854,7 @@ Proof.
       replace (3 + Z.of_nat (Z.to_nat (a - 3)))%Z with a in H by lia.
       exact H.
     + apply Rep_bits.
-  - apply safeb_cons in Hs. destruct Hs as [Ha Hs]. destruct t.
+  - cbn [legal] in Hs. destruct Hs as [Ha Hs]. destruct t; cbn [okc] in Ha.
     + destruct (Rep_inv_d _ _ HR) as [X0 [Y0 [-> [HV HR']]]].
       destruct (IH _ _ HR' Hs) as [H0 [L0 [R0 [I1 [I2 [I3 [I4 I5]]]]]]].
       cbn [carry] in I4.
@@ -917,13 +934,11 @@ Proof.
         replace (Z.to_nat p) with (2 * Z.to_nat ((p + 1) / 2)) by lia. apply vn_i_even, H1.
 Qed.
 
-(* ------------------------------------------------------------------ *)
-(* Soundness of the evaluator on a chain of tapes                      *)
-(* ------------------------------------------------------------------ *)
+(* Soundness of the evaluator on a chain of tapes *)
 
 Record Chain (N1 N2 : N) (T : N -> side) : Prop := {
   c_lo : forall k, (k < N1)%N -> Visit (T k) (T (k + 1)%N);
-  c_mid : (0 < N2)%N -> Visit ([S1; S1; S0] *> T N1) (cD *> T (N1 + 1)%N);
+  c_mid : (0 < N1)%N -> Visit ([S1; S1; S0] *> T N1) (cD *> T (N1 + 1)%N);
   c_hi : forall k, (N1 < k)%N -> (k < N1 + 1 + N2)%N -> Visit (T k) (T (k + 1)%N)
 }.
 
@@ -961,7 +976,7 @@ Proof.
     apply andb_prop in E. destruct E as [E1 E2]. apply N.ltb_lt in E1. apply N.leb_le in E2. auto. }
   destruct (is110 c) eqn:E110.
   { apply is110_ok in E110. subst c.
-    destruct ((k =? N1) && (0 <? N2))%N eqn:E; [|discriminate].
+    destruct ((k =? N1) && (0 <? N1))%N eqn:E; [|discriminate].
     apply andb_prop in E. destruct E as [E1 E2]. apply N.eqb_eq in E1. apply N.ltb_lt in E2. subst k.
     rewrite En. econstructor; [apply (c_mid _ _ _ HT E2) | apply (Hrec _ _ _ _ _ H)]. }
   destruct (strip cD c) as [r|] eqn:P1.
@@ -1017,20 +1032,6 @@ Proof.
   exact (ev_step_sound _ IH _ _ _ _ _ H).
 Qed.
 
-Definition top (X : side) : Q * tape := X <{{F}} [S1; S1; S1] *> blank.
-
-Lemma round_top X Y : Visit X Y -> top X -[tm]->+ top (S0 >> Y).
-Proof.
-  intro H. unfold top.
-  eapply evstep_progress_trans; [apply H|].
-  pose proof (hround Y blank) as Hr.
-  replace ([S1; S1; S1; S0; S0] *> blank) with ([S1; S1; S1] *> blank) in Hr
-    by (cbn [Str_app]; rewrite !blank_cons; reflexivity).
-  replace ([S1; S1; S1; S0] *> blank) with ([S1; S1; S1] *> blank) in Hr
-    by (cbn [Str_app]; rewrite !blank_cons; reflexivity).
-  exact Hr.
-Qed.
-
 Lemma visit_rep m : forall X Y, Visit X Y -> Visit (repP m X) (repP' m Y).
 Proof. induction m as [|m IH]; intros X Y H; cbn [repP repP']; [exact H | exact (r5 _ _ (IH _ _ H))]. Qed.
 
@@ -1055,9 +1056,7 @@ Qed.
 
 End Eval.
 
-(* ------------------------------------------------------------------ *)
-(* Four rounds                                                         *)
-(* ------------------------------------------------------------------ *)
+(* Four rounds *)
 
 Definition Epoch (N1 N2 : N) (B0 B1 : side) : Prop :=
   exists X Lt, VisitN (N.to_nat N1) B0 X /\ Visit ([S1; S1; S0] *> X) (cD *> Lt) /\
@@ -1093,12 +1092,47 @@ Proof.
   rewrite T0, Tend, Str_app_assoc, repP_shift in R. exact R.
 Qed.
 
-(* ------------------------------------------------------------------ *)
-(* From the blank tape                                                 *)
-(* ------------------------------------------------------------------ *)
+(* After a front consumes N1 ordinary visits, the marked visit on 110
+   produces D. Of the a-3 visits after it, leave N1 for the next epoch. *)
+Lemma forever N1 N2 F0 (a : Z) m0 B0 :
+  evRn N1 N2 4 (F0, 0%N) = Some (cP ++ F0, (N1 + 1 + N2)%N) ->
+  Z.to_nat (a-3) = N.to_nat N2 + N.to_nat N1 ->
+  c0 -[tm]->* top (repP m0 (F0 *> B0)) ->
+  (exists X T, VisitN (N.to_nat N1) B0 X /\ Rep T X /\ Safe a T) ->
+  ~halts tm c0.
+Proof.
+  intros Hrun E Hstart [X0 [T0 H0]].
+  eapply multistep_nonhalt; [exact Hstart|].
+  apply progress_nonhalt with (P := fun c => exists m B T X,
+    c = top (repP m (F0 *> B)) /\ VisitN (N.to_nat N1) B X /\ Rep T X /\ Safe a T).
+  - intros c [m [B [T [X [-> [HV [HR HG]]]]]]].
+    destruct (safe_step a T HG) as [Hs HG'].
+    destruct (visit_main T a X HR Hs) as [H [Lt [R' [_ [_ [I3 [I4 I5]]]]]]].
+    rewrite E in I4. apply VN_split in I4. destruct I4 as [B1 [I4 I6]].
+    exists (top (repP (S m) (F0 *> B1))). split.
+    + exists (S m), B1, (paint a T ++ bitsZ (lastA a T)), R'. split; [reflexivity|]. split; [exact I6|]. eauto.
+    + apply (epoch N1 N2 F0 Hrun). exists X, Lt. auto.
+  - exists m0, B0, T0, X0. auto.
+Qed.
+
+Definition G := [S0; S0; S1; S1; S1; S0; S0].
+Lemma short_front : evRn 1 0 4 (G, 0%N) = Some (cP ++ G, 2%N).
+Proof. vm_compute. reflexivity. Qed.
+
+Lemma small_nonhalt :
+  c0 -[tm]->* top (G *> cI *> blank) -> ~halts tm c0.
+Proof.
+  intro H0.
+  apply (forever 1 0 G 4%Z 0 (cI *> blank) short_front eq_refl); [exact H0|].
+  exists (cO *> cO *> blank), [Lo;Lo]. split.
+  - apply VN_one, r3, v_blank.
+  - split; [repeat constructor|exact short_ok].
+Qed.
 
 Lemma chain_blank : Chain 0 0 (fun _ => blank).
 Proof. constructor; intros; lia. Qed.
+
+Hypothesis hstart : c0 -[tm]->* top ([S0; S0; S1; S1; S1] *> blank).
 
 Lemma base_reach : c0 -[tm]->* top (repP 11 (Fc *> enc W12 blank)).
 Proof.
@@ -1113,22 +1147,77 @@ Proof.
   - rewrite enc_encl. unfold base_out. rewrite Str_app_assoc, rep0_blank. reflexivity.
 Qed.
 
-Theorem nonhalt : ~ halts tm c0.
+Lemma large_nonhalt : ~halts tm c0.
 Proof.
-  intro Hh. apply (halts_evstep_iff _ _ _ base_reach) in Hh. revert Hh.
-  apply progress_nonhalt with (P := fun c => exists m B0 T X,
-    c = top (repP m (Fc *> B0)) /\ VisitN (N.to_nat 2047) B0 X /\ Rep T X /\ Good T).
-  - intros c [m [B0 [T [X [-> [HV [HR HG]]]]]]].
-    destruct (good_step T HG) as [Hs HG'].
-    destruct (visit_main T a0 X HR Hs) as [H [Lt [R' [_ [_ [I3 [I4 I5]]]]]]].
-    replace (Z.to_nat (a0 - 3)) with (N.to_nat 253952 + N.to_nat 2047) in I4 by (unfold a0; lia).
-    apply VN_split in I4. destruct I4 as [B1 [I4 I6]].
-    exists (top (repP (S m) (Fc *> B1))). split.
-    + exists (S m), B1, (advance T), R'. auto.
-    + apply (epoch 2047 253952 Fc front_run). exists X, Lt. auto.
-  - destruct (padv_ok W12 2047%Z ltac:(lia)) as [Y [HV HR]].
-    exists 11, (enc W12 blank), T12, Y.
-    rewrite T12_eq in HR.
-    split; [reflexivity|]. split; [exact HV|]. split; [exact HR|].
-    left. reflexivity.
+  apply (forever 2047 253952 Fc 256002%Z 11 (enc W12 blank) front_run);
+    [lia|exact base_reach|].
+  destruct (padv_ok W12 2047%Z ltac:(lia)) as [Y [HV HR]].
+  exists Y, T12. split; [exact HV|]. split; [exact HR|exact long_ok].
 Qed.
+End Visits.
+
+(* Instantiate the seven rules, round and blank entry on the actual tables. *)
+Local Open Scope sym_scope.
+
+Ltac use_visit H := eapply evstep_trans; [apply progress_evstep; apply H|].
+
+Ltac short_machine t :=
+  apply (small_nonhalt t
+    (fun X Y => forall l, l {{B}}> X -[t]->+ l <{{C}} Y)
+    (fun X => const 0 <* [1;1;1] {{B}}> X));
+  [ intros X l; execute
+  | intros X l; execute
+  | intros X Y H l; start_progress; use_visit H; execute
+  | intros X Y Z H K l; start_progress; use_visit H; execute; use_visit K; execute
+  | intros X Y H l; start_progress; use_visit H; execute
+  | intros X Y H l; start_progress; use_visit H; execute
+  | intros X Y Z H K l; start_progress; use_visit H;
+    mid (l << 0 << 1 << 1 << 1 {{B}}> 1 >> 1 >> 0 >> Y);
+    [execute|use_visit K; execute]
+  | intros X Y H; eapply progress_evstep_trans; [apply H|]; execute
+  | solve_init ].
+
+Ltac left_visit X q r w H :=
+  eapply evstep_trans with (c' := X <{{q}} w *> r); [execute|];
+  eapply evstep_trans; [apply H|].
+
+Ltac long_machine t q :=
+  apply (large_nonhalt t
+    (fun X Y => forall r, X <{{q}} r -[t]->* Y {{B}}> r)
+    (fun X => X <{{q}} [1;1;1] *> blank));
+  [ intros X r; execute
+  | intros X r; execute
+  | intros X Y H r; left_visit X q r [1;1;0;1] H; execute
+  | intros X Y Z H K r; left_visit X q r [1;1;0;0] H;
+    left_visit Y q r [1;1;1;0] K; execute
+  | intros X Y H r; left_visit X q r [1;1;1;0;1] H; execute
+  | intros X Y H r; left_visit X q r [1;1;0;1;1;0;1] H; execute
+  | intros X Y Z H K r; left_visit X q r [1;1;0;1;1;0;0] H;
+    eapply evstep_trans with (c' := ([1;1;0] *> Y) <{{q}} [1;1;1;0] *> r);
+    [destruct Y as [y Y]; destruct y; execute | eapply evstep_trans; [apply K|]; execute]
+  | intros X Y H; eapply evstep_progress_trans; [apply H|]; start_progress
+  | solve_init ].
+
+Module TM1.
+Definition tm := Eval compute in (TM_from_str "1RB1RF_1RC0RF_0RD0LC_1LE1RA_1LC---_0LD0RE").
+Theorem nonhalt: ~halts tm c0.
+Proof. short_machine tm. Qed.
+End TM1.
+
+Module TM2.
+Definition tm := Eval compute in (TM_from_str "1RB1RF_1RC0RF_0RD0LC_1LE1RA_1LC---_1RB0RE").
+Theorem nonhalt: ~halts tm c0.
+Proof. short_machine tm. Qed.
+End TM2.
+
+Module TM3.
+Definition tm := Eval compute in (TM_from_str "1RB---_0LC0RB_1RA1LD_1LE1LF_1LB0LF_0RC0LA").
+Theorem nonhalt: ~halts tm c0.
+Proof. long_machine tm E. Qed.
+End TM3.
+
+Module TM4.
+Definition tm := Eval compute in (TM_from_str "1RB---_0LC0RB_1RA1LD_0RD1LE_1LF0LA_1LB0LE").
+Theorem nonhalt: ~halts tm c0.
+Proof. long_machine tm F. Qed.
+End TM4.
