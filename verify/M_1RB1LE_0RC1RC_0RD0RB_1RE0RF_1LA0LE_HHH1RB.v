@@ -2530,14 +2530,14 @@ Proof.
       pt Hr1; epstep Hr2; pt Hprep; pt HsB; pt (HcsB t LfB); pt Hs3; pt Hs4; exact Hs5.
 Qed.
 
-Lemma barrier_nonhalt uA uB nb_ev LpB RpB L0 z0 H0 :
+Lemma barrier_nonhalt uA uB nb_ev LpB RpB L0 z0 H0 {start} :
   USem uA ->
   USemAt uB LpB RpB ->
   EvSem nb_ev LpB (retEntry uB RpB (e5_ret uA uB)) ->
   barrierOK uA uB nb_ev = true ->
   clauseAOK (u_M uA) z0 H0 = true ->
-  c0 -->* cfgC L0 (encF [B z0 H0]) ->
-  ~ halts tm c0.
+  start -->* cfgC L0 (encF [B z0 H0]) ->
+  ~ halts tm start.
 Proof.
   intros HuA HuB Hnb Hbar HclA Hinit.
   set (M := u_M uA) in *.
@@ -2556,7 +2556,7 @@ Proof.
     repeat split; try exact I; try qlia; assumption.
 Qed.
 
-Definition run_cert_gen (K waves fuel : nat) : option bool :=
+Definition run_cert_gen_from (initial : list Item) (K waves fuel : nat) : option bool :=
   let? e1 := foldM (feed fuel []) base_items EEmpty in
   let? entries := runWaves K fuel [] (Some base_cutoff) e1 in
   let '(us, _) := entries in
@@ -2564,7 +2564,7 @@ Definition run_cert_gen (K waves fuel : nat) : option bool :=
   | uA :: uB :: _ =>
       let? nb_ev := feed fuel us uB.(u_p)
         (B uB.(u_a) (e5_ret uA uB)) in
-      let? ew := feed fuel us EEmpty blank_item in
+      let? ew := foldM (feed fuel us) initial EEmpty in
       let? wave := runWaves waves fuel us None ew in
       let '(_, e) := wave in
       match e with
@@ -2575,6 +2575,8 @@ Definition run_cert_gen (K waves fuel : nat) : option bool :=
   | _ => None
   end.
 
+Definition run_cert_gen := run_cert_gen_from [blank_item].
+
 Lemma init_to_blank : exists L, c0 -->+ cfgC L (encF [blank_item]).
 Proof.
   destruct (checkReq_sound _ _ _ _ _ macro_blank) as [Lo Hs].
@@ -2584,10 +2586,11 @@ Proof.
   unfold encF; cbn [blank_item encI]; use_prog H'.
 Qed.
 
-Lemma run_cert_sound K waves fuel :
-  run_cert_gen K waves fuel = Some true -> ~ halts tm c0.
+Lemma run_cert_sound_from initial start K waves fuel :
+  (exists L, start -->* cfgC L (encF initial)) ->
+  run_cert_gen_from initial K waves fuel = Some true -> ~ halts tm start.
 Proof.
-  unfold run_cert_gen; intro Hchk.
+  unfold run_cert_gen_from; intros Hinit Hchk.
   inv_bind Hchk e1 Hf1.
   inv_bind Hchk entries Hbu; destruct entries as [us eK].
   pose proof (foldM_sound (feed fuel []) (feed_sound fuel [] (Forall_nil _))
@@ -2602,11 +2605,11 @@ Proof.
   inv_bind Hchk wave Hch; destruct wave as [usW eW].
   destruct eW as [| | |[| | |] aW GW]; try discriminate.
   inv Hchk; splb.
-  pose proof (feed_sound fuel _ Hus EEmpty [] P0 _ _
-                evSem_empty Hfw) as Hew.
+  pose proof (foldM_sound _ (feed_sound fuel _ Hus)
+                initial EEmpty [] P0 ew evSem_empty Hfw) as Hew.
   destruct (runWaves_sound waves fuel _ None ew [] _ _ _ Hus Hew I Hch)
     as (Lw & Rw & _ & (LpW & RpW & HpW & HcallW) & Hreq).
-  destruct init_to_blank as [L1 Hs0], (Hreq L1) as [L2 Hs1],
+  destruct Hinit as [L1 Hs0], (Hreq L1) as [L2 Hs1],
     (callSem_nil _ _ _ _ _ HcallW L2) as [L3 Hs2],
     (HpW [B aW (3 * GW + 4)] L3) as [L0 Hs3].
   destruct HuB as (LpB & RpB & HuB).
@@ -2614,7 +2617,15 @@ Proof.
   pose proof (feed_sound fuel _ Hus _ _ _ _ _ HpB HfeedNb) as Hnb.
   eapply (barrier_nonhalt uA uB nb_ev LpB RpB L0 aW (3 * GW + 4) HuA HuB Hnb);
     [ assumption | assumption | ].
-  etp Hs0; et Hs1; etp Hs2; exact Hs3.
+  et Hs0; et Hs1; etp Hs2; exact Hs3.
+Qed.
+
+Lemma run_cert_sound K waves fuel :
+  run_cert_gen K waves fuel = Some true -> ~ halts tm c0.
+Proof.
+  apply run_cert_sound_from.
+  destruct init_to_blank as [L H].
+  exists L; apply progress_evstep; exact H.
 Qed.
 
 Definition cert_cache_waves : nat := 389%nat.
