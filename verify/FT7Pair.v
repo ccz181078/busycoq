@@ -1,27 +1,21 @@
-(** BB(6) holdout 1RB1LE_0RC1RC_0RD0RB_1RE0RF_1LA0LE_---1RB does not halt.
-    Single-file BusyCoq proof: canonical list-sym TM bridge, flat non-recursive
-    symbolic RLE runner + 5 kernel-checked macros, specialized frames & unified
-    guardTail_complete, small-step block machine laws, Bellman-Ford potential &
-    single-clause ClA invariant with return continuations, and a
-    persistent-continuation evaluator (zero stored certificate data). *)
-
-From BusyCoq Require Import Individual62.
+(* Fractal type 7, machines 22 and 21. Based on ddwalias's BusyCoq PR #158.
+   Both blank starts reach the same call system. The cache and the two
+   paths to its inductive invariant are computed, not stored as traces. *)
+From BusyCoq Require Import Individual62 ES_v3.
 From Coq Require Import NArith Lia String Bool List.
 Import ListNotations.
 Local Open Scope list_scope.
 Local Open Scope N_scope.
 Local Set Default Goal Selector "!".
 
-Definition tm :=
-  Eval compute in (TM_from_str "1RB1LE_0RC1RC_0RD0RB_1RE0RF_1LA0LE_---1RB"%string).
+Module TM22.
+Definition tm := Eval compute in (TM_from_str "1RB1LE_0RC1RC_0RD0RB_1RE0RF_1LA0LE_---1RB").
 
 Local Notation "c --> c'" := (c -[ tm ]-> c') (at level 40).
 Local Notation "c -->* c'" := (c -[ tm ]->* c') (at level 40).
 Local Notation "c -->+ c'" := (c -[ tm ]->+ c') (at level 40).
 
-(* ================================================================== *)
-(* 1. Arithmetic Tactics & Canonical list sym TM Bridge                *)
-(* ================================================================== *)
+(* Arithmetic and tape notation. *)
 
 Lemma some_inj {A} {x y : A} : Some x = Some y -> x = y.
 Proof. congruence. Qed.
@@ -138,33 +132,11 @@ Ltac inv_when H :=
 
 (* Expose the lower bound and parity checked by g_okb. *)
 Ltac splg := unfold g_okb in *; splb.
-
-Fixpoint list_eqb {A} (eqb : A -> A -> bool) (xs ys : list A) : bool :=
-  match xs, ys with
-  | [], [] => true
-  | x :: xs', y :: ys' => eqb x y && list_eqb eqb xs' ys'
-  | _, _ => false
-  end.
-
-Lemma list_eqb_eq {A} (eqb : A -> A -> bool) :
-  (forall x y, eqb x y = true -> x = y) ->
-  forall xs ys, list_eqb eqb xs ys = true -> xs = ys.
-Proof.
-  intro Heq.
-  induction xs as [|x xs IH]; destruct ys as [|y ys]; cbn; try discriminate; auto.
-  intro H; splb; f_equal; [ apply Heq | apply IH ]; assumption.
-Qed.
-
 (* Canonical list sym building blocks via BusyCoq's lpow *)
 
 Definition lp {A} (xs : list A) (n : N) : list A := lpow xs (N.to_nat n).
 Arguments lp {A} _ _ : simpl never.
 
-(* r1 and r0 repeat raw tape ones and zeros, while rA repeats [S1; S0].
-   A gap of length v is rP v = 0^v 1, so rP 0 is the singleton [S1].
-   RZ k and c_zeros_even count zero-length gaps using r1 k on the right,
-   while L0 k counts raw zeros using r0 k on the left. The names c_0_0,
-   c_1_0_0 and c_2_nil refer to gap lengths. *)
 Local Notation r1 k := (lp [S1] k).
 Local Notation r0 k := (lp [S0] k).
 Local Notation rA k := (lp [S1; S0] k).
@@ -256,13 +228,7 @@ Proof. cstep. Qed.
 Lemma c_0_0 L R : cfgC L (r1 2 ++ R) -->+ cfgC (rA 1 ++ L) R.
 Proof. cstep. Qed.
 
-Lemma c_1_0_nil L : cfgC L (rP 1 ++ r1 1) -->+ cfgC (r0 1 ++ rA 1 ++ r0 1 ++ L) [].
-Proof. cstep. Qed.
-
 Lemma c_1_0_0 L R : cfgC L (rP 1 ++ r1 2 ++ R) -->+ cfgC (r1 2 ++ r0 2 ++ L) R.
-Proof. cstep. Qed.
-
-Lemma c_2_nil L : cfgC L (rP 2) -->+ cfgE L [].
 Proof. cstep. Qed.
 
 Lemma e_nil D : cfgE [] D -->+ cfgC (r1 2) D.
@@ -303,30 +269,14 @@ Proof.
   rewrite lp_add; cstep.
 Qed.
 
-Lemma e_sweep_ones m l r :
-  E;; (l <* ([S1] ^^ m)) {{S1}} r -->+
-  E;; Streams.tl l {{Streams.hd l}} ([S0] ^^ m *> S0 >> r).
-Proof.
-  revert r; induction m as [|m IH]; intro r; cbn [lpow app Str_app].
-  - apply progress_base; eapply step_left; reflexivity.
-  - eapply progress_step; [ eapply step_left; reflexivity | ].
-    cbn [move_left Streams.hd Streams.tl].
-    rewrite <- lpow_shift1; exact (IH (S0 >> r)).
-Qed.
-
 Lemma e_pos_0 k U D :
   1 <= k -> cfgE (r1 k ++ r0 1 ++ U) D -->+ cfgE U (rP (k - 1) ++ r1 1 ++ D).
 Proof.
-  intro; unfold cfgE, lp.
-  replace (N.to_nat k) with (S (N.to_nat (k - 1))) by qlia.
-  cbn [lpow app Str_app]; rewrite !Str_app_assoc; cbn [Str_app].
-  eapply progress_step; [ eapply step_left; reflexivity | ].
-  cbn [move_left Streams.hd Streams.tl].
-  destruct (N.to_nat (k - 1)) as [|m]; cbn [lpow app Str_app]; [ start_progress | ].
-  eapply progress_step; [ eapply step_left; reflexivity | ].
-  cbn [move_left Streams.hd Streams.tl].
-  rewrite <- lpow_shift1.
-  exact (e_sweep_ones m (const S0 <* U << S0) (S1 >> S1 >> (D *> const S0))).
+  intro; unfold cfgE, lp; rewrite !Str_app_assoc.
+  replace (N.to_nat k) with (1+N.to_nat (k-1))%nat by lia.
+  generalize (N.to_nat (k-1)) (const S0 <* U) (D *> const S0).
+  change (N.to_nat 1) with 1%nat.
+  intros n l r; es' n & l r.
 Qed.
 
 Lemma e_pos_nil k D :
@@ -339,13 +289,12 @@ Proof.
     rewrite <- const_unfold; reflexivity.
 Qed.
 
-Lemma c_zeros_even q L R : cfgC L (r1 (2 * q) ++ R) -->* cfgC (rA q ++ L) R.
+Lemma c_zeros_even q L R : cfgC L (r1 (2*q) ++ R) -->* cfgC (rA q ++ L) R.
 Proof.
-  revert L; induction q as [|q IH] using N.peano_ind; intro L.
-  - apply evstep_refl'; f_equal; sym_eq.
-  - replace (r1 (2 * N.succ q) ++ R) with (r1 2 ++ r1 (2 * q) ++ R) by sym_eq.
-    etp (c_0_0 L _); et (IH (rA 1 ++ L)).
-    apply evstep_refl'; f_equal; sym_eq.
+  unfold cfgC, lp; rewrite !Str_app_assoc, N.mul_comm, N2Nat.inj_mul.
+  generalize (N.to_nat q) (const S0 <* L) (R *> const S0).
+  change (N.to_nat 2) with 2%nat.
+  intros n l r; es' n & l r.
 Qed.
 
 Lemma c_zeros_even_pos q L R : 1 <= q -> cfgC L (r1 (2 * q) ++ R) -->+ cfgC (rA q ++ L) R.
@@ -375,441 +324,162 @@ Qed.
 Definition ReqDesc (R R' : list sym) : Prop :=
   forall L, exists L', cfgC L R -->+ cfgC L' R'.
 
-(* ================================================================== *)
-(* 2. Flat Non-Recursive Symbolic RLE Runner & 5 Macros                *)
-(* ================================================================== *)
-
-(* RZ counts consecutive zero gaps, each encoded by rP 0 = [S1]. *)
-Inductive LTok :=
-| L1 (v : N)
-| L0 (k : N)
-| LA (m : N).
-
-Inductive RTok :=
-| RZ (k : N)
-| RN (s : bool) (c : N).
-
-Local Notation RP v := (RN false v).
-Local Notation RS c := (RN true c).
-
-Definition rtok_eqb (x y : RTok) : bool :=
-  match x, y with
-  | RZ u, RZ v => u =? v
-  | RN s1 u, RN s2 v => Bool.eqb s1 s2 && (u =? v)
-  | _, _ => false
+(* One stack alphabet for both sides.  Omission of a symbol at either
+   end is a failed match on an open segment, a blank on the whole tape.
+   The two long runs reversed by C and E are stored in one cell each. *)
+Inductive Tok := Z0 | Ones (k : N) | Alt (k : N).
+Definition word t :=
+  match t with Z0 => r0 1 | Ones k => r1 k | Alt k => rA k end.
+Fixpoint dec ts :=
+  match ts with [] => [] | t::r => word t ++ dec r end.
+Definition zeros k := repeat Z0 (N.to_nat k).
+Definition push t r :=
+  match t, r with
+  | Ones 0, _ | Alt 0, _ => r
+  | Ones k, Ones n::u => Ones (k+n)::u
+  | Alt k, Alt n::u => Alt (k+n)::u
+  | _, _ => t::r
   end.
 
-Lemma rtok_eqb_eq x y : rtok_eqb x y = true -> x = y.
+Lemma dec_app x y : dec (x ++ y) = dec x ++ dec y.
+Proof. induction x; cbn [dec app]; [reflexivity | now rewrite IHx, app_assoc]. Qed.
+
+Lemma dec_zeros k : dec (zeros k) = r0 k.
 Proof.
-  destruct x as [u|s1 u], y as [v|s2 v]; cbn; intro H; splb; congruence.
+  unfold zeros, lp; induction (N.to_nat k); cbn [dec repeat lpow word]; now f_equal.
 Qed.
 
-Ltac inv_rtok_eq :=
-  match goal with
-  | H : list_eqb rtok_eqb _ _ = true |- _ => apply (list_eqb_eq _ rtok_eqb_eq) in H; subst
-  end.
-
-Definition decLt (t : LTok) : list sym :=
-  match t with
-  | L1 v => r1 v
-  | L0 k => r0 k
-  | LA m => rA m
-  end.
-
-Fixpoint decL (L : list LTok) : list sym :=
-  match L with
-  | [] => []
-  | t :: ts => decLt t ++ decL ts
-  end.
-
-Definition rnVal (n : N) (s : bool) (v : N) : N := if s then v + n else v.
-
-Lemma rnVal_ge n s v : v <= rnVal n s v.
-Proof. destruct s; cbn; lia. Qed.
-
-Lemma rnVal_sub n s v k : k <= v -> rnVal n s v - k = rnVal n s (v - k).
-Proof. destruct s; cbn; lia. Qed.
-
-Lemma rnVal_add n s v k : rnVal n s v + k = rnVal n s (v + k).
-Proof. destruct s; cbn; lia. Qed.
-
-Definition decRt (n : N) (t : RTok) : list sym :=
-  match t with
-  | RZ k => r1 k
-  | RN s v => rP (rnVal n s v)
-  end.
-
-Fixpoint decR (n : N) (R : list RTok) : list sym :=
-  match R with
-  | [] => []
-  | t :: ts => decRt n t ++ decR n ts
-  end.
-
-Lemma decL_app Ls1 Ls2 : decL (Ls1 ++ Ls2) = decL Ls1 ++ decL Ls2.
+Lemma dec_push t r : dec (push t r) = word t ++ dec r.
 Proof.
-  induction Ls1 as [|t ts IH]; [ reflexivity | ].
-  cbn [app decL]; rewrite IH, app_assoc; reflexivity.
-Qed.
-
-Lemma decR_app n R1 R2 : decR n (R1 ++ R2) = decR n R1 ++ decR n R2.
-Proof.
-  induction R1 as [|t ts IH]; [ reflexivity | ].
-  cbn [app decR]; rewrite IH, app_assoc; reflexivity.
-Qed.
-
-Definition lCons (t : LTok) (L : list LTok) : list LTok :=
-  match t with
-  | L1 v => if v =? 0 then L else match L with L1 u :: r => L1 (v + u) :: r | _ => t :: L end
-  | L0 k => if k =? 0 then L else match L with L0 j :: r => L0 (k + j) :: r | _ => t :: L end
-  | LA m => if m =? 0 then L else match L with LA j :: r => LA (m + j) :: r | _ => t :: L end
-  end.
-
-Definition rCons (t : RTok) (R : list RTok) : list RTok :=
-  match t with
-  | RZ k => if k =? 0 then R else match R with RZ j :: r => RZ (k + j) :: r | _ => t :: R end
-  | RN s v =>
-      if negb s && (v =? 0) then
-        match R with RZ j :: r => RZ (j + 1) :: r | _ => RZ 1 :: R end
-      else t :: R
-  end.
-
-Arguments lCons _ _ : simpl never.
-Arguments rCons _ _ : simpl never.
-
-Lemma decL_lCons t L : decL (lCons t L) = decL (t :: L).
-Proof.
-  destruct t as [v|k|m]; unfold lCons;
-    destruct (_ =? 0) eqn:H0; splb; try (subst; cbn [decL decLt]; sym_eq);
-    destruct L as [|[?|?|?] r]; cbn [decL decLt]; try reflexivity; sym_eq.
-Qed.
-
-Lemma decR_rCons n t R : decR n (rCons t R) = decR n (t :: R).
-Proof.
-  destruct t as [k|[|] v]; unfold rCons; try reflexivity; cbn [negb andb];
-    destruct (_ =? 0) eqn:H0; splb; subst;
-    destruct R as [|[?|? ?] r]; cbn [decR decRt rnVal]; try reflexivity; sym_eq.
+  destruct t as [|[|k]|[|k]], r as [|[] u]; cbn [push dec word]; try reflexivity;
+    rewrite lp_add, app_assoc; reflexivity.
 Qed.
 
 Ltac tok_norm :=
-  repeat (rewrite decL_app
-       || rewrite decR_app
-       || rewrite decL_lCons
-       || rewrite decR_rCons
-       || cbn [decL decLt decR decRt rnVal]);
+  repeat (rewrite dec_app || rewrite dec_push || rewrite dec_zeros || cbn [dec word]);
   sym_eq.
-
 Ltac use_prog H := eapply (progress_conv H); f_equal; tok_norm.
 
-Inductive SymState :=
-| STC (L : list LTok) (R : list RTok)
-| STE (L : list LTok) (R : list RTok).
-
-Definition symConsumeOne (allowEnd : bool) (Ls : list LTok) (Rs : list RTok)
-    : option SymState :=
-  match Rs with
-  | [] => when allowEnd; Some (STC Ls [])
-  | RN s v :: rest => when 1 <=? v; Some (STC Ls (rCons (RN s (v - 1)) rest))
+Inductive Scan := SC (l r : list Tok) | SE (l r : list Tok).
+Definition read0 (blank : bool) l r :=
+  match r with
+  | Z0::s => Some (SC l s)
+  | [] => when blank; Some (SC l [])
+  | _ => None
+  end.
+Definition scan (blank : bool) (st : option Scan) :=
+  let? s := st in
+  match s with
+  | SC l [] => when blank; Some (SE l [Ones 2])
+  | SC l (Ones k::r) =>
+      if k =? 1 then read0 blank (Z0::Z0::l) r
+      else when 2 <=? k; Some (SC (push (Alt (k/2)) l) (push (Ones (k mod 2)) r))
+  | SC l (Z0::Ones k::r) =>
+      if k =? 2 then read0 blank (Z0::Alt 1::Z0::l) r
+      else when 3 <=? k; Some (SC (Ones 2::Z0::Z0::l) (push (Ones (k-3)) r))
+  | SC l (Z0::Z0::Ones k::r) =>
+      when 1 <=? k; Some (SE l (Z0::Z0::push (Ones (k-1)) r))
+  | SC l (Z0::Z0::Z0::r) => Some (SE l (push (Ones 2) r))
+  | SE [] r => when blank; Some (SC [Ones 2] r)
+  | SE (Z0::l) r => Some (SC (push (Ones 2) l) r)
+  | SE (Alt k::l) r => when 1 <=? k; Some (SE l (push (Ones (2*k)) r))
+  | SE (Ones k::l) r =>
+      when 1 <=? k;
+      let r' := push (Ones 2) r in
+      match l with
+      | [] => when blank; Some (SC [Ones 2] (zeros (k-1) ++ r'))
+      | Z0::t => Some (SE t (zeros (k-1) ++ r'))
+      | Alt m::t => when 1 <=? m; Some (SE (push (Alt (m-1)) t) (zeros k ++ r'))
+      | _ => None
+      end
   | _ => None
   end.
 
-Definition symStepC (allowEnd : bool) (Ls : list LTok) (Rs : list RTok) : option SymState :=
-  match Rs with
-  | [] => when allowEnd; Some (STE Ls [RZ 2])
-  | RZ k :: rest =>
-      when negb (k =? 0);
-      if k mod 2 =? 0 then Some (STC (lCons (LA (k / 2)) Ls) rest)
-      else if k =? 1 then symConsumeOne allowEnd (lCons (L0 2) Ls) rest
-      else Some (STC (lCons (LA (k / 2)) Ls) (RZ 1 :: rest))
-  | RN s v :: rest =>
-      if 3 <=? v then Some (STE Ls (rCons (RZ 2) (rCons (RN s (v - 3)) rest)))
-      else when negb s;
-      if v =? 1 then
-        match rest with
-        | RZ k :: r2 =>
-            if k =? 1 then
-              symConsumeOne allowEnd (lCons (L0 1) (lCons (LA 1) (lCons (L0 1) Ls))) r2
-            else when 2 <=? k;
-              Some (STC (lCons (L1 2) (lCons (L0 2) Ls)) (rCons (RZ (k - 2)) r2))
-        | _ => None
-        end
-      else when v =? 2;
-        match rest with
-        | [] => when allowEnd; Some (STE Ls [])
-        | RZ k :: r2 =>
-            when 1 <=? k; Some (STE Ls (RP 2 :: rCons (RZ (k - 1)) r2))
-        | RN s2 v2 :: r2 => Some (STE Ls (RN s2 (v2 + 2) :: r2))
-        end
+Definition atScan L R s :=
+  match s with
+  | SC l r => cfgC (dec l ++ L) (dec r ++ R)
+  | SE l r => cfgE (dec l ++ L) (dec r ++ R)
   end.
 
-Definition symStepE (allowEnd : bool) (Ls : list LTok) (Rs : list RTok) : option SymState :=
-  match Ls with
-  | [] => when allowEnd; Some (STC [L1 2] Rs)
-  | L0 z :: r =>
-      when 1 <=? z; Some (STC (lCons (L1 2) (lCons (L0 (z - 1)) r)) Rs)
-  | LA m :: r =>
-      when 1 <=? m; Some (STE r (rCons (RZ (2 * m)) Rs))
-  | L1 v :: r =>
-      when negb (v =? 0);
-      match r with
-      | [] => when allowEnd; Some (STC [L1 2] (rCons (RP (v - 1)) (rCons (RZ 1) Rs)))
-      | L0 z :: r' =>
-          when 1 <=? z;
-          Some (STE (lCons (L0 (z - 1)) r') (rCons (RP (v - 1)) (rCons (RZ 1) Rs)))
-      | LA m :: r' =>
-          when 1 <=? m;
-          Some (STE (lCons (LA (m - 1)) r') (rCons (RP v) (rCons (RZ 1) Rs)))
-      | L1 _ :: _ => None
-      end
-  end.
-
-Definition symStep (allowEnd : bool) (st : option SymState) : option SymState :=
-  let? state := st in
-  match state with
-  | STC Ls Rs => symStepC allowEnd Ls Rs
-  | STE Ls Rs => symStepE allowEnd Ls Rs
-  end.
-
-Definition symRun (allowEnd : bool) (sw : positive) (L : list LTok) (R : list RTok)
-    : option SymState :=
-  Pos.iter (symStep allowEnd) (Some (STC L R)) sw.
-
-Definition stCfg (n : N) (Lt W : list sym) (st : SymState) : Q * tape :=
-  match st with
-  | STC Ls Rs => cfgC (decL Ls ++ Lt) (decR n Rs ++ W)
-  | STE Ls Rs => cfgE (decL Ls ++ Lt) (decR n Rs ++ W)
-  end.
-
-Definition symRel (allowEnd : bool) (st1 st2 : option SymState) : Prop :=
-  match st1, st2 with
-  | _, None => True
-  | None, Some _ => False
-  | Some s1, Some s2 =>
-      forall n Lt W,
-        (allowEnd = true -> Lt = [] /\ W = []) -> stCfg n Lt W s1 -->+ stCfg n Lt W s2
-  end.
-
-Lemma symRel_when ae s (b : bool) k :
-  (b = true -> symRel ae s k) -> symRel ae s (when b; k).
-Proof. destruct b; intro H; [ exact (H eq_refl) | destruct s; exact I ]. Qed.
-
-Ltac sym_when H := apply symRel_when; intro H; splb.
-
-Lemma symConsumeOne_sound ae Li Lo prefix R :
-  (forall n Lt, cfgC (decL Li ++ Lt) (decR n prefix) -->+ cfgC (decL Lo ++ Lt) []) ->
-  (forall n Lt k W, 1 <= k ->
-     cfgC (decL Li ++ Lt) (decR n prefix ++ rP k ++ W) -->+
-     cfgC (decL Lo ++ Lt) (rP (k - 1) ++ W)) ->
-  symRel ae (Some (STC Li (prefix ++ R))) (symConsumeOne ae Lo R).
+Lemma scan_ok b L R s t :
+  (b = true -> L = [] /\ R = []) ->
+  scan b (Some s) = Some t -> atScan L R s -->+ atScan L R t.
 Proof.
-  intros Hnil Hpos; destruct R as [|[|s v] rest]; cbn [symConsumeOne]; try exact I.
-  - sym_when Hae.
-    intros n Lt W HW; destruct (HW Hae) as [_ ->]; cbn [stCfg].
-    use_prog (Hnil n Lt).
-  - sym_when Hv.
-    intros n Lt W _; cbn [stCfg]; rewrite decR_app, decR_rCons.
-    cbn [decR decRt]; rewrite <- rnVal_sub by lia.
-    use_prog (Hpos n Lt (rnVal n s v) (decR n rest ++ W)
-                (N.le_trans _ _ _ Hv (rnVal_ge n s v))).
+  intro Hb.
+  Ltac go :=
+    let Hs := fresh in cbn [scan obind read0]; intro Hs;
+    repeat match type of Hs with
+    | (if ?b then _ else _) = _ => destruct b eqn:?; try discriminate
+    end; try discriminate; inv Hs; splb;
+    try match goal with HH : true = true -> _ |- _ => destruct (HH eq_refl) as [-> ->] end;
+    cbn [atScan]; repeat (rewrite dec_app || rewrite dec_push || rewrite dec_zeros || cbn [dec word]);
+    rewrite ?app_nil_r, <- ?app_assoc.
+  destruct s as [l [|[|k|] r] | [|[|k|m] l] r]; try discriminate.
+  - go; apply c_nil.
+  - destruct r as [|[|k|] u]; try discriminate.
+    + destruct u as [|[|v|] u]; try discriminate.
+      * go; cstep.
+      * go; replace v with (1+(v-1)) at 1 by lia; rewrite lp_add; cstep.
+    + destruct (k =? 2) eqn:Hk.
+      * apply N.eqb_eq in Hk; subst k; destruct u as [|[] u]; try discriminate; go; cstep.
+      * cbn [scan obind]; rewrite Hk; go.
+        use_prog (c_1_0_0 (dec l ++ L) (r1 (k-3) ++ dec u ++ R)).
+  - destruct (k =? 1) eqn:Hk.
+    + apply N.eqb_eq in Hk; subst k; destruct r as [|[] u]; try discriminate; go; cstep.
+    + cbn [scan obind]; rewrite Hk; go.
+      use_prog (c_zeros_even_pos (k/2) (dec l ++ L) (r1 (k mod 2) ++ dec r ++ R) ltac:(qlia)).
+  - go; apply e_nil.
+  - go; apply e_0.
+  - destruct l as [|[|v|m] u]; try discriminate.
+    + go; use_prog (e_pos_nil k (dec r) ltac:(lia)).
+    + go; use_prog (e_pos_0 k (dec u ++ L) (dec r ++ R) ltac:(lia)).
+    + go.
+    + go; rewrite (lp_pair_pos m ltac:(lia)).
+      use_prog (e_pos_0 (k+1) (rA (m-1) ++ dec u ++ L) (dec r ++ R) ltac:(lia)).
+  - go; apply e_repA_pos; assumption.
 Qed.
 
-Lemma symStepC_sound allowEnd L R :
-  symRel allowEnd (Some (STC L R)) (symStepC allowEnd L R).
+Definition run b n l r := Pos.iter (scan b) (Some (SC l r)) n.
+Lemma run_ok b n l r l' r' :
+  run b n l r = Some (SC l' r') ->
+  forall L R, (b = true -> L=[] /\ R=[]) ->
+    cfgC (dec l ++ L) (dec r ++ R) -->+ cfgC (dec l' ++ L) (dec r' ++ R).
 Proof.
-  destruct R as [|[k|s v] rest]; cbn [symStepC].
-  - sym_when Hae.
-    intros n Lt W HW; destruct (HW Hae) as [_ ->]; apply c_nil.
-  - sym_when Hk0.
-    destruct (k mod 2 =? 0) eqn:Hmod; splb.
-    + intros n Lt W _; cbn [stCfg].
-      use_prog (c_zeros_even_pos (k / 2) (decL L ++ Lt) (decR n rest ++ W) ltac:(qlia)).
-    + destruct (k =? 1) eqn:Hk1; splb.
-      * subst k; apply (symConsumeOne_sound _ _ _ [RZ 1] rest).
-        -- intros n Lt; use_prog (c_0_nil (decL L ++ Lt)).
-        -- intros n Lt k W Hk; use_prog (c_0_pos (decL L ++ Lt) k W Hk).
-      * intros n Lt W _; cbn [stCfg].
-        use_prog (c_zeros_even_pos (k / 2) (decL L ++ Lt)
-                    (r1 1 ++ decR n rest ++ W) ltac:(qlia)).
-  - destruct (3 <=? v) eqn:Hv3.
-    + splb.
-      intros n Lt W _; cbn [stCfg decR decRt].
-      repeat (rewrite decR_rCons || cbn [decR decRt]); rewrite <- rnVal_sub by lia.
-      use_prog (c_ge3 (decL L ++ Lt) (rnVal n s v) (decR n rest ++ W)
-                  (N.le_trans _ _ _ Hv3 (rnVal_ge n s v))).
-    + sym_when Hs; subst s.
-      destruct (v =? 1) eqn:Hv1.
-      * splb; subst v.
-        destruct rest as [|[k|? ?] r2]; try exact I.
-        destruct (k =? 1) eqn:Hk1; splb.
-        -- subst k; apply (symConsumeOne_sound _ _ _ [RP 1; RZ 1] r2).
-           ++ intros n Lt; use_prog (c_1_0_nil (decL L ++ Lt)).
-           ++ intros n Lt k W Hk; use_prog (c_1_0_pos (decL L ++ Lt) k W Hk).
-        -- sym_when Hk2.
-           intros n Lt W _; cbn [stCfg].
-           use_prog (c_1_0_0 (decL L ++ Lt) (r1 (k - 2) ++ decR n r2 ++ W)).
-      * sym_when Hv2; subst v.
-        destruct rest as [|[k|s2 v2] r2].
-        -- sym_when Hae.
-           intros n Lt W HW; destruct (HW Hae) as [_ ->]; cbn [stCfg].
-           use_prog (c_2_nil (decL L ++ Lt)).
-        -- sym_when Hk1.
-           intros n Lt W _; cbn [stCfg].
-           use_prog (c_2_0 (decL L ++ Lt) (r1 (k - 1) ++ decR n r2 ++ W)).
-        -- intros n Lt W _; cbn [stCfg decR decRt]; rewrite <- rnVal_add.
-           use_prog (c_2_cons (decL L ++ Lt) (rnVal n s2 v2) (decR n r2 ++ W)).
+  intros H L R Hb.
+  pose (rel x y := match x, y with
+    | _, None => True | None, _ => False
+    | Some s, Some t => atScan L R s -->+ atScan L R t end).
+  assert (tr : forall x y z, rel x y -> rel y z -> rel x z).
+  { intros [x|] [y|] [z|]; unfold rel; try tauto; apply progress_trans. }
+  assert (step : forall x, rel x (scan b x)).
+  { intros [s|]; [destruct (scan b (Some s)) eqn:E | ]; try exact I.
+    eapply scan_ok; eauto. }
+  assert (it : forall x, rel x (Pos.iter (scan b) x n)).
+  { clear H; induction n; intro x; cbn [Pos.iter].
+    - eapply tr; [eapply tr; apply IHn|apply step].
+    - eapply tr; apply IHn.
+    - apply step. }
+  specialize (it (Some (SC l r))); unfold run in H; rewrite H in it; exact it.
 Qed.
 
-Lemma symStepE_sound allowEnd L R :
-  symRel allowEnd (Some (STE L R)) (symStepE allowEnd L R).
-Proof.
-  destruct L as [|[v|z|m] r]; cbn [symStepE].
-  - sym_when Hae.
-    intros n Lt W HW; destruct (HW Hae) as [-> _]; apply e_nil.
-  - sym_when Hv.
-    destruct r as [|[|z|m] r']; try exact I.
-    + sym_when Hae.
-      intros n Lt W HW; destruct (HW Hae) as [-> _]; cbn [stCfg].
-      use_prog (e_pos_nil v (decR n R ++ W) ltac:(lia)).
-    + sym_when Hz.
-      intros n Lt W _; cbn [stCfg].
-      use_prog (e_pos_0 v (r0 (z - 1) ++ decL r' ++ Lt) (decR n R ++ W) ltac:(lia)).
-    + sym_when Hm.
-      intros n Lt W _; cbn [stCfg decL decLt]; rewrite (lp_pair_pos m Hm).
-      use_prog (e_pos_0 (v + 1) (rA (m - 1) ++ decL r' ++ Lt) (decR n R ++ W) ltac:(lia)).
-  - sym_when Hz.
-    intros n Lt W _; cbn [stCfg].
-    use_prog (e_0 (r0 (z - 1) ++ decL r ++ Lt) (decR n R ++ W)).
-  - sym_when Hm.
-    intros n Lt W _; cbn [stCfg].
-    use_prog (e_repA_pos m (decL r ++ Lt) (decR n R ++ W) Hm).
-Qed.
+(* Finite scans have arbitrary external tapes. A residual left stack
+   is obtained from the computation itself, not supplied as a trace. *)
+Definition leftover s := match s with Some (SC l _) => l | _ => [] end.
 
-Lemma symStep_sound allowEnd st : symRel allowEnd st (symStep allowEnd st).
-Proof.
-  destruct st as [[L R | L R]|]; [ apply symStepC_sound | apply symStepE_sound | exact I ].
-Qed.
+Lemma segment n l r l' r' :
+  run false n l r = Some (SC l' r') -> forall L R,
+    cfgC (dec l ++ L) (dec r ++ R) -->+ cfgC (dec l' ++ L) (dec r' ++ R).
+Proof. intros H L R; apply (run_ok _ _ _ _ _ _ H); discriminate. Qed.
 
-Lemma symRun_sound allowEnd sw Li Ri Le Re :
-  symRun allowEnd sw Li Ri = Some (STC Le Re) ->
-  forall n Lt W,
-    (allowEnd = true -> Lt = [] /\ W = []) ->
-    cfgC (decL Li ++ Lt) (decR n Ri ++ W) -->+ cfgC (decL Le ++ Lt) (decR n Re ++ W).
-Proof.
-  intro H.
-  assert (Htr : forall x y z, symRel allowEnd x y -> symRel allowEnd y z -> symRel allowEnd x z).
-  { intros [s1|] [s2|] [s3|]; cbn [symRel]; try tauto.
-    intros H1 H2 n Lt W HW; pt (H1 n Lt W HW); exact (H2 n Lt W HW). }
-  assert (Hiter : forall x, symRel allowEnd x (Pos.iter (symStep allowEnd) x sw)).
-  { clear H; induction sw as [p IH|p IH|]; intro x; cbn [Pos.iter].
-    - eapply Htr; [ eapply Htr; apply IH | apply symStep_sound ].
-    - eapply Htr; apply IH.
-    - apply symStep_sound. }
-  pose proof (Hiter (Some (STC Li Ri))) as Hr; unfold symRun in H; rewrite H in Hr; exact Hr.
-Qed.
-
-(* Macro checkers & 5 kernel-checked macros *)
-
-Definition P0T : list RTok := [RP 1; RZ 19; RP 2; RZ 92].
+Definition P0T := [Z0; Ones 20; Z0; Z0; Ones 93].
 Definition P0 : list sym := rP 1 ++ r1 19 ++ rP 2 ++ r1 92.
-
-Lemma decR_P0T n : decR n P0T = P0.
-Proof. unfold P0T, P0; tok_norm. Qed.
-
-Definition checkReq (ae : bool) (sw : positive) (Li : list LTok) (Ri Re : list RTok) : bool :=
-  match symRun ae sw Li Ri with
-  | Some (STC _ Ro) => list_eqb rtok_eqb Ro Re
-  | _ => false
-  end.
-
-Lemma checkReq_sound ae sw Li Ri Re :
-  checkReq ae sw Li Ri Re = true ->
-  exists Lo,
-    forall n Lt W,
-      (ae = true -> Lt = [] /\ W = []) ->
-      cfgC (decL Li ++ Lt) (decR n Ri ++ W) -->+ cfgC (decL Lo ++ Lt) (decR n Re ++ W).
-Proof.
-  unfold checkReq; destruct (symRun ae sw Li Ri) as [[Lo Ro | Lo Ro]|] eqn:Hr; try discriminate.
-  intro H; inv_rtok_eq.
-  exists Lo; exact (symRun_sound ae sw Li Ri Lo Re Hr).
-Qed.
-
-Lemma checkReq_desc sw Ri Re :
-  checkReq false sw [] Ri Re = true ->
-  forall n W, ReqDesc (decR n Ri ++ W) (decR n Re ++ W).
-Proof.
-  intro H; destruct (checkReq_sound false sw [] Ri Re H) as [Lo Hs].
-  intros n W L; exists (decL Lo ++ L); exact (Hs n L W ltac:(discriminate)).
-Qed.
-
-Definition checkZZ (sw : positive) (Ri Re : list RTok) : bool :=
-  match symRun false sw [L0 2] Ri with
-  | Some (STC [L1 v] Ro) => (v =? 2) && list_eqb rtok_eqb Ro Re
-  | _ => false
-  end.
-
-Lemma checkZZ_sound sw Ri Re :
-  checkZZ sw Ri Re = true ->
-  forall n W T, cfgC (r0 2 ++ T) (decR n Ri ++ W) -->+ cfgC (r1 2 ++ T) (decR n Re ++ W).
-Proof.
-  unfold checkZZ.
-  destruct (symRun false sw [L0 2] Ri) as [[Lo Ro | Lo Ro]|] eqn:Hr; try discriminate.
-  destruct Lo as [|[v| | ] [|head tail]]; try discriminate.
-  intro H; splb; inv_rtok_eq.
-  intros n W T; pose proof (symRun_sound false sw [L0 2] Ri [L1 2] Re Hr n T W ltac:(discriminate))
-    as Hs; cbn [decL decLt] in Hs; exact Hs.
-Qed.
-
-Definition R_wrap1 : list RTok := [RP 1; RZ 15; RP 2; RZ 3; RP 92; RZ 1; RP 2].
-
-(* Counters and values shared by the symbolic macros and the certificate. *)
 Definition base_z : N := 55.
 Definition base_value : N := 646.
-Definition blank_z : N := 3407.
-Definition blank_value : N := 10702.
+Definition R_wrap1 := [Z0; Ones 16; Z0; Z0; Ones 4] ++ zeros 92 ++ [Ones 2; Z0; Z0; Ones 1].
+Definition R_wrap2 := [Ones 36] ++ zeros 284 ++ [Ones 2; Z0; Z0; Ones 1].
+Definition startB z h := zeros z ++ [Ones 2; Z0; Z0; Ones (1+h)].
 
-(* Check the two call frames and the return that rebuilds P0 for p0_stage1_ev. *)
-Definition checkP0Stages (sw1 sw2 sw3 : positive) : bool :=
-  match symRun false sw1 [] R_wrap1 with
-  | Some (STC (LA a1 :: L0 z1 :: T1) Ro1) =>
-      list_eqb rtok_eqb Ro1 [RP 1] && (1 <=? a1) && (2 <=? z1) &&
-      let left := lCons (L1 2) (lCons (L0 (z1 - 1)) T1) in
-      let right := [RZ (2 * (a1 - 1)); RP 284; RZ 1; RP 2] in
-      match symRun false sw2 left right with
-      | Some (STC (L0 z2 :: LA a2 :: L0 z3 :: T2) Ro2) =>
-          list_eqb rtok_eqb Ro2 [RP 1] && (z2 =? 1) && (a2 =? 1) && (z3 =? 1) &&
-          checkReq false sw3 (lCons (L1 2) T2) [RZ 2; RS 671; RZ 1; RP 2]
-            (P0T ++ [RP base_z; RZ 1; RP 2; RZ base_value; RS 3; RZ 1; RP 2])
-      | _ => false
-      end
-  | _ => false
-  end.
-
-Lemma macro_blank :
-  checkReq true 61086%positive [L0 1; L1 1] []
-    (P0T ++ [RP blank_z; RZ 1; RP 2; RZ blank_value]) = true.
-Proof. vm_check_eq. Qed.
-
-Lemma macro_p0_1 :
-  checkZZ 23%positive [RP 1; RZ 3; RS 16] [RP 3; RZ 1; RP 2; RZ 10; RS 3] = true.
-Proof. vm_check_eq. Qed.
-
-Lemma macro_p0_2 :
-  checkZZ 122%positive
-    [RP 1; RZ 5; RP 2; RZ 10; RS 43]
-    [RP 3; RZ 7; RP 2; RZ 10; RP 2; RZ 33; RS 3] = true.
-Proof. vm_check_eq. Qed.
-
-Lemma macro_p0_3 :
-  checkReq false 480%positive []
-    [RP 1; RZ 11; RP 2; RZ 10; RP 2; RZ 33; RS 109]
-    (P0T ++ [RS 3]) = true.
-Proof. vm_check_eq. Qed.
-
-Lemma macro_p0_stages : checkP0Stages 282%positive 889%positive 2903%positive = true.
-Proof. vm_check_eq. Qed.
-
-(* ================================================================== *)
-(* 3. Specialized Frames, Phi, Paired Guards & guardTail_complete      *)
-(* ================================================================== *)
+(* The left frame drives a sequence of right excursions in pairs. *)
 
 Definition F (p k : N) (L : list sym) : list sym :=
   r1 (p + 1) ++ r0 1 ++ rA k ++ r0 1 ++ L.
@@ -821,77 +491,40 @@ Proof.
   epstep e_repA; apply e_0.
 Qed.
 
-Definition CScanAllA (R : list sym) (q : N) (D : list sym) : Prop :=
-  forall L, cfgC L R -->+ cfgE (rA q ++ L) D.
+(* A signal is one complete right excursion, including the return across
+   every pair 11. No intermediate turning point is part of its interface. *)
+Definition PhiStep (R R' : list sym) :=
+  forall L, cfgC L R -->+ cfgE L R'.
 
-Lemma cScanAllA_0 R D : (forall L, cfgC L R -->+ cfgE L D) -> CScanAllA R 0 D.
-Proof. intros H L; rewrite lp_0; exact (H L). Qed.
+Fixpoint PhiStepNat (n : nat) (R R' : list sym) : Prop :=
+  match n with
+  | O => R = R'
+  | S k => exists U, PhiStep R U /\ PhiStepNat k U R'
+  end.
+Definition PhiStepN (n : N) := PhiStepNat (N.to_nat n).
 
-Definition PhiStep (R R' : list sym) : Prop :=
-  exists q D, CScanAllA R q D /\ R' = r1 (2 * q) ++ D.
+Lemma phiStep_1 {R R'} : PhiStep R R' -> PhiStepN 1 R R'.
+Proof. intro H; exists R'; split; [exact H | reflexivity]. Qed.
 
-Inductive PhiStepNat : nat -> list sym -> list sym -> Prop :=
-| PSN_0 R : PhiStepNat 0%nat R R
-| PSN_S n R1 R2 R3 : PhiStep R1 R2 -> PhiStepNat n R2 R3 -> PhiStepNat (S n) R1 R3.
-
-Definition PhiStepN (m : N) (R R' : list sym) : Prop := PhiStepNat (N.to_nat m) R R'.
-
-Lemma phiStep_1 {R1 R2} : PhiStep R1 R2 -> PhiStepN 1 R1 R2.
-Proof. intro; econstructor; [ eauto | constructor ]. Qed.
-
-Lemma phiStepN_0_inv R R' : PhiStepN 0 R R' -> R = R'.
-Proof. intro H; inversion H; reflexivity. Qed.
-
-Lemma phiStepN_1_inv R R' : PhiStepN 1 R R' -> PhiStep R R'.
+Lemma phiStepN_add a b R U V :
+  PhiStepN a R U -> PhiStepN b U V -> PhiStepN (a+b) R V.
 Proof.
-  intro H; inversion H as [|? ? R1 ? Hp H0]; subst.
-  apply phiStepN_0_inv in H0; now subst R1.
-Qed.
-
-Lemma phiStepN_succ_inv n R R' :
-  PhiStepN (1 + n) R R' -> exists R1, PhiStep R R1 /\ PhiStepN n R1 R'.
-Proof.
-  unfold PhiStepN; rewrite N2Nat.inj_add.
-  intro H; inversion H; subst; eauto.
-Qed.
-
-Lemma phiStepN_add a b R1 R2 R3 :
-  PhiStepN a R1 R2 -> PhiStepN b R2 R3 -> PhiStepN (a + b) R1 R3.
-Proof.
-  unfold PhiStepN; rewrite N2Nat.inj_add.
-  induction 1; intro Hb; [ exact Hb | econstructor; eauto ].
-Qed.
-
-Lemma phiStepN_split a b R1 R3 :
-  PhiStepN (a + b) R1 R3 -> exists R2, PhiStepN a R1 R2 /\ PhiStepN b R2 R3.
-Proof.
-  unfold PhiStepN; rewrite N2Nat.inj_add; revert R1.
-  induction (N.to_nat a) as [|k IH]; intros R1 H.
-  - exists R1; split; [ constructor | exact H ].
-  - inversion H as [|? ? R2 ? Hp Hr]; subst.
-    destruct (IH R2 Hr) as (Rm & Ha & Hb).
-    exists Rm; split; [ econstructor; eauto | exact Hb ].
-Qed.
-
-Lemma cScanAllA_even_pad m R q D :
-  CScanAllA R q D -> CScanAllA (r1 (2 * m) ++ R) (q + m) D.
-Proof.
-  intros HR L; epstep c_zeros_even.
-  replace (rA (q + m) ++ L) with (rA q ++ rA m ++ L) by sym_eq; exact (HR (rA m ++ L)).
+  unfold PhiStepN; rewrite N2Nat.inj_add; revert R.
+  induction (N.to_nat a); cbn [Nat.add PhiStepNat].
+  - intros ? ->; trivial.
+  - intros ? (X & H & HX) HU; exists X; auto.
 Qed.
 
 Lemma phiStep_even_pad m R R' :
-  PhiStep R R' -> PhiStep (r1 (2 * m) ++ R) (r1 (2 * m) ++ R').
-Proof.
-  intros (q & D & Hc & ->).
-  exists (q + m), D; split; [ exact (cScanAllA_even_pad m R q D Hc) | sym_eq ].
-Qed.
+  PhiStep R R' -> PhiStep (r1 (2*m) ++ R) (r1 (2*m) ++ R').
+Proof. intros H L; epstep c_zeros_even; pet (H _); apply e_repA. Qed.
 
 Lemma phiStepN_even_pad n m R R' :
-  PhiStepN n R R' -> PhiStepN n (r1 (2 * m) ++ R) (r1 (2 * m) ++ R').
+  PhiStepN n R R' -> PhiStepN n (r1 (2*m) ++ R) (r1 (2*m) ++ R').
 Proof.
-  unfold PhiStepN; induction 1; [ constructor | ].
-  econstructor; [ apply phiStep_even_pad; eauto | exact IHPhiStepNat ].
+  unfold PhiStepN; revert R; induction (N.to_nat n); cbn [PhiStepNat].
+  - intros ? ->; reflexivity.
+  - intros ? (X & H & HX); eexists; split; [apply phiStep_even_pad, H | auto].
 Qed.
 
 Lemma phiStepN_shift d (f : N -> list sym) m :
@@ -914,17 +547,12 @@ Proof.
   replace (r1 (2 * q + 2 * m) ++ rP r ++ W)
     with (r1 (2 * q) ++ r1 (2 * (1 * m)) ++ rP (r + 3 * 0) ++ W) by sym_eq.
   apply phiStepN_even_pad, (phiStepN_shift 1 (fun k => rP (r + 3 * k) ++ W) m).
-  intro k; exists 0, (r1 2 ++ rP (r + 3 * k) ++ W); split; [ | sym_eq ].
-  apply cScanAllA_0; intro L.
-  replace (r + 3 * k) with (r + 3 * (k + 1) - 3) by qlia; apply c_ge3; qlia.
+  intros k L; use_prog (c_ge3 L (r + 3*(k+1)) W ltac:(lia)).
 Qed.
 
 Lemma phiStep_two_0 q W :
   PhiStep (r1 (2 * q) ++ rP 2 ++ r1 1 ++ W) (r1 (2 * q) ++ rP 2 ++ W).
-Proof.
-  apply phiStep_even_pad.
-  exists 0, (rP 2 ++ W); split; [ exact (cScanAllA_0 _ _ (fun L => c_2_0 L W)) | sym_eq ].
-Qed.
+Proof. apply phiStep_even_pad; intro; apply c_2_0. Qed.
 
 Lemma phiStepN_two_zeros m q r W :
   PhiStepN m (r1 (2 * q) ++ rP 2 ++ r1 (r + m) ++ W) (r1 (2 * q) ++ rP 2 ++ r1 r ++ W).
@@ -932,17 +560,12 @@ Proof.
   replace (rP 2 ++ r1 r ++ W)
     with (r1 (2 * (0 * m)) ++ rP 2 ++ r1 (r + 0) ++ W) by sym_eq.
   apply phiStepN_even_pad, (phiStepN_shift 0 (fun k => rP 2 ++ r1 (r + k) ++ W) m).
-  intro k; exists 0, (rP 2 ++ r1 (r + k) ++ W); split; [ | sym_eq ].
-  apply cScanAllA_0; intro L; use_prog (c_2_0 L (r1 (r + k) ++ W)).
+  intros k L; use_prog (c_2_0 L (r1 (r+k) ++ W)).
 Qed.
 
 Lemma phiStep_two_pos q k W :
   PhiStep (r1 (2 * q) ++ rP 2 ++ rP k ++ W) (r1 (2 * q) ++ rP (k + 2) ++ W).
-Proof.
-  apply phiStep_even_pad.
-  exists 0, (rP (k + 2) ++ W); split;
-    [ exact (cScanAllA_0 _ _ (fun L => c_2_cons L k W)) | sym_eq ].
-Qed.
+Proof. apply phiStep_even_pad; intro; apply c_2_cons. Qed.
 
 Definition guardL (b : N) (T : list sym) : list sym :=
   r1 2 ++ r0 1 ++ rA b ++ r1 2 ++ r0 2 ++ T.
@@ -960,26 +583,39 @@ Proof.
   pstep e_pos_0; pestep e_0; apply evstep_refl'; f_equal; sym_eq.
 Qed.
 
-Lemma e_guardL b q T D :
-  cfgE (rA q ++ guardL b T) D -->+
-  cfgC (r1 2 ++ T) (rP 1 ++ r1 (2 * b + 1) ++ rP 1 ++ r1 (2 * q + 1) ++ D).
-Proof. epstep e_repA; unfold guardL; use_prog (eDrain_guard 1 b T (r1 (2 * q) ++ D)). Qed.
+Lemma guard_one b T R U :
+  PhiStep R U ->
+  cfgC (guardL b T) R -->+ cfgC (r0 1 ++ guardTail b T) (r1 2 ++ U).
+Proof.
+  intro H; pt (H _); unfold guardL, guardTail; pt (eDrain_guard 1 b T U).
+  destruct (b =? 0) eqn:Hb; splb.
+  - subst b; use_prog (c_1_0_pos (r1 2 ++ T) 1 (r1 1 ++ U) (N.le_refl 1)).
+  - pt_eq (c_1_0_0 (r1 2 ++ T) (r1 (2*(b-1)) ++ r1 1 ++ rP 1 ++ r1 1 ++ U)).
+    epstep c_zeros_even; use_prog (c_0_pos (rA (b-1) ++ r1 2 ++ r0 2 ++ r1 2 ++ T) 1 (r1 1 ++ U) (N.le_refl 1)).
+Qed.
+
+Lemma guard_two b T R U V :
+  PhiStep R U -> PhiStep U V ->
+  cfgC (guardL b T) R -->+ cfgC (r1 2 ++ guardTail b T) (r1 2 ++ V).
+Proof. intros H K; pt (guard_one b T _ _ H); pt (phiStep_even_pad 1 _ _ K _); apply e_0. Qed.
+
+Lemma guard_succ b T :
+  r1 2 ++ guardTail (b+1) T = guardL b (r1 2 ++ T).
+Proof. unfold guardL, guardTail; beq_f (b+1 =? 0); sym_eq. Qed.
 
 Lemma guard_pair_sweep b T R R1 R2 :
   PhiStep R R1 ->
   PhiStep R1 R2 ->
   cfgC (guardL (b + 1) T) R -->+ cfgC (guardL b (r1 2 ++ T)) (r1 2 ++ R2).
 Proof.
-  intros (q1 & D1 & Hc1 & ->) (q2 & D2 & Hc2 & ->).
-  pt (Hc1 (guardL (b + 1) T)); pstep e_guardL.
-  pt_eq (c_1_0_0 (r1 2 ++ T) (r1 (2 * b) ++ r1 1 ++ rP 1 ++ r1 1 ++ r1 (2 * q1) ++ D1)).
-  epstep c_zeros_even; pstep c_0_pos; change (1 - 1) with 0.
-  replace (rP 0 ++ r1 1 ++ r1 (2 * q1) ++ D1)
-    with (r1 (2 * 1) ++ r1 (2 * q1) ++ D1) by sym_eq.
-  pt (cScanAllA_even_pad 1 _ _ _ Hc2 _); epstep e_repA.
-  replace (r0 2 ++ rA b ++ r1 2 ++ r0 2 ++ r1 2 ++ T)
-    with (r0 1 ++ r0 1 ++ rA b ++ r1 2 ++ r0 2 ++ r1 2 ++ T) by sym_eq.
-  pestep e_0; apply evstep_refl'; f_equal; unfold guardL; sym_eq.
+  intros H K; rewrite <- guard_succ; eapply guard_two; eassumption.
+Qed.
+
+Lemma phi_two n R V :
+  PhiStepN (2+n) R V ->
+  exists U W, PhiStep R U /\ PhiStep U W /\ PhiStepN n W V.
+Proof.
+  unfold PhiStepN; rewrite N2Nat.inj_add; intros (U & H & W & K & Hrest); exists U,W; auto.
 Qed.
 
 Lemma guard_pairs j b T R R' :
@@ -987,60 +623,39 @@ Lemma guard_pairs j b T R R' :
   cfgC (guardL (b + j) T) R -->* cfgC (guardL b (r1 (2 * j) ++ T)) (r1 (2 * j) ++ R').
 Proof.
   revert b T R R'; induction j as [|j IH] using N.peano_ind; intros b T R R' H.
-  - apply phiStepN_0_inv in H; subst R'; apply evstep_refl'; f_equal; unfold guardL; sym_eq.
-  - replace (2 * N.succ j) with (1 + (1 + 2 * j)) in H by lia.
-    destruct (phiStepN_succ_inv (1 + 2 * j) R R' H) as (R1 & Hp1 & H2).
-    destruct (phiStepN_succ_inv (2 * j) R1 R' H2) as (R2 & Hp2 & Hrest).
+  - change (R = R') in H; subst R'; apply evstep_refl'; f_equal; unfold guardL; sym_eq.
+  - replace (2 * N.succ j) with (2 + 2*j) in H by lia.
+    destruct (phi_two _ _ _ H) as (R1 & R2 & Hp1 & Hp2 & Hrest).
     replace (b + N.succ j) with ((b + j) + 1) by qlia.
     etp (guard_pair_sweep (b + j) T R R1 R2 Hp1 Hp2).
     et (IH b (r1 2 ++ T) (r1 2 ++ R2) (r1 2 ++ R') (phiStepN_even_pad (2 * j) 1 R2 R' Hrest)).
     apply evstep_refl'; f_equal; unfold guardL; sym_eq.
 Qed.
 
-Lemma guardTail0_complete T R R' :
-  PhiStep R R' ->
-  cfgC (r1 2 ++ guardTail 0 T) R -->+ cfgC (r1 4 ++ T) (rP 2 ++ r1 1 ++ R').
+Lemma guardTail_complete b T R R' :
+  PhiStepN (2*b+1) R R' ->
+  cfgC (r1 2 ++ guardTail b T) R -->+ cfgC (r1 (2*b+4) ++ T) (rP 2 ++ r1 (2*b+1) ++ R').
 Proof.
-  intros (q & D & Hc & ->); unfold guardTail; cbn [N.eqb].
-  pt (Hc _); epstep e_repA.
-  replace (r1 2 ++ r1 1 ++ r0 2 ++ r1 2 ++ T) with (r1 3 ++ r0 1 ++ r0 1 ++ r1 2 ++ T) by sym_eq.
-  pstep e_pos_0; pestep e_0; apply evstep_refl'; f_equal; sym_eq.
+  revert T R R'; induction b as [|b IH] using N.peano_ind; intros T R R' H.
+  - change (exists U, PhiStep R U /\ U=R') in H; destruct H as (U & Hp & ->).
+    pt (Hp _); unfold guardTail; cbn [N.eqb].
+    pt_eq (e_pos_0 3 (r0 1 ++ r1 2 ++ T) R' ltac:(lia)).
+    use_prog (e_0 (r1 2 ++ T) (rP 2 ++ r1 1 ++ R')).
+  - replace (2*N.succ b+1) with (2+(2*b+1)) in H by lia.
+    destruct (phi_two _ _ _ H) as (U & W & Hp & Hq & Hrest).
+    replace (N.succ b) with (b+1) by lia; rewrite guard_succ.
+    pt (guard_two b (r1 2 ++ T) _ _ _ Hp Hq).
+    use_prog (IH (r1 2 ++ T) (r1 2 ++ W) (r1 2 ++ R') (phiStepN_even_pad _ 1 _ _ Hrest)).
 Qed.
 
 Lemma guard_complete b T R R' :
   PhiStepN (2 * b + 3) R R' ->
   cfgC (guardL b T) R -->+ cfgC (r1 (2 * b + 4) ++ T) (rP 2 ++ r1 (2 * b + 3) ++ R').
 Proof.
-  intro H; destruct (phiStepN_split (2 * b) 3 R R' H) as (Rm & H1 & H2).
-  destruct (phiStepN_succ_inv 2 Rm R' H2) as (R1 & Hp1 & Hs1).
-  destruct (phiStepN_succ_inv 1 R1 R' Hs1) as (R2 & Hp2 & Hp3).
-  apply phiStepN_1_inv in Hp3.
-  destruct Hp1 as (q1 & D1 & Hc1 & ->), Hp2 as (q2 & D2 & Hc2 & ->).
-  replace b with (0 + b) at 1 by qlia.
-  epstep (guard_pairs b 0 T R Rm H1).
-  pt (cScanAllA_even_pad b _ _ _ Hc1 _); pstep e_guardL.
-  pt_eq (c_1_0_pos (r1 2 ++ r1 (2 * b) ++ T) 1 (r1 1 ++ r1 (2 * b) ++ r1 (2 * q1) ++ D1)
-           (N.le_refl 1)).
-  change (1 - 1) with 0.
-  replace (rP 0 ++ r1 1 ++ r1 (2 * b) ++ r1 (2 * q1) ++ D1)
-    with (r1 (2 * (b + 1)) ++ r1 (2 * q1) ++ D1) by sym_eq.
-  pt (cScanAllA_even_pad (b + 1) _ _ _ Hc2 _); epstep e_repA; pstep e_0.
-  pose proof (guardTail0_complete (r1 (2 * b) ++ T) _ _
-                (phiStep_even_pad (b + 1) _ _ Hp3)) as Htail.
-  unfold guardTail in Htail; cbn [N.eqb] in Htail; pet_eq Htail.
-  apply evstep_refl'; f_equal; sym_eq.
-Qed.
-
-Lemma guardTail_complete b' T R R' :
-  PhiStepN (2 * b' + 1) R R' ->
-  cfgC (r1 2 ++ guardTail b' T) R -->+ cfgC (r1 (2 * b' + 4) ++ T) (rP 2 ++ r1 (2 * b' + 1) ++ R').
-Proof.
-  intro H; unfold guardTail; destruct (b' =? 0) eqn:Hb; splb.
-  - subst b'; exact (guardTail0_complete T R R' (phiStepN_1_inv R R' H)).
-  - replace (2 * b' + 1) with (2 * (b' - 1) + 3) in H by qlia.
-    pose proof (guard_complete (b' - 1) (r1 2 ++ T) R R' H) as Hguard.
-    unfold guardL in Hguard; pet_eq Hguard.
-    apply evstep_refl'; f_equal; sym_eq.
+  intro H; replace (2*b+3) with (2+(2*b+1)) in H by lia.
+  destruct (phi_two _ _ _ H) as (U & W & Hp & Hq & Hrest).
+  pt (guard_two b T _ _ _ Hp Hq).
+  use_prog (guardTail_complete b T _ _ (phiStepN_even_pad _ 1 _ _ Hrest)).
 Qed.
 
 Lemma odd_gap_birth_pos b z L W :
@@ -1055,34 +670,25 @@ Lemma boundary_common b q T R_after :
   cfgC (guardL b T) (r1 (2 * q) ++ rP 4 ++ R_after) -->+
   cfgC (rA (q + 2) ++ r0 1 ++ guardTail b T) (rP 1 ++ R_after).
 Proof.
-  epstep c_zeros_even; pstep c_ge3; change (4 - 3) with 1; pstep e_guardL.
-  unfold guardTail; destruct (b =? 0) eqn:Hb; splb;
-  [ subst b;
-    pet_eq (c_1_0_pos (r1 2 ++ T) 1 (r1 (2 * q + 3) ++ rP 1 ++ R_after) (N.le_refl 1))
-  | pt_eq (c_1_0_0 (r1 2 ++ T)
-             (r1 (2 * (b - 1)) ++ r1 1 ++ rP 1 ++ r1 (2 * q + 3) ++ rP 1 ++ R_after));
-    epstep c_zeros_even; pestep c_0_pos ].
-  all: change (1 - 1) with 0;
-    replace (rP 0 ++ r1 (2 * q + 3) ++ rP 1 ++ R_after)
-      with (r1 (2 * (q + 2)) ++ rP 1 ++ R_after) by sym_eq;
-    et (c_zeros_even _ _ _); apply evstep_refl'; f_equal; sym_eq.
+  pt (guard_one b T _ _ (phiStep_even_pad q _ _ (fun L => c_ge3 L 4 R_after ltac:(lia)))).
+  use_prog (c_zeros_even_pos (q+2) (r0 1 ++ guardTail b T) (rP 1 ++ R_after) ltac:(lia)).
 Qed.
 
 Lemma c_1_even_zeros_W h L W D :
   1 <= h ->
-  CScanAllA W 0 D ->
+  PhiStep W D ->
   cfgC L (rP 1 ++ r1 (2 * h) ++ W) -->+ cfgC (r1 2 ++ L) (rP 1 ++ r1 (2 * h - 1) ++ D).
 Proof.
   intros Hh HW.
   pt_eq (c_1_0_0 L (r1 (2 * (h - 1)) ++ W)).
-  epstep c_zeros_even; pt (HW _); rewrite lp_0; cbn [app]; epstep e_repA.
+  epstep c_zeros_even; pt (HW _); epstep e_repA.
   replace (r1 2 ++ r0 2 ++ L) with (r1 2 ++ r0 1 ++ r0 1 ++ L) by sym_eq.
   pstep e_pos_0; pestep e_0; apply evstep_refl'; f_equal; sym_eq.
 Qed.
 
 Lemma boundary_two_sweep_eps0 b q h T W D :
   1 <= h ->
-  CScanAllA W 0 D ->
+  PhiStep W D ->
   cfgC (guardL b T) (r1 (2 * q) ++ rP 4 ++ r1 (2 * h) ++ W) -->+
   cfgC (F 2 (q + 1) (guardTail b T)) (rP 1 ++ r1 (2 * h - 1) ++ D).
 Proof.
@@ -1093,7 +699,7 @@ Qed.
 
 Lemma boundary_two_sweep_eps1 b q h T W D :
   1 <= h ->
-  CScanAllA W 0 D ->
+  PhiStep W D ->
   cfgC (guardL b T) (r1 (2 * q) ++ rP 4 ++ r1 1 ++ rP 2 ++ r1 (2 * h) ++ W) -->+
   cfgC (F 1 1 (rA (q + 2) ++ r0 1 ++ guardTail b T)) (rP 1 ++ r1 (2 * h - 1) ++ D).
 Proof.
@@ -1124,9 +730,6 @@ Lemma p0_reconstruct a n W :
   ReqDesc (rP 1 ++ r1 (2 * a + 9) ++ rP 2 ++ r1 3 ++ rP (n + 162) ++ W)
           (P0 ++ rP (n + 3) ++ W).
 Proof.
-  pose proof (checkZZ_sound _ _ _ macro_p0_1) as H1.
-  pose proof (checkZZ_sound _ _ _ macro_p0_2) as H2.
-  pose proof (checkReq_desc _ _ _ macro_p0_3) as H3.
   intro L.
   assert (Hpre : exists L1,
     cfgC (r1 2 ++ r1 2 ++ L)
@@ -1137,25 +740,28 @@ Proof.
   { destruct (N.eq_dec a 0) as [-> | Ha].
     - eexists; rewrite N.mul_0_r, N.add_0_l; pestep c_1_0_pos; apply evstep_refl.
     - eexists; replace (2 * a + 1) with (2 * (a - 1) + 3) by qlia; apply c_odd_two_ge3. }
-  destruct Hpre as [L1 Hpre], (H3 n W L1) as [L2 Hs3].
-  rewrite decR_app, decR_P0T in Hs3; exists L2.
+  destruct Hpre as [L1 Hpre].
+  set (r := [Z0; Ones 12; Z0; Z0; Ones 11; Z0; Z0; Ones 34] ++ zeros 109).
+  set (t := leftover (run false 480 [] r)).
+  pose proof (segment 480 [] r t (P0T ++ zeros 3) ltac:(vm_check_eq) L1 (rP n ++ W)) as Hs3.
+  exists (dec t ++ L1).
   replace (2 * a + 9) with (2 * (a + 2) + 5) by qlia.
-  eapply progress_trans;
-    [ apply (fused_counter2_d4 (a + 2) _ (decR (n + 146) [RP 2; RZ 10; RS 3] ++ W)) | ].
-  - intro T0; use_prog (H1 (n + 146) W T0).
-  - replace (2 * (a + 2) + 1) with (2 * a + 5) by qlia.
-    eapply progress_trans;
-      [ apply (fused_counter2_d4 a _
-          (r1 6 ++ decR (n + 106) [RP 2; RZ 10; RP 2; RZ 33; RS 3] ++ W)) | ].
-    + intro T0; use_prog (H2 (n + 106) W T0).
-    + eapply progress_trans.
-      * eapply (progress_conv Hpre); [ f_equal; tok_norm | reflexivity ].
-      * use_prog Hs3.
+  eapply progress_trans; [ apply (fused_counter2_d4 (a+2) _
+    (rP 2 ++ r1 10 ++ rP (n+149) ++ W)) | ].
+  - intro T; use_prog (segment 23 [Z0;Z0] ([Z0; Ones 4] ++ zeros 16)
+      [Ones 2] [Z0; Z0; Z0; Ones 2; Z0; Z0; Ones 11; Z0; Z0; Z0]
+      ltac:(vm_check_eq) T (rP (n+146) ++ W)).
+  - replace (2 * (a+2) + 1) with (2*a+5) by qlia.
+    eapply progress_trans; [ apply (fused_counter2_d4 a _
+      (r1 6 ++ rP 2 ++ r1 10 ++ rP 2 ++ r1 33 ++ rP (n+109) ++ W)) | ].
+    + intro T; use_prog (segment 122 [Z0;Z0] ([Z0; Ones 6; Z0; Z0; Ones 11] ++ zeros 43)
+        [Ones 2] [Z0; Z0; Z0; Ones 8; Z0; Z0; Ones 11; Z0; Z0; Ones 34; Z0; Z0; Z0]
+        ltac:(vm_check_eq) T (rP (n+106) ++ W)).
+    + pt_eq Hpre; unfold P0; unfold P0T, r in Hs3.
+      use_prog Hs3.
 Qed.
 
-(* ================================================================== *)
-(* 4. Block Machine, retCfg & Small-Step iCall_sound                   *)
-(* ================================================================== *)
+(* B z h encodes 0^z 11 00 1^(h+1); J l encodes 00 1^(l+1). *)
 
 Inductive Item :=
 | B (z H : N)
@@ -1165,7 +771,6 @@ Definition base_first : Item := B base_z base_value.
 Definition base_second_value : N := 2536.
 Definition base_items : list Item := [base_first; B 179 base_second_value].
 Definition base_cutoff : N := 3678.
-Definition blank_item : Item := B blank_z blank_value.
 
 Fixpoint encI (xs : list Item) : list sym :=
   match xs with
@@ -1173,12 +778,6 @@ Fixpoint encI (xs : list Item) : list sym :=
   | B z H :: rest => rP z ++ r1 1 ++ rP 2 ++ r1 H ++ encI rest
   | J l :: rest => rP 2 ++ r1 l ++ encI rest
   end.
-
-Lemma encI_app xs ys : encI (xs ++ ys) = encI xs ++ encI ys.
-Proof.
-  induction xs as [|[z H|l] xs IH]; [ reflexivity | | ];
-    cbn [app encI]; rewrite IH, <- !app_assoc; reflexivity.
-Qed.
 
 Definition encF (W : list Item) : list sym := P0 ++ encI W.
 
@@ -1210,10 +809,10 @@ Proof.
   apply eDrain_frame.
 Qed.
 
-Lemma cScan_encI W : hdOk W -> CScanAllA (encI W) 0 (itD W).
+Lemma cScan_encI W : hdOk W -> PhiStep (encI W) (itD W).
 Proof.
   destruct W as [|[z H|l] rest]; intro Hv; cbn [hdOk itemOk] in Hv;
-    apply cScanAllA_0; intro L; cbn [encI itD].
+    intro L; cbn [encI itD].
   - apply c_nil.
   - apply c_ge3; qlia.
   - replace (rP 2 ++ r1 l ++ encI rest) with (rP 2 ++ r1 1 ++ r1 (l - 1) ++ encI rest) by sym_eq.
@@ -1232,7 +831,7 @@ Qed.
 Lemma jump_launch a h W' D' L :
   1 <= a ->
   1 <= h ->
-  CScanAllA W' 0 D' ->
+  PhiStep W' D' ->
   cfgC L (rP 1 ++ r1 (2 * a + 3) ++ rP 2 ++ r1 (2 * h) ++ W') -->+
   cfgC (F 1 0 (rA a ++ r1 2 ++ r0 2 ++ L)) (rP 1 ++ r1 (2 * h - 1) ++ D') /\
   forall g' t',
@@ -1279,7 +878,7 @@ Lemma p0_stage0 W L :
   exists Lf,
     cfgC L (encF W) -->+ cfgC Lf (callR 92 W) /\
     forall g1 t1,
-      exists L', retCfg 92 g1 t1 Lf -->+ cfgC L' (decR 0 R_wrap1 ++ r1 g1 ++ encI t1).
+      exists L', retCfg 92 g1 t1 Lf -->+ cfgC L' (dec R_wrap1 ++ r1 g1 ++ encI t1).
 Proof.
   intro Hv.
   destruct (jump_launch 8 46 (encI W) (itD W) L ltac:(lia) ltac:(lia) (cScan_encI W Hv))
@@ -1287,7 +886,7 @@ Proof.
   exists (F 1 0 (rA 8 ++ r1 2 ++ r0 2 ++ L)); split.
   - unfold encF, P0; rewrite <- !app_assoc; exact Hla.
   - intros g1 t1; exists (r1 2 ++ L); pet (Hrt g1 t1).
-    apply evstep_refl'; f_equal; unfold R_wrap1; cbn [decR decRt rnVal]; sym_eq.
+    apply evstep_refl'; f_equal; unfold R_wrap1; tok_norm.
 Qed.
 
 Lemma birth_pairs b j rem L W :
@@ -1424,8 +1023,7 @@ Proof.
     by (unfold b; sym_eq).
   pstep c_1_0_0; epstep c_zeros_even; pstep c_0_nil; pstep c_nil.
   pt_eq (e_0 (r0 1 ++ rA b ++ r1 2 ++ r0 2 ++ L) (r1 2)).
-  assert (Hnil : PhiStep [] (r1 2))
-    by (exists 0, (r1 2); split; [ exact (cScanAllA_0 _ _ c_nil) | sym_eq ]).
+  assert (Hnil : PhiStep [] (r1 2)) by exact c_nil.
   pose proof (phiStepN_even_pad (2 * b + 3) 1 [] _
                 (phiStepN_shift 1 (fun _ => []) (2 * b + 3) (fun _ => Hnil))) as Hphi.
   replace (r1 2) with (r1 (2 * 1) ++ []) at 1 by sym_eq.
@@ -1569,27 +1167,18 @@ Proof.
   unfold e2_mode; destruct (3 * (2 * (k + j) + 2) - 12 + 3 <=? 6 * j + 11 + 2 * h) eqn:Ha;
     [ splb | exact I ].
   intros g' t'; pt (e2_2_x5_after_ret k j h L g' t').
-  assert (Hphi : PhiStepN (2 * k + 1)
-    (r1 (2 * (2 + 3 * j)) ++ rP 2 ++ r1 5 ++ rP (2 * h) ++ r1 1 ++ retR g' t')
-    (r1 (2 * (2 + 3 * j) + 2 * (2 * k - 5)) ++ rP a ++ r1 1 ++ retR g' t')).
-  { replace (2 * k + 1) with (5 + (1 + (2 * k - 5))) by qlia.
-    eapply phiStepN_add;
-      [ exact (phiStepN_two_zeros 5 (2 + 3 * j) 0
-                 (rP (2 * h) ++ r1 1 ++ retR g' t'))
-      | ].
-    eapply phiStepN_add;
-      [ replace (r1 (2 * (2 + 3 * j)) ++ rP 2 ++ r1 0 ++
-                 rP (2 * h) ++ r1 1 ++ retR g' t')
-          with (r1 (2 * (2 + 3 * j)) ++ rP 2 ++
-                rP (2 * h) ++ r1 1 ++ retR g' t') by sym_eq;
-        apply phiStep_1, phiStep_two_pos
-      | ].
-    pose proof (phiStepN_counter (2 * k - 5) (2 + 3 * j) a (r1 1 ++ retR g' t')) as Hpc.
-    replace (a + 3 * (2 * k - 5))
-      with (2 * h + 2) in Hpc by qlia; exact Hpc. }
+  set (w := r1 1 ++ retR g' t').
+  pose proof (phiStepN_counter (2*k-5) (2+3*j) a w) as Hp.
+  replace (a + 3*(2*k-5)) with (2*h+2) in Hp by qlia.
+  pose proof (phiStepN_two_zeros 5 (2+3*j) 0 (rP (2*h) ++ w)) as Hfive.
+  pose proof (phiStep_1 (phiStep_two_pos (2+3*j) (2*h) w)) as Hone.
+  pose proof (phiStepN_add _ _ _ _ _ Hfive (phiStepN_add _ _ _ _ _ Hone Hp)) as Hphi.
+  replace (5+(1+(2*k-5))) with (2*k+1) in Hphi by qlia.
+  unfold w in Hphi.
   pet (guardTail_complete k (r1 (2 * j) ++ L) _ _ Hphi).
   apply evstep_refl'; unfold retCfg; cbn [encI app]; f_equal; sym_eq.
 Qed.
+
 
 Lemma iCall_sound G it cres :
   iCall G it = Some cres ->
@@ -1606,50 +1195,27 @@ Lemma iCall_sound G it cres :
           OpenCont G Gn md Lf L
   end.
 Proof.
-  unfold iCall, mkE2; intro Hic; inv_when Hic.
-  split; [ reflexivity | ].
-  destruct it as [z H | l].
-  - destruct (z =? 3) eqn:Hz3.
-    { splb; subst z.
-      inv_when Hic.
-      inv Hic; splg; split; [ cbn [itemOk]; lia | ].
-      split; [ btrue | intros rest L Hv ].
-      replace (callR G (B 3 H :: rest))
-        with (rP 1 ++ r1 (2 * (G / 2) + 3) ++ rP 2 ++ r1 H ++ encI rest)
-        by (cbn [itD]; sym_eq).
-      apply jump_call; try assumption; qlia.
-    }
-    destruct (3 * G + 13 <=? z) eqn:HE1.
-    { inv Hic; splb; split; [ cbn [itemOk]; lia | intros; apply call_E1; assumption ]. }
-    destruct (z =? 3 * G + 5) eqn:Hx5.
-    { inv_when Hic.
-      inv Hic; splb; subst z.
-      split; [ cbn [itemOk]; lia | ].
-      split; [ assumption | intros rest L; apply call_x5; assumption ]. }
-    destruct ((7 <=? z) && (z <? 3 * G + 10) && (z mod 3 =? 1)) eqn:HE5.
-    { cbv zeta in Hic; inv_when Hic.
-      inv Hic; splb; split; [ cbn [itemOk]; lia | intros; apply call_E5; assumption ]. }
-    destruct ((9 <=? z) && (z <=? 3 * G - 3) && (z mod 6 =? 3)) eqn:HE20.
-    { inv_when Hic.
-      inv Hic; splb; split; [ cbn [itemOk]; lia | ].
-      split; [ assumption | intros rest L; apply call_E20; assumption ]. }
-    inv_when Hic; inv_when Hic.
-    inv Hic; split; [ cbn [itemOk]; lia | ].
-    split; [ assumption | intros rest L; apply call_E22; assumption ].
-  - inv_when Hic.
-    inv Hic; splg; split; [ cbn [itemOk]; lia | ].
-    split; [ btrue | intros rest L Hv ].
-    replace (callR G (J l :: rest))
+  unfold iCall, mkE2; intro Hic; inv_when Hic; split; [reflexivity|].
+  destruct it as [z H|l];
+    repeat match type of Hic with
+    | (if ?b then _ else _) = _ => destruct b eqn:?; cbv zeta in Hic; try discriminate
+    end; inv Hic; splb; subst.
+  all: split; [cbn [itemOk]; lia | ].
+  all: try solve [intros; apply call_E1; assumption
+                 | intros; apply call_E5; assumption].
+  all: split; [assumption || (splg; btrue) | intros rest L Hv].
+  all: try solve [apply call_x5; assumption | apply call_E20; assumption | apply call_E22; assumption].
+  - splg; replace (callR G (B 3 H :: rest))
+      with (rP 1 ++ r1 (2 * (G / 2) + 3) ++ rP 2 ++ r1 H ++ encI rest)
+      by (cbn [itD]; sym_eq).
+    apply jump_call; try assumption; qlia.
+  - splg; replace (callR G (J l :: rest))
       with (rP 1 ++ r1 (2 * ((G - 4) / 2) + 3) ++ rP 2 ++ r1 (l - 1) ++ encI rest)
       by (cbn [itD]; sym_eq).
     apply jump_call; try assumption; qlia.
 Qed.
 
-(* ================================================================== *)
-(* 5. Bellman-Ford Potential, Return Continuations & call_step          *)
-(* ================================================================== *)
-
-(* The potential credits the residues lost in a block interaction. *)
+(* Two residue tests supply the slack needed to bound nested returns. *)
 Definition phi (z H : N) : N :=
   (if H mod 3 =? 0 then 8 else 0) + (if z mod 3 =? 1 then 8 else 0).
 
@@ -1980,134 +1546,97 @@ End Invariant.
 Arguments MFresh {M} _ _ _.
 Arguments MCall {M} _ _ _ _ _ _.
 Arguments tail_of_prev_g_shrink {M} _ _ _ _ _.
-Arguments canRet_bounce {M} _ _ _ _ _ _.
 
-(* ================================================================== *)
-(* 6. Persistent Continuation Evaluator & Single-Clause ClA Closure    *)
-(* ================================================================== *)
+(* The finite path into the invariant: evaluate each block against a
+   stack of pending calls. Cache returns +4, -4 and -12 relative to 3G. *)
 
 Inductive Ev :=
 | EEmpty
 | EP0_1 (G1 : N)
-| EOver (G : N) (* CallSem uses False, so no return continuation can be invoked. *)
+| EOver (G : N) (* No return is needed beyond this point. *)
 | EPush (p : Ev) (a G : N). (* A call at G feeds B a go into p on return go. *)
 
-Definition CallSem (L0 R : list sym) (G : N)
-    (P : Prop) (Lret : list sym) (Rret : N -> list sym) : Prop :=
+(* All assertions start at the current TM configuration. A continuation
+   may resume at any point already known to lead to its return frame. *)
+Definition Ready W c := exists L, c -->* cfgC L (encF W).
+
+Definition Call G (K : N -> list Item -> Q * tape -> Prop) W c :=
   g_okb G = true /\
-  forall W L, hdOk W -> exists Lf,
-    cfgC (L0 ++ L) (R ++ encI W) -->+ cfgC Lf (callR G W) /\
-    (P -> forall go t, exists L',
-       retCfg G go t Lf -->+ cfgC (Lret ++ L') (Rret go ++ encI t)).
+  (hdOk W -> exists L, c -->+ cfgC L (callR G W) /\
+    forall g t d, d -->* retCfg G g t L -> K g t d).
 
-Definition PrefixStep (Ls1 Rs1 Ls2 Rs2 : list sym) : Prop :=
-  forall W L, exists L', cfgC (Ls1 ++ L) (Rs1 ++ encI W) -->+ cfgC (Ls2 ++ L') (Rs2 ++ encI W).
-
-Lemma callSem_pre L1 R1 L2 R2 G P Lret Rret :
-  PrefixStep L1 R1 L2 R2 ->
-  CallSem L2 R2 G P Lret Rret -> CallSem L1 R1 G P Lret Rret.
-Proof.
-  intros Hpre [HG Hcall]; split; [ exact HG | intros W L Hv ].
-  destruct (Hpre W L) as (L' & Hs), (Hcall W L' Hv) as (Lf & Ha & Hr).
-  exists Lf; split; [ pt Hs; exact Ha | exact Hr ].
-Qed.
-
-Lemma callSem_nil L0 R G Lret Rret :
-  CallSem L0 R G True Lret Rret ->
-  forall L, exists L', cfgC (L0 ++ L) R -->+ cfgC (Lret ++ L') (Rret (3 * G + 4)).
-Proof.
-  intros (HG & Hcall) L.
-  destruct (Hcall [] L I) as (Lf & Hla & Hret), (Hret I (3 * G + 4) []) as (L' & Hrt).
-  exists L'; rewrite app_nil_r in Hla, Hrt; pt Hla; pt (call_nil G Lf HG); exact Hrt.
-Qed.
-
-Fixpoint EvSem (e : Ev) (L0 R : list sym) : Prop :=
+Fixpoint EvSem (e : Ev) W c : Prop :=
   match e with
-  | EEmpty =>
-      forall W L, exists L', cfgC (L0 ++ L) (R ++ encI W) -->* cfgC L' (encF W)
-  | EP0_1 G1 =>
-      exists L2 R2,
-        (G1 = 280 -> forall G2, g_okb G2 = true -> 668 <= G2 ->
-           CallSem L2 (R2 ++ r1 G2) G2 True []
-             (fun g3 => encF [base_first] ++ encI [B (G2 - 665) g3])) /\
-        CallSem L0 R G1 (G1 = 280) L2 (fun g2 => R2 ++ r1 g2)
-  | EOver G => CallSem L0 R G False [] (fun _ => [])
-  | EPush p a G =>
-      exists Lp Rp, EvSem p Lp Rp /\
-        CallSem L0 R G True Lp (fun go => Rp ++ encI [B a go])
+  | EEmpty => Ready W c
+  | EPush p a G => Call G (fun g t => EvSem p (B a g :: t)) W c
+  | EOver G => Call G (fun _ _ _ => True) W c
+  | EP0_1 G => Call G (fun h t d =>
+      G = 280 -> 668 <= h -> g_okb h = true ->
+      Call h (fun g r => Ready (base_first :: B (h-665) g :: r)) t d) W c
   end.
 
-Lemma evSem_empty : EvSem EEmpty [] P0.
-Proof. intros W L; exists L; apply evstep_refl. Qed.
-
-Lemma evSem_pre e L1 R1 L2 R2 :
-  PrefixStep L1 R1 L2 R2 ->
-  EvSem e L2 R2 ->
-  EvSem e L1 R1.
+Lemma launch W c :
+  Ready W c ->
+  Call 92 (fun g t d => g_okb g = true -> EvSem (EP0_1 g) t d) W c.
 Proof.
-  intros H1 H2; destruct e as [|G1|G|p a G]; cbn [EvSem] in *.
-  - intros W L; destruct (H1 W L) as (L' & Hs1), (H2 W L') as (L'' & Hs2).
-    exists L''; etp Hs1; exact Hs2.
-  - destruct H2 as (La & Ra & Hst2 & Hcall).
-    exists La, Ra; split; [ exact Hst2 | eapply callSem_pre; eassumption ].
-  - eapply callSem_pre; eassumption.
-  - destruct H2 as (Lp & Rp & Hp & Hcall).
-    exists Lp, Rp; split; [ exact Hp | eapply callSem_pre; eassumption ].
+  intros (L0 & H0); split; [reflexivity | intro Hv].
+  destruct (p0_stage0 W L0 Hv) as (Lf & Hlaunch & Hr).
+  exists Lf; split; [epstep H0; exact Hlaunch | ].
+  intros G1 W1 c1 H1 HG1; split; [exact HG1 | intro Hv1].
+  destruct (Hr G1 W1) as (L & HR).
+  set (t := skipn 2 (leftover (run false 282 [] R_wrap1))).
+  set (u := skipn 3 (leftover (run false 889 (Ones 2::t) R_wrap2))).
+  assert (Hstage1 : run false 282 [] R_wrap1 =
+    Some (SC (Alt 19::Z0::t) [Z0;Ones 1])) by vm_check_eq.
+  assert (Hstage2 : run false 889 (Ones 2::t) R_wrap2 =
+    Some (SC (Z0::Alt 1::Z0::u) [Z0;Ones 1])) by vm_check_eq.
+  exists (F 2 18 (dec t ++ L)); split.
+  - epstep H1; pt HR; pt (segment _ _ _ _ _ Hstage1 L (r1 G1 ++ encI W1)).
+    cbn [dec word]; rewrite app_nil_r; pet (c_1_even_encI G1 _ W1 HG1 Hv1).
+    apply evstep_refl'; f_equal; unfold F; rewrite (lp_pair_pos 19 ltac:(lia)); sym_eq.
+  - intros G2 W2 c2 H2 -> H668 HG2; split; [exact HG2 | intro Hv2].
+    exists (F 1 1 (dec u ++ L)); split.
+    + epstep H2; pt (retCfg_drain 280 G2 W2 2 18 _).
+      pose proof (segment _ _ _ _ _ Hstage2 L (r1 G2 ++ encI W2)) as Hs2.
+      unfold R_wrap2 in Hs2.
+      eapply progress_trans; [eapply (progress_conv Hs2); [f_equal; tok_norm | reflexivity] | ].
+      unfold F; cbn [dec word]; rewrite app_nil_r, <- !app_assoc; apply c_1_even_encI; assumption.
+    + intros g3 t3 c3 H3.
+      set (r := [Ones 2] ++ zeros 671).
+      set (v := leftover (run false 2903 (Ones 2::u) r)).
+      pose proof (segment 2903 (Ones 2::u) r v (P0T ++ startB 55 646 ++ zeros 3)
+        ltac:(vm_check_eq) L (rP (G2-668) ++ r1 1 ++ retR g3 t3)) as Hs.
+      exists (dec v ++ L); et H3; etp (retCfg_drain G2 g3 t3 1 1 _); apply progress_evstep.
+      unfold r, P0T, startB in Hs; unfold encF, P0; cbn [base_first encI app base_z base_value].
+      use_prog Hs.
 Qed.
 
-Lemma p0_stage1_ev (sw1 sw2 sw3 : positive) G1 :
-  checkP0Stages sw1 sw2 sw3 = true ->
-  g_okb G1 = true ->
-  EvSem (EP0_1 G1) [] (decR 0 R_wrap1 ++ r1 G1).
+(* The same pending call can close a wave at the right edge, or
+   consume 3G+10 zeros from the next block without reaching the edge. *)
+Lemma pop_nil {G K c} : Call G K [] c -> K (3*G+4) [] c.
 Proof.
-  intro Hc; unfold checkP0Stages in Hc.
-  destruct (symRun false sw1 [] R_wrap1) as [[Ls1 Rs1 | Ls1 Rs1]|] eqn:Hr1;
-    try discriminate.
-  destruct Ls1 as [|[| |a1] [|[|z1| ] T1]]; try discriminate.
-  splb; inv_rtok_eq.
-  destruct (symRun false sw2 (lCons (L1 2) (lCons (L0 (z1 - 1)) T1))
-              [RZ (2 * (a1 - 1)); RP 284; RZ 1; RP 2])
-    as [[Ls2 Rs2 | Ls2 Rs2]|] eqn:Hr2; try discriminate.
-  destruct Ls2 as [|[|z2| ] [|[| |a2] [|[|z3| ] T2]]]; try discriminate.
-  splb; inv_rtok_eq.
-  intro HG1.
-  exists (decL (lCons (L1 2) (lCons (L0 (z1 - 1)) T1))),
-         (decR 0 [RZ (2 * (a1 - 1)); RP 284; RZ 1; RP 2]); split.
-  - intros _ G2 HG2 H668; split; [ exact HG2 | intros W2 L2 Hv2 ].
-    exists (F 1 1 (decL T2 ++ L2)); split.
-    + pose proof (symRun_sound false sw2 _ _ _ _ Hr2 0 L2 (r1 G2 ++ encI W2)
-                    ltac:(discriminate)) as Hs2.
-      rewrite <- app_assoc; pt Hs2.
-      cbn [decR decRt rnVal]; rewrite app_nil_r.
-      pet (c_1_even_encI G2 _ W2 HG2 Hv2); apply evstep_refl.
-    + intros _ g3 t3.
-      destruct (checkReq_sound false sw3 _ _ _ ltac:(eassumption)) as [Lo3 Hcont].
-      exists (decL Lo3 ++ L2); pt (retCfg_drain G2 g3 t3 1 1 _).
-      pose proof (Hcont (G2 - 668) L2 (r1 g3 ++ encI t3) ltac:(discriminate)) as Hs3.
-      rewrite decL_lCons, decR_app, decR_P0T in Hs3.
-      unfold encF; cbn [base_first encI app].
-      use_prog Hs3.
-  - split; [ exact HG1 | intros W L Hv ]; set (Ltail1 := decL (lCons (L0 (z1 - 1)) T1) ++ L).
-    exists (F 2 (a1 - 1) Ltail1); split.
-    + pose proof (symRun_sound false sw1 _ _ _ _ Hr1 0 L (r1 G1 ++ encI W)
-                    ltac:(discriminate)) as Hs1.
-      change (decL [] ++ L) with L in Hs1; cbn [app]; rewrite <- app_assoc; pt Hs1.
-      replace (decL (LA a1 :: L0 z1 :: T1) ++ L) with (rA a1 ++ r0 1 ++ Ltail1)
-        by (unfold Ltail1; rewrite decL_lCons; cbn [decL decLt]; sym_eq).
-      cbn [decR decRt rnVal]; rewrite app_nil_r.
-      pet (c_1_even_encI G1 _ W HG1 Hv).
-      apply evstep_refl'; f_equal; unfold F; rewrite (lp_pair_pos a1 ltac:(lia)); sym_eq.
-    + intros -> g2 t2; exists L; pet (retCfg_drain 280 g2 t2 2 (a1 - 1) Ltail1).
-      apply evstep_refl'; f_equal.
-      * unfold Ltail1; tok_norm.
-      * cbn [decR decRt rnVal]; rewrite !app_nil_r, <- !app_assoc; reflexivity.
+  intros [HG H]; destruct (H I) as (L & Hs & Hr).
+  apply Hr; etp Hs; apply progress_evstep, call_nil, HG.
 Qed.
 
-(* A head prefix absorbs cutoff cf from any leading counter at least cf + 3. *)
-Definition UHead (cf : N) (L0 R : list sym) : Prop :=
-  forall x H W L,
-    cf + 3 <= x ->
-    exists L', cfgC L (encF (B x H :: W)) -->+ cfgC (L0 ++ L') (R ++ encI (B (x - cf) H :: W)).
+Lemma pop {G K x h W c} :
+  Call G K (B x h :: W) c -> 3*G+13 <= x ->
+  K (3*G+4) (B (x-3*G-10) h :: W) c.
+Proof.
+  intros [HG H] Hx; destruct (H ltac:(cbn [hdOk itemOk]; lia)) as (L & Hs & Hr).
+  apply Hr; etp Hs; apply progress_evstep, call_E1; assumption.
+Qed.
+
+Lemma seed x h W c :
+  base_cutoff + 3 <= x -> Ready (B x h :: W) c ->
+  Ready (base_items ++ B (x - base_cutoff) h :: W) c.
+Proof.
+  unfold base_cutoff; intros Hx H.
+  pose proof (pop (launch _ _ H) ltac:(lia) eq_refl) as H1.
+  pose proof (pop H1 ltac:(lia) eq_refl ltac:(lia) eq_refl) as H2.
+  replace (x - 3678) with (x-3*92-10-3*280-10-3*844-10) by lia.
+  exact (pop H2 ltac:(lia)).
+Qed.
 
 (* Cache the head cutoff u_cf, its call frame, and the three normal returns. *)
 Record UEntry := mkU {
@@ -2122,52 +1651,27 @@ Record UEntry := mkU {
 
 Definition u_M (u : UEntry) : N := u.(u_cf) + 7.
 
-Definition retEntry (u : UEntry) (Rp : list sym) (go : N) : list sym :=
-  Rp ++ encI [B u.(u_a) go].
-
 Definition e5_m (uA uB : UEntry) : N :=
   (uA.(u_a) - uB.(u_cf) - 7) / 3.
 
 Definition e5_ret (uA uB : UEntry) : N :=
   uB.(u_G) + 2 * e5_m uA uB + 4.
 
-Definition USemAt (u : UEntry) (Lp Rp : list sym) : Prop :=
-  exists L0 R,
-    UHead u.(u_cf) L0 R /\
-    EvSem u.(u_p) Lp Rp /\
-    CallSem L0 R u.(u_G) True Lp (retEntry u Rp) /\
-    EvSem u.(u_p4) Lp (retEntry u Rp (3 * u.(u_G) + 4)) /\
-    (forall e, u.(u_m4) = Some e -> EvSem e Lp (retEntry u Rp (3 * u.(u_G) - 4))) /\
-    (forall e, u.(u_m12) = Some e -> EvSem e Lp (retEntry u Rp (3 * u.(u_G) - 12))).
+Definition Feed e it e' :=
+  forall t c, EvSem e (it :: t) c -> EvSem e' t c.
+Definition Sound (step : Ev -> Item -> option Ev) :=
+  forall e it e', step e it = Some e' -> Feed e it e'.
 
-Definition USem u := exists Lp Rp, USemAt u Lp Rp.
+Definition Head k e :=
+  forall x h W c, k+3 <= x -> Ready (B x h :: W) c -> EvSem e (B (x-k) h :: W) c.
 
-Lemma uHead_base : UHead base_cutoff [] (encF base_items).
-Proof.
-  intros x H W L Hx; unfold base_cutoff in Hx.
-  assert (H0 : iCall 92 (B x H) = Some (ILocal 280 [B (x - 286) H]))
-    by solve_icall.
-  assert (H1 : iCall 280 (B (x - 286) H) = Some (ILocal 844 [B (x - 1136) H]))
-    by solve_icall.
-  assert (H2 : iCall 844 (B (x - 1136) H) =
-               Some (ILocal base_second_value [B (x - base_cutoff) H]))
-    by (unfold base_cutoff, base_second_value; solve_icall).
-  destruct (iCall_sound _ _ _ H0) as (_ & Hv0 & Hc0).
-  destruct (iCall_sound _ _ _ H1) as (_ & Hv1 & Hc1).
-  destruct (iCall_sound _ _ _ H2) as (_ & Hv2 & Hc2).
-  destruct (p0_stage0 (B x H :: W) L Hv0) as (Lf0 & Ha0 & Hr0),
-    (Hr0 280 (B (x - 286) H :: W)) as (L1 & Hs0).
-  destruct (p0_stage1_ev _ _ _ 280 macro_p0_stages ltac:(btrue)) as (L2 & R2 & Hst2 & _ & Hst1).
-  destruct (Hst1 (B (x - 286) H :: W) L1 Hv1) as (Lf1 & Ha1 & Hr1),
-    (Hr1 eq_refl 844 (B (x - 1136) H :: W)) as (L1' & Hs1).
-  destruct (Hst2 eq_refl 844 ltac:(btrue) ltac:(lia)) as (_ & Hst2c).
-  destruct (Hst2c (B (x - 1136) H :: W) L1' Hv2) as (Lf2 & Ha2 & Hr2),
-    (Hr2 I base_second_value (B (x - base_cutoff) H :: W)) as (L' & Hs2).
-  exists L'; cbn [app]; pt Ha0; pt (Hc0 W Lf0); pt Hs0.
-  change ([] ++ L1) with L1 in Ha1; rewrite <- app_assoc in Ha1; pt Ha1; pt (Hc1 W Lf1); pt Hs1.
-  pt Ha2; pt (Hc2 W Lf2); pet Hs2.
-  apply evstep_refl'; f_equal; unfold encF; rewrite <- !app_assoc, <- !encI_app; reflexivity.
-Qed.
+Definition USem u :=
+  Head u.(u_cf) (EPush u.(u_p) u.(u_a) u.(u_G)) /\
+  let f g := Feed u.(u_p) (B u.(u_a) g) in
+  let x := 3*u.(u_G) in
+  f (x+4) u.(u_p4) /\
+  (forall e, u.(u_m4) = Some e -> f (x-4) e) /\
+  (forall e, u.(u_m12) = Some e -> f (x-12) e).
 
 Fixpoint foldM {A B} (f : A -> B -> option A) (xs : list B) (a : A) : option A :=
   match xs with
@@ -2175,17 +1679,13 @@ Fixpoint foldM {A B} (f : A -> B -> option A) (xs : list B) (a : A) : option A :
   | x :: xs' => let? a' := f a x in foldM f xs' a'
   end.
 
-Lemma foldM_sound step
-    (Hstep : forall e L R it e', EvSem e L R -> step e it = Some e' ->
-       EvSem e' L (R ++ encI [it]))
-    xs e L R e' :
-  EvSem e L R -> foldM step xs e = Some e' -> EvSem e' L (R ++ encI xs).
+Lemma foldM_sound step (Hs : Sound step) xs e e' :
+  foldM step xs e = Some e' ->
+  forall W c, EvSem e (xs ++ W) c -> EvSem e' W c.
 Proof.
-  revert e R; induction xs as [|x xs IH]; intros e R He Hfold; cbn [foldM] in Hfold.
-  - inv Hfold; now rewrite app_nil_r.
-  - inv_bind Hfold e1 Hx.
-    pose proof (IH e1 (R ++ encI [x]) (Hstep _ _ _ _ _ He Hx) Hfold) as Hs.
-    now rewrite <- app_assoc, <- encI_app in Hs.
+  revert e; induction xs as [|x xs IH]; intros e H W c He; cbn [foldM] in H.
+  - inv H; exact He.
+  - inv_bind H p Hp; exact (IH p H W c (Hs _ _ _ Hp _ _ He)).
 Qed.
 
 Definition applyCall (step : Ev -> Item -> option Ev)
@@ -2251,111 +1751,60 @@ Fixpoint feed (fuel : nat) (us : list UEntry) (e : Ev) (it : Item) : option Ev :
       end
   end.
 
-Lemma applyCall_sound step
-    (Hsound : forall e L R it e', EvSem e L R -> step e it = Some e' ->
-       EvSem e' L (R ++ encI [it]))
-    onGo (Lgo : list sym) (Rgo : N -> list sym) G it L0 R e' :
-  (forall go p, onGo go = Some p -> EvSem p Lgo (Rgo go)) ->
-  (forall W L, itemOk it -> exists Lf,
-     cfgC (L0 ++ L) (R ++ encI W) -->+ cfgC Lf (callR G (it :: W)) /\
-     forall go p, onGo go = Some p ->
-       forall t, exists L', retCfg G go t Lf -->+ cfgC (Lgo ++ L') (Rgo go ++ encI t)) ->
+Lemma applyCall_sound step (Hs : Sound step) onGo G it e' (K : N -> list Item -> Q * tape -> Prop) :
   applyCall step onGo G it = Some e' ->
-  EvSem e' L0 R.
+  (forall g p, onGo g = Some p -> forall t c, K g t c -> EvSem p t c) ->
+  forall W c, Call G K (it::W) c -> EvSem e' W c.
 Proof.
-  intros Hon Hstep Hic; unfold applyCall in Hic.
-  pose proof (foldM_sound step Hsound) as HfeedL.
-  inv_bind Hic cres Hc.
-  destruct (iCall_sound _ _ _ Hc) as (_ & Hhv & Hcs).
-  destruct cres as [go t | md Gn].
-  - inv_bind Hic p0 Ho.
-    eapply (evSem_pre _ L0 R Lgo (Rgo go ++ encI t));
-      [ | exact (HfeedL t p0 Lgo (Rgo go) e' (Hon go p0 Ho) Hic) ].
-    intros W L; destruct (Hstep W L Hhv) as (Lf & Hla & Hret).
-    destruct (Hret go p0 Ho (t ++ W)) as (L' & Hr).
-    exists L'; pt Hla; pt (Hcs W Lf); rewrite <- app_assoc, <- encI_app; exact Hr.
-  - destruct Hcs as [HGn Hcs]; destruct md as [go Q' a' | |].
-    + inv_bind Hic p0 Ho.
-      inv_bind Hic p' Hfl; inv Hic.
-      exists Lgo, (Rgo go ++ encI Q').
-      split; [ exact (HfeedL Q' p0 Lgo (Rgo go) p' (Hon go p0 Ho) Hfl) | ].
-      split; [ exact HGn | ].
-      intros W L Hv; destruct (Hstep W L Hhv) as (Lf1 & Hla1 & Hret1).
-      destruct (Hcs W Lf1 Hv) as (Lf2 & Hla2 & Hret2).
-      exists Lf2; split; [ pt Hla1; exact Hla2 | ].
-      intros _ g' t'; destruct (Hret1 go p0 Ho (Q' ++ B a' g' :: t')) as (L' & Hr1).
-      exists L'; pt (Hret2 g' t'); cbn beta; rewrite <- !app_assoc, <- !encI_app; exact Hr1.
-    + inv Hic; exists (@nil sym), P0.
-      split; [ exact evSem_empty | split; [ exact HGn | ] ].
-      intros W L Hv; destruct (Hstep W L Hhv) as (Lf1 & Hla1 & _).
-      destruct (Hcs W Lf1 Hv) as (Lf2 & Hla2 & Hret2).
-      exists Lf2; split; [ pt Hla1; exact Hla2 | ].
-      intros _ go t; destruct (Hret2 go t) as (L' & Hr).
-      exists L'; unfold encF in Hr; rewrite <- app_assoc, <- encI_app; exact Hr.
-    + inv Hic; split; [ exact HGn | ].
-      intros W L Hv; destruct (Hstep W L Hhv) as (Lf1 & Hla1 & _).
-      destruct (Hcs W Lf1 Hv) as (Lf2 & Hla2 & _).
-      exists Lf2; split; [ pt Hla1; exact Hla2 | contradiction ].
+  unfold applyCall; intros H Hon W c [_ Hc].
+  inv_bind H a Ha; destruct (iCall_sound _ _ _ Ha) as (_ & Hv & Hs1).
+  destruct (Hc Hv) as (L & Hlaunch & Hr).
+  destruct a as [go t|md Gn].
+  - inv_bind H p Hp; apply (foldM_sound _ Hs _ _ _ H).
+    apply (Hon _ _ Hp), Hr; etp Hlaunch; apply progress_evstep, Hs1.
+  - destruct Hs1 as [HG Hnext]; destruct md as [go Q' a| |].
+    + inv_bind H p Hp; inv_bind H q Hq; inv H; split; [exact HG | intro Hv'].
+      destruct (Hnext W L Hv') as (L' & Hl & Hr').
+      exists L'; split; [pt Hlaunch; exact Hl|].
+      intros g t d Hd; apply (foldM_sound _ Hs _ _ _ Hq), (Hon _ _ Hp), Hr.
+      et Hd; apply progress_evstep, Hr'.
+    + inv H; split; [exact HG | intro Hv'].
+      destruct (Hnext W L Hv') as (L' & Hl & Hr').
+      exists L'; split; [pt Hlaunch; exact Hl|].
+      intros g t d Hd; destruct (Hr' g t) as (T & HH).
+      exists T; et Hd; apply progress_evstep, HH.
+    + inv H; split; [exact HG | intro Hv'].
+      destruct (Hnext W L Hv') as (L' & Hl & _).
+      exists L'; split; [pt Hlaunch; exact Hl | auto].
 Qed.
 
-Lemma feed_sound fuel :
-  forall us, Forall USem us ->
-  forall e L0 R it e',
-    EvSem e L0 R ->
-    feed fuel us e it = Some e' ->
-    EvSem e' L0 (R ++ encI [it]).
+Lemma feed_sound fuel : forall us, Forall USem us -> Sound (feed fuel us).
 Proof.
-  induction fuel as [|f IH]; intros us Hus e L0 R it e' He Hf; [ discriminate | ].
-  cbn [feed] in Hf.
-  pose proof (applyCall_sound (feed f us) (IH us Hus)) as Happly.
-  destruct e as [|G1|G|p a G]; cbn [EvSem] in He.
-  - destruct (findU us it) as [[u it']|] eqn:Hft.
-    + destruct (findU_some _ _ _ _ Hft) as (x & H & -> & -> & Hin & Hx).
-      destruct (proj1 (Forall_forall _ _) Hus u Hin)
-        as (Lp & Rp & L0u & Ru & Hhd & Hp & (_ & Hcall) & Hp4 & Hm4 & Hm12).
-      eapply (Happly (lookupU (feed f us) u) Lp (retEntry u Rp)); [ | | exact Hf ].
-      * intros go p0; unfold lookupU; cbv zeta.
-        destruct (go =? 3 * u.(u_G) + 4) eqn:H1; intro Ho;
-          [ splb; subst go; inv Ho; exact Hp4 | ].
-        destruct (go =? 3 * u.(u_G) - 4) eqn:H2;
-          [ splb; subst go; exact (Hm4 _ Ho) | ].
-        destruct (go =? 3 * u.(u_G) - 12) eqn:H3;
-          [ splb; subst go; exact (Hm12 _ Ho) | ].
-        exact (IH us Hus _ _ _ _ _ Hp Ho).
-      * intros W L Hv.
-        destruct (He (B x H :: W) L) as (L1 & Hs1), (Hhd x H W L1 Hx) as (L2 & Hs2),
-          (Hcall (B (x - u.(u_cf)) H :: W) L2 Hv) as (Lf & Hs3 & Hret).
-        exists Lf; split; [ rewrite <- app_assoc, <- encI_app; epstep Hs1; pt Hs2; exact Hs3 | ].
-        intros go _ _ t; exact (Hret I go t).
-    + eapply (Happly _ [] (fun g1 => decR 0 R_wrap1 ++ r1 g1) 92 it);
-        [ | | exact Hf ].
-      * intros g1 p0 Ho; cbv beta in Ho; inv_when Ho; inv Ho.
-        apply (p0_stage1_ev _ _ _ g1 macro_p0_stages); assumption.
-      * intros W L Hv; destruct (He (it :: W) L) as (L1 & Hs1),
-          (p0_stage0 (it :: W) L1 Hv) as (Lf & Hs2 & Hret).
-        exists Lf; split; [ rewrite <- app_assoc, <- encI_app; epstep Hs1; exact Hs2 | ].
-        intros g1 _ _ t; exact (Hret g1 t).
-  - destruct He as (L2 & R2 & Hst2 & _ & Hcall).
-    eapply (Happly _ L2 (fun g2 => R2 ++ r1 g2)); [ | | exact Hf ].
-    + intros g2 p0 Ho; cbv beta in Ho; inv_when Ho.
-      inv_bind Ho e55 H55; inv Ho; subst G1.
-      exists (@nil sym), (encF [base_first]); split.
-      * exact (IH [] (Forall_nil _) _ _ _ _ _ evSem_empty H55).
-      * apply Hst2; auto.
-    + intros W L Hv; destruct (Hcall (it :: W) L Hv) as (Lf & Hla & Hret).
-      exists Lf; split; [ rewrite <- app_assoc, <- encI_app; exact Hla | ].
-      intros g2 p0 Ho t; cbv beta in Ho; inv_when Ho.
-      subst G1; exact (Hret eq_refl g2 t).
-  - destruct He as [_ He]; eapply (Happly (fun _ => None) [] (fun _ => []));
-      [ intros ? ? H; discriminate | | exact Hf ].
-    intros W L Hv; destruct (He (it :: W) L Hv) as (Lf & Hs & _).
-    exists Lf; split; [ rewrite <- app_assoc, <- encI_app; exact Hs | intros ? ? H; discriminate ].
-  - destruct He as (Lp & Rp & Hp & _ & Hcall).
-    eapply (Happly _ Lp (fun go => Rp ++ encI [B a go])); [ | | exact Hf ].
-    + intros go p0 Ho; exact (IH us Hus _ _ _ _ _ Hp Ho).
-    + intros W L Hv; destruct (Hcall (it :: W) L Hv) as (Lf & Hla & Hret).
-      exists Lf; split; [ rewrite <- app_assoc, <- encI_app; exact Hla | ].
-      intros go _ _ t; exact (Hret I go t).
+  induction fuel as [|f IH]; intros us Hu e it e' H W c He; [ discriminate | ].
+  cbn [feed] in H.
+  pose proof (applyCall_sound _ (IH us Hu)) as applyH.
+  destruct e as [|G1|G|p a G].
+  - destruct (findU us it) as [[u it']|] eqn:Hu'.
+    + destruct (findU_some _ _ _ _ Hu') as (x & h & -> & -> & Hin & Hx).
+      destruct (proj1 (Forall_forall _ _) Hu u Hin) as (Hhead & Hp & H4 & H12).
+      eapply (applyH _ _ _ _ _ H); [ | exact (Hhead x h W c Hx He) ].
+      intros g p; unfold lookupU; cbv zeta.
+      destruct (g =? 3*u.(u_G)+4) eqn:H1; intro Ho.
+      * splb; subst g; inv Ho; exact Hp.
+      * destruct (g =? 3*u.(u_G)-4) eqn:H2; [splb; subst g; exact (H4 _ Ho)|].
+        destruct (g =? 3*u.(u_G)-12) eqn:H3; [splb; subst g; exact (H12 _ Ho)|].
+        exact (IH _ Hu _ _ _ Ho).
+    + eapply (applyH _ _ _ _ _ H); [ | exact (launch _ _ He) ].
+      intros g p Ho t d Hr; cbv beta in Ho; inv_when Ho; inv Ho; apply Hr; assumption.
+  - eapply (applyH _ _ _ _ _ H); [ | exact He ].
+    intros g p Ho t d Hr; cbv beta in Ho; inv_when Ho.
+    inv_bind Ho e55 H55; inv Ho; destruct (Hr ltac:(assumption) ltac:(assumption) ltac:(assumption)) as [Hg Hcall].
+    split; [exact Hg|intro Hv]; destruct (Hcall Hv) as (L & Hs & Hret).
+    exists L; split; [exact Hs|].
+    intros g' t' d' Hd; exact (IH [] (Forall_nil _) _ _ _ H55 _ _ (Hret _ _ _ Hd)).
+  - eapply (applyH _ _ _ _ _ H); [intros ? ? Hbad; discriminate | exact He].
+  - eapply (applyH _ _ _ _ _ H); [ | exact He ].
+    intros g q Hq; exact (IH _ Hu _ _ _ Hq).
 Qed.
 
 Fixpoint runWaves (n fuel : nat) (us : list UEntry) (cf : option N) (e : Ev)
@@ -2379,58 +1828,31 @@ Fixpoint runWaves (n fuel : nat) (us : list UEntry) (cf : option N) (e : Ev)
       end
   end.
 
-Lemma runWaves_sound n fuel :
-  forall us cf e L0 R us' e',
-    Forall USem us ->
-    EvSem e L0 R ->
-    match cf with Some c => UHead c L0 R | None => True end ->
-    runWaves n fuel us cf e = Some (us', e') ->
-    exists L' R',
-      Forall USem us' /\ EvSem e' L' R' /\
-      forall L, exists L1, cfgC (L0 ++ L) R -->* cfgC (L' ++ L1) R'.
+Definition Waves cf e c :=
+  match cf with Some k => Head k e | None => EvSem e [] c end.
+
+Lemma runWaves_sound n fuel c :
+  forall us cf e us' e', Forall USem us -> Waves cf e c ->
+    runWaves n fuel us cf e = Some (us',e') -> Forall USem us' /\ (cf = None -> EvSem e' [] c).
 Proof.
-  induction n as [|n IH]; intros us cf e L0 R us' e' Hus He Hhd Hr; cbn [runWaves] in Hr.
-  - inv Hr; exists L0, R; repeat split;
-      [ exact Hus | exact He | intro L; exists L; apply evstep_refl ].
+  induction n as [|n IH]; intros us cf e us' e' Hu He H; cbn [runWaves] in H.
+  - inv H; split; [exact Hu|intros ->; exact He].
   - destruct e as [| | |p a G]; try discriminate.
-    inv_bind Hr e_p4 Hp4.
-    destruct He as (Lp & Rp & Hp & Hsem).
-    pose proof Hsem as [HG Hcall].
-    pose proof (feed_sound fuel us Hus _ _ _ _ _ Hp Hp4) as He4.
-    set (R_next := Rp ++ encI [B a (3 * G + 4)]) in *.
-    pose proof (callSem_nil _ _ _ _ _ Hsem) as Hstep.
-    assert (Hrec : exists L' R',
-      Forall USem us' /\ EvSem e' L' R' /\
-      forall L, exists L1, cfgC (Lp ++ L) R_next -->* cfgC (L' ++ L1) R').
-    { destruct cf as [c|]; [ | exact (IH us None e_p4 Lp R_next us' e' Hus He4 I Hr) ].
-      assert (Hu : USem (mkU c p a G e_p4
-                           (feed fuel us p (B a (3 * G - 4)))
-                           (feed fuel us p (B a (3 * G - 12))))).
-      { exists Lp, Rp, L0, R.
-        refine (conj Hhd (conj Hp (conj Hsem (conj He4 (conj _ _))))).
-        - intros e4 H4; exact (feed_sound fuel us Hus _ _ _ _ _ Hp H4).
-        - intros e12 H12; exact (feed_sound fuel us Hus _ _ _ _ _ Hp H12). }
-      apply (IH _ (Some (c + 3 * G + 10)) e_p4 Lp R_next us' e' (Forall_cons _ Hu Hus) He4);
-        [ | exact Hr ].
-      intros x H W L Hx.
-      assert (HE1 : iCall G (B (x - c) H) = Some (ILocal (3 * G + 4) [B (x - c - 3 * G - 10) H]))
-        by (splg; solve_icall).
-      destruct (iCall_sound _ _ _ HE1) as (_ & Hhv & Hcs).
-      destruct (Hhd x H W L ltac:(qlia)) as (L1 & Hs1),
-        (Hcall (B (x - c) H :: W) L1 Hhv) as (Lf & Hs2 & Hret),
-        (Hret I (3 * G + 4) (B (x - c - 3 * G - 10) H :: W)) as (L' & Hs3).
-      exists L'; pt Hs1; pt Hs2; pt (Hcs W Lf).
-      unfold R_next.
-      replace (x - (c + 3 * G + 10)) with (x - c - 3 * G - 10) by qlia; exact Hs3. }
-    destruct Hrec as (L' & R' & Hus' & He' & Hreq).
-    exists L', R'; repeat split; [ exact Hus' | exact He' | intro L ].
-    destruct (Hstep L) as (L1 & Hs1), (Hreq L1) as (L2 & Hs2).
-    exists L2; etp Hs1; exact Hs2.
+    inv_bind H q Hq.
+    pose proof (feed_sound fuel _ Hu) as Hs.
+    pose proof (Hs _ _ _ Hq) as H4.
+    destruct cf as [k|]; cbn [Waves] in He.
+    + split; [ | discriminate].
+      refine (proj1 (IH _ (Some (k+3*G+10)) q _ _ _ _ H)).
+      * constructor; [ | exact Hu].
+        exact (conj He (conj H4 (conj (Hs _ _) (Hs _ _)))).
+      * intros x h W d Hx Hd.
+        replace (x-(k+3*G+10)) with (x-k-3*G-10) by lia.
+        exact (H4 _ _ (pop (He x h W d ltac:(lia) Hd) ltac:(lia))).
+    + exact (IH us None q _ _ Hu (H4 _ _ (pop_nil He)) H).
 Qed.
 
-(* Single-clause ClA barrier closure & main theorem *)
-
-(* The EPush supplies the entry CallSem for dispatching J l_b into Gb. *)
+(* The two final cache entries handle a fresh P0 head and its return. *)
 Definition barrierOK (uA uB : UEntry) (nb_ev : Ev) : bool :=
   match uA.(u_p), nb_ev with
   | EEmpty, EPush _ _ _ =>
@@ -2453,34 +1875,18 @@ Definition clauseAOK (M z H : N) : bool :=
   (M <=? z) && (z mod 8 =? 3) && (H mod 8 =? 2) &&
   (M + 3 * 92 + 2 * z <=? H + phi z H).
 
-Lemma ret_to_lb M GA c_k go t :
-  500 <= M -> GA mod 8 = 2 -> c_k mod 8 = 3 ->
-  c_k + 163 <= GA -> M + c_k + 164 <= 3 * GA - 12 ->
-  RetKind GA go t ->
-  let l_b := go - c_k - 4 in
-  163 <= l_b /\ l_b mod 2 = 1 /\ GOk (l_b - 1) t /\ (isRst t = false -> M + 159 <= l_b - 1).
-Proof.
-  unfold RetKind, NormalRet, GOk, GEven, GMod8.
-  destruct (isRst t); intros HM HGA Hck Hc Hm Hr; cbv zeta.
-  - destruct Hr; repeat split; try discriminate; qlia.
-  - destruct Hr as [-> | [-> | ->]]; repeat split; intros; qlia.
-Qed.
-
-Lemma fresh_step uA uB nb_ev LpB RpB L W :
-  USem uA ->
-  USemAt uB LpB RpB ->
-  EvSem nb_ev LpB (retEntry uB RpB (e5_ret uA uB)) ->
-  barrierOK uA uB nb_ev = true ->
-  ClA (u_M uA) W ->
+(* After the leading call, one E5 interaction leaves a reset J.
+   The ordinary call invariant handles that reset, including its return. *)
+Lemma fresh_step uA uB e L W :
+  USem uA -> USem uB ->
+  Feed uB.(u_p) (B uB.(u_a) (e5_ret uA uB)) e ->
+  barrierOK uA uB e = true -> ClA (u_M uA) W ->
   StepsTo (Mode (u_M uA)) (cfgC L (encF W)).
 Proof.
-  intros HuA HuB Hnb Hbar HA.
+  intros [HhdA _] [HhdB _] Hnb Hbar HA.
   destruct uA as [cfA [| | | ] aA GA ? ? ?], uB as [cfB pB aB GB ? ? ?],
-    nb_ev as [| | |p_b a_b Gb]; try discriminate.
-  destruct HuA as (LpA & RpA & L0A & RA & HhdA & HpA & (_ & HcallA) & _).
-  destruct HuB as (L0B & RB & HhdB & _ & (HGB & HcallB) & _).
-  destruct Hnb as (Lpn & Rpn & _ & HGb & HnbC).
-  unfold barrierOK, u_M, e5_ret, e5_m, retEntry in *; cbn [u_cf u_p u_a u_G] in *.
+    e as [| | |p_b a_b Gb]; try discriminate.
+  unfold barrierOK, u_M, e5_ret, e5_m in *; cbn [u_cf u_p u_a u_G] in *.
   cbv zeta in Hbar; splb.
   set (m := (aA - cfB - 7) / 3) in *.
   set (c_k := GB + 1 - m - 4) in *.
@@ -2490,10 +1896,10 @@ Proof.
   destruct (x =? 3) eqn:Hx3; splb; [ lia | ].
   destruct Ht as (Hx8 & _ & HH1c & Htr).
   assert (Hxr3 : (x - cfA =? 3) = false) by bfalse.
-  edestruct (HhdA x h1 rest L) as (L1 & Hs1); [ unfold M in *; qlia | ].
-  edestruct (HcallA (B (x - cfA) h1 :: rest) L1) as (LfA & Hs2 & HretA);
-    [ cbn [hdOk itemOk]; unfold M in *; qlia | ].
-  exists (cfgC LfA (callR GA (B (x - cfA) h1 :: rest))); split; [ | pt Hs1; exact Hs2 ].
+  destruct (HhdA x h1 rest (cfgC L (encF (B x h1::rest))) ltac:(unfold M in *; lia)
+    ltac:(exists L; apply evstep_refl)) as [_ HcallA].
+  destruct (HcallA ltac:(cbn [hdOk itemOk]; unfold M in *; lia)) as (LfA & Hs & HretA).
+  eexists; split; [ | exact Hs ].
   apply MCall.
   + unfold GOk; cbn [isRst]; rewrite Hxr3; split; [ lia | assumption ].
   + cbn [Tail]; rewrite Hxr3; repeat split; try assumption; try qlia.
@@ -2502,58 +1908,24 @@ Proof.
       try assumption; [ qlia | pose proof (phi_le_16 x h1); qlia ].
   + intros _ go t Hrk Htl.
     set (l_b := go - c_k - 4).
-    edestruct (ret_to_lb M GA c_k go t) as (Hlbge & Hlbo & HlbG & HlbB);
-      [ assumption .. | ].
-    fold l_b in Hlbge, Hlbo, HlbG, HlbB.
-    assert (HE5ic : iCall GB (B (aA - cfB) go) = Some (ILocal (GB + 2 * m + 4) [J l_b]))
+    assert (Hlb : 163 <= l_b /\ RstOk M (l_b - 1) t).
+    { unfold RetKind, NormalRet, RstOk, GEven, GMod8, l_b in *.
+      destruct (isRst t); [destruct Hrk | destruct Hrk as [->|[->| ->]]];
+        repeat split; qlia. }
+    destruct (HhdB aA go t _ ltac:(lia) (HretA go t _ ltac:(apply evstep_refl)))
+      as [HGB HcallB].
+    destruct (HcallB ltac:(cbn [hdOk itemOk]; lia)) as (LfB & HsB & HretB).
+    assert (HE5 : iCall GB (B (aA-cfB) go) = Some (ILocal (GB+2*m+4) [J l_b]))
       by (unfold l_b, c_k, m; solve_icall).
-    assert (HJic : iCall Gb (J l_b) = Some (IOpen MReset (l_b - 1)))
-      by solve_icall.
-    destruct (iCall_sound _ _ _ HE5ic) as (_ & HhvB & HcsB).
-    destruct (iCall_sound _ _ _ HJic) as (_ & HhvJ & _ & HcsJ).
-    assert (HtOk : hdOk t) by (eapply tail_hdOk; eassumption).
-    destruct (HretA I go t) as (Lret & Hr1),
-      (HpA (B aA go :: t) Lret) as (Lstart & Hr2),
-      (HhdB aA go t Lstart ltac:(qlia)) as (L3 & Hprep),
-      (HcallB (B (aA - cfB) go :: t) L3 HhvB) as (LfB & HsB & HretB),
-      (HretB I (GB + 2 * m + 4) (J l_b :: t)) as (L2 & Hs3),
-      (HnbC (J l_b :: t) L2 HhvJ) as (LfN & Hs4 & _),
-      (HcsJ t LfN HtOk) as (Lf2 & Hs5 & Hret2).
-    exists (cfgC Lf2 (callR (l_b - 1) t)); split.
-    * apply MCall.
-      -- exact HlbG.
-      -- exact (tail_of_prev_g_shrink go (l_b - 1) t ltac:(unfold l_b; lia) Htl).
-      -- intro Hnr; unfold GOk in HlbG; rewrite Hnr in HlbG.
-         apply canRet_bounce;
-           [ assumption | exact (proj2 HlbG) | exact (HlbB Hnr) | exact Hret2 ].
-    * rewrite <- app_assoc, <- encI_app in Hr1.
-      pt Hr1; epstep Hr2; pt Hprep; pt HsB; pt (HcsB t LfB); pt Hs3; pt Hs4; exact Hs5.
-Qed.
-
-Lemma barrier_nonhalt uA uB nb_ev LpB RpB L0 z0 H0 {start} :
-  USem uA ->
-  USemAt uB LpB RpB ->
-  EvSem nb_ev LpB (retEntry uB RpB (e5_ret uA uB)) ->
-  barrierOK uA uB nb_ev = true ->
-  clauseAOK (u_M uA) z0 H0 = true ->
-  start -->* cfgC L0 (encF [B z0 H0]) ->
-  ~ halts tm start.
-Proof.
-  intros HuA HuB Hnb Hbar HclA Hinit.
-  set (M := u_M uA) in *.
-  assert (HM : 500 <= M).
-  { unfold barrierOK in Hbar; destruct (u_p uA), nb_ev; try discriminate.
-    cbv zeta in Hbar; splb; assumption. }
-  eapply multistep_nonhalt; [ exact Hinit | ].
-  eapply progress_nonhalt with (P := Mode M).
-  - intros c Hm.
-    destruct Hm as [L W HA | L G W HG Ht Hcontinue].
-    + exact (fresh_step uA uB nb_ev LpB RpB L W HuA HuB Hnb Hbar HA).
-    + exact (call_step M HM L G W HG Ht Hcontinue).
-  - apply MFresh; unfold clauseAOK in HclA; splb; split; [ assumption | ].
-    cbn [Tail]; beq_f (z0 =? 3); unfold TailB, GMod8; cbn [isRst].
-    pose proof (phi_le_16 z0 H0).
-    repeat split; try exact I; try qlia; assumption.
+    destruct (iCall_sound _ _ _ HE5) as (_ & _ & Hstep).
+    destruct (Hnb (J l_b::t) _ (HretB _ _ _
+      ltac:(etp HsB; apply progress_evstep; exact (Hstep t LfB)))) as [HGb Hn].
+    destruct (Hn ltac:(cbn [hdOk itemOk]; lia)) as (Lf & HsN & _).
+    eexists; split; [ | exact HsN ]; apply MCall.
+    * apply g_okb_iff; assumption.
+    * cbn [Tail]; beq_f (l_b =? 4); split; [exact (proj2 Hlb)|].
+      eapply tail_of_prev_g_shrink; [ | exact Htl ]; unfold l_b; lia.
+    * discriminate.
 Qed.
 
 Definition run_cert_gen_from (initial : list Item) (K waves fuel : nat) : option bool :=
@@ -2575,17 +1947,6 @@ Definition run_cert_gen_from (initial : list Item) (K waves fuel : nat) : option
   | _ => None
   end.
 
-Definition run_cert_gen := run_cert_gen_from [blank_item].
-
-Lemma init_to_blank : exists L, c0 -->+ cfgC L (encF [blank_item]).
-Proof.
-  destruct (checkReq_sound _ _ _ _ _ macro_blank) as [Lo Hs].
-  pose proof (Hs 0 [] [] (fun _ => conj eq_refl eq_refl)) as H'.
-  rewrite decR_app, decR_P0T, !app_nil_r in H'.
-  exists (decL Lo); pt c0_to_init.
-  unfold encF; cbn [blank_item encI]; use_prog H'.
-Qed.
-
 Lemma run_cert_sound_from initial start K waves fuel :
   (exists L, start -->* cfgC L (encF initial)) ->
   run_cert_gen_from initial K waves fuel = Some true -> ~ halts tm start.
@@ -2593,10 +1954,10 @@ Proof.
   unfold run_cert_gen_from; intros Hinit Hchk.
   inv_bind Hchk e1 Hf1.
   inv_bind Hchk entries Hbu; destruct entries as [us eK].
-  pose proof (foldM_sound (feed fuel []) (feed_sound fuel [] (Forall_nil _))
-                base_items EEmpty [] P0 e1 evSem_empty Hf1) as He1.
-  destruct (runWaves_sound K fuel [] (Some _) e1 [] _ _ _ (Forall_nil _) He1 uHead_base Hbu)
-    as (_ & _ & Hus & _ & _).
+  assert (He1 : Head base_cutoff e1).
+  { intros x h W c Hx Hc.
+    exact (foldM_sound _ (feed_sound fuel [] (Forall_nil _)) _ _ _ Hf1 _ _ (seed x h W c Hx Hc)). }
+  destruct (runWaves_sound K fuel start [] (Some _) e1 _ _ (Forall_nil _) He1 Hbu) as [Hus _].
   destruct us as [|uA [|uB us_rest]]; try discriminate.
   inversion Hus as [|? ? HuA Hus1]; subst.
   inversion Hus1 as [|? ? HuB _]; subst.
@@ -2604,38 +1965,90 @@ Proof.
   inv_bind Hchk ew Hfw.
   inv_bind Hchk wave Hch; destruct wave as [usW eW].
   destruct eW as [| | |[| | |] aW GW]; try discriminate.
-  inv Hchk; splb.
-  pose proof (foldM_sound _ (feed_sound fuel _ Hus)
-                initial EEmpty [] P0 ew evSem_empty Hfw) as Hew.
-  destruct (runWaves_sound waves fuel _ None ew [] _ _ _ Hus Hew I Hch)
-    as (Lw & Rw & _ & (LpW & RpW & HpW & HcallW) & Hreq).
-  destruct Hinit as [L1 Hs0], (Hreq L1) as [L2 Hs1],
-    (callSem_nil _ _ _ _ _ HcallW L2) as [L3 Hs2],
-    (HpW [B aW (3 * GW + 4)] L3) as [L0 Hs3].
-  destruct HuB as (LpB & RpB & HuB).
-  pose proof HuB as (_ & _ & _ & HpB & _).
-  pose proof (feed_sound fuel _ Hus _ _ _ _ _ HpB HfeedNb) as Hnb.
-  eapply (barrier_nonhalt uA uB nb_ev LpB RpB L0 aW (3 * GW + 4) HuA HuB Hnb);
-    [ assumption | assumption | ].
-  et Hs0; et Hs1; etp Hs2; exact Hs3.
+  apply some_inj in Hchk; apply andb_prop in Hchk as [Hbar HclA].
+  pose proof (feed_sound fuel _ Hus) as Hs.
+  pose proof (foldM_sound _ Hs _ _ _ Hfw [] start) as Hew.
+  rewrite app_nil_r in Hew.
+  destruct (runWaves_sound waves fuel start _ None ew _ _ Hus (Hew Hinit) Hch) as [_ Hlast].
+  destruct (pop_nil (Hlast eq_refl)) as [L0 Hr].
+  set (M := u_M uA) in *.
+  assert (HM : 500 <= M).
+  { unfold barrierOK in Hbar; destruct (u_p uA), nb_ev; try discriminate.
+    cbv zeta in Hbar; splb; assumption. }
+  eapply multistep_nonhalt; [exact Hr|].
+  eapply progress_nonhalt with (P := Mode M).
+  - intros c [L W HA|L G W HG Ht Hcontinue].
+    + exact (fresh_step uA uB nb_ev L W HuA HuB (Hs _ _ _ HfeedNb) Hbar HA).
+    + exact (call_step M HM L G W HG Ht Hcontinue).
+  - apply MFresh; unfold clauseAOK in HclA; splb; split; [assumption|].
+    cbn [Tail]; beq_f (aW =? 3); unfold TailB, GMod8; cbn [isRst].
+    pose proof (phi_le_16 aW (3*GW+4)).
+    repeat split; try exact I; try qlia; assumption.
 Qed.
 
-Lemma run_cert_sound K waves fuel :
-  run_cert_gen K waves fuel = Some true -> ~ halts tm c0.
+(* Closed prefixes: the only two calls in which reading a blank is allowed. *)
+Fixpoint tokens (w : list Item) :=
+  match w with
+  | [] => []
+  | B z h :: t => startB z h ++ tokens t
+  | J l :: t => [Z0;Z0;Ones (1+l)] ++ tokens t
+  end.
+
+Lemma dec_tokens w : dec (P0T ++ tokens w) = encF w.
 Proof.
-  apply run_cert_sound_from.
-  destruct init_to_blank as [L H].
-  exists L; apply progress_evstep; exact H.
+  unfold encF; rewrite dec_app; f_equal.
+  induction w as [|[z h|l] w IH]; [reflexivity| |];
+    cbn [tokens encI]; rewrite dec_app, IH; unfold startB; tok_norm.
 Qed.
 
-Definition cert_cache_waves : nat := 389%nat.
-Definition cert_waves : nat := 396%nat.
-Definition cert_fuel : nat := 200%nat.
+Lemma init_prefix c l n w :
+  c -->+ cfgC (dec l) [] ->
+  run true n l [] = Some (SC (leftover (run true n l [])) (P0T ++ tokens w)) ->
+  exists L, c -->* cfgC L (encF w).
+Proof.
+  intros H Hn; pose proof (run_ok _ _ _ _ _ _ Hn [] [] (fun _ => conj eq_refl eq_refl)) as Hr.
+  rewrite !app_nil_r, dec_tokens in Hr; eexists; etp H; apply progress_evstep; exact Hr.
+Qed.
 
-Lemma cert_ok : run_cert_gen cert_cache_waves cert_waves cert_fuel = Some true.
-Proof. vm_check_eq. Qed.
+Lemma nonhalt_from start l n w waves :
+  start -->+ cfgC (dec l) [] ->
+  run true n l [] = Some (SC (leftover (run true n l [])) (P0T ++ tokens w)) ->
+  run_cert_gen_from w 389%nat waves 200%nat = Some true ->
+  ~halts tm start.
+Proof. intros H Hn; exact (run_cert_sound_from _ _ _ _ _ (init_prefix _ _ _ _ H Hn)). Qed.
 
-Theorem nonhalt : ~ halts tm c0.
-Proof. exact (run_cert_sound cert_cache_waves cert_waves cert_fuel cert_ok). Qed.
+Theorem nonhalt: ~halts tm c0.
+Proof.
+  apply (nonhalt_from _ [Z0; Ones 1] 61086 [B 3407 10702] 396%nat);
+    [exact c0_to_init | vm_check_eq | vm_check_eq].
+Qed.
+End TM22.
 
-Print Assumptions nonhalt.
+Module TM21.
+Import TM22.
+Definition tm := Eval compute in (TM_from_str "1RB0RA_1LC1RA_0LD1LD_0LE0LC_1LA0LF_---1LC").
+
+(* Reflect the target and rename its states back to those in TM22.tm. *)
+Definition unrename (q : Q) : Q :=
+  match q with
+  | A => E | BB62.B => A | C => BB62.B | D => C | E => D | F => F
+  end.
+
+Lemma reflected_table : Perm (flip tm) TM22.tm unrename.
+Proof.
+  split.
+  - intros [] [] H; discriminate || reflexivity.
+  - intros [] [] s d q H; inversion H; reflexivity.
+Qed.
+
+Theorem nonhalt: ~halts tm c0.
+Proof.
+  intro H.
+  refine (nonhalt_from (E;; tape0) [Ones 2] 312144
+    [TM22.B 4077 12696; TM22.B 14721 69982] 392%nat _ _ _
+    (perm_halts (flip tm) TM22.tm unrename A tape0 reflected_table (flip_halts tm c0 H))).
+  - cbn [dec word]; cstep.
+  - vm_check_eq.
+  - vm_check_eq.
+Qed.
+End TM21.
