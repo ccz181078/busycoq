@@ -1,6 +1,6 @@
 (** * 1RB0LE_1RC1RB_1RD0RA_0RE---_1LF1LA_1LA1LF halts (a BB(6) holdout)
 
-    The machine halts after 38,327,816,444,997,519 steps.  The halt was found, and first
+    The halt (after 38,327,816,444,997,519 steps, a count this file does not prove) was found, and first
     proved in Lean, in github.com/fractal-geometry-explorer/busy-beaver-explorer
     (holdouts/1RB0LE_1RC1RB_1RD0RA_0RE---_1LF1LA_1LA1LF).  This file proves it from the
     transition table alone, with no data files.
@@ -8,7 +8,7 @@
     The zone is a word of 4-cell letters [1110] ([true]) and [1111] ([false]) at the left
     end of the tape, after an optional prefix cell.  At a right turn the head is in A, just
     right of the zone, on a block [1 1 1] of the frozen tape.  One bounce (left sweep in
-    E/F, the left end, right sweep in B) comes back to a right turn with the zone [tmap w],
+    E/F, the left end, right sweep in B) comes back to a right turn with the zone replaced by
     the running XOR of [w 1] read from the right, and the frozen tape two cells shorter:
     one bounce is one row of Pascal's triangle mod 2.
 
@@ -58,10 +58,6 @@ Fixpoint packn (k : int) (l : list bool) : int :=
   | b :: l => (b2i b << k) lor packn (k + 1) l
   end.
 Definition pack (l : list bool) : int := packn 0 l.
-
-Lemma wbits_lxor x y :
-  wbits (x lxor y) = map (fun p => xorb (fst p) (snd p)) (combine (wbits x) (wbits y)).
-Proof. unfold wbits, idx32. cbn [map combine fst snd]. now rewrite !lxor_spec. Qed.
 
 Lemma bit_packn l : forall k j, (to_Z k + Z.of_nat (length l) <= 63)%Z -> (to_Z j < 63)%Z ->
   bit (packn k l) j = (k <=? j) && nth (Z.to_nat (to_Z j - to_Z k)) l false.
@@ -273,22 +269,11 @@ Definition tm := Eval compute in (TM_from_str "1RB0LE_1RC1RB_1RD0RA_0RE---_1LF1L
 Notation "c -->* c'" := (c -[ tm ]->* c') (at level 40).
 Notation "c -->+ c'" := (c -[ tm ]->+ c') (at level 40).
 
-(* Words are listed nearest the head first. *)
-Definition lt (a : bool) : list Sym := if a then [0; 1; 1; 1]%sym else [1; 1; 1; 1]%sym.
-
-Fixpoint zl (ws : list bool) (s : side) : side :=
-  match ws with
-  | [] => s
-  | a :: ws => lt a *> zl ws s
-  end.
-
 Fixpoint sx (q : bool) (ws : list bool) : list bool :=
   match ws with
   | [] => []
   | a :: ws => xorb q a :: sx (xorb q a) ws
   end.
-
-Definition tmap (ws : list bool) : list bool := true :: sx true ws.
 
 Fixpoint par (q : bool) (ws : list bool) : bool :=
   match ws with
@@ -298,38 +283,6 @@ Fixpoint par (q : bool) (ws : list bool) : bool :=
 
 (* The left sweep carries a parity: E is odd, F is even. *)
 Definition pst (q : bool) : Q := if q then E else F.
-Definition ol (q : bool) : list Sym := if q then [0; 1; 0; 1]%sym else [1; 1; 1; 1]%sym.
-Definition rl (q : bool) : list Sym := if q then [1; 1; 0; 1]%sym else [1; 1; 1; 1]%sym.
-
-Fixpoint sweepR (q : bool) (ws : list bool) (r : side) : side :=
-  match ws with
-  | [] => r
-  | a :: ws => sweepR (xorb q a) ws (ol (xorb q a) *> r)
-  end.
-
-Fixpoint rsweepL (q : bool) (ws : list bool) (l : side) : side :=
-  match ws with
-  | [] => l
-  | a :: ws => rl (xorb q a) *> rsweepL (xorb q a) ws l
-  end.
-
-Lemma sweep ws s : forall q r,
-  zl ws s <{{pst q}} r -->* s <{{pst (par q ws)}} sweepR q ws r.
-Proof.
-  induction ws as [|a ws IH]; intros q r.
-  - finish.
-  - eapply evstep_trans; [|apply IH].
-    cbn [zl]. destruct (zl ws s) as [y Y]. destruct a, q; execute.
-Qed.
-
-Lemma rsweep ws : forall q l r,
-  l {{B}}> sweepR q ws r -->* rsweepL q ws l {{B}}> r.
-Proof.
-  induction ws as [|a ws IH]; intros q l r.
-  - finish.
-  - cbn [sweepR rsweepL]. eapply evstep_trans; [apply IH|].
-    destruct (xorb q a); execute.
-Qed.
 
 (* The tape left of the zone: blank, or a single 1. *)
 Definition pre (p : bool) : side := if p then [1]%sym *> const 0 else const 0.
@@ -340,70 +293,12 @@ Proof.
   destruct p, q; unfold pre, pst; es.
 Qed.
 
-Lemma regroup ws : forall q s,
-  rsweepL q ws ([1; 1]%sym *> s) = [1; 1]%sym *> zl (sx q ws) s.
-Proof.
-  induction ws as [|a ws IH]; intros q s.
-  - reflexivity.
-  - cbn [rsweepL sx zl]. rewrite IH. destruct (xorb q a); reflexivity.
-Qed.
-
-Definition npre (p : bool) (ws : list bool) : bool := xorb p (par true ws).
-
-(* One bounce. *)
-Lemma bounce ws p r :
-  zl ws (pre p) {{A}}> [1; 1; 1]%sym *> r -->+
-  zl (tmap ws) (pre (npre p ws)) {{A}}> [1]%sym *> r.
-Proof.
-  eapply progress_evstep_trans with (c' := zl ws (pre p) <{{pst true}} [0; 1; 1]%sym *> r).
-  { destruct (zl ws (pre p)) as [y Y]. execute. }
-  eapply evstep_trans; [apply sweep|].
-  eapply evstep_trans; [apply lend|].
-  eapply evstep_trans; [apply rsweep|].
-  rewrite regroup. unfold npre, tmap. cbn [zl lt]. execute.
-Qed.
-
-(* A frozen block of 2k+1 cells gives k bounces. *)
-Fixpoint titer (k : nat) (ws : list bool) : list bool :=
-  match k with
-  | O => ws
-  | S k => titer k (tmap ws)
-  end.
-
-Lemma bounces k : forall ws p r, exists p',
-  zl ws (pre p) {{A}}> [1]%sym *> [1; 1]%sym ^^ k *> r -->*
-  zl (titer k ws) (pre p') {{A}}> [1]%sym *> r.
-Proof.
-  induction k as [|k IH]; intros ws p r.
-  - exists p. finish.
-  - destruct (IH (tmap ws) (npre p ws) r) as [p' H]. exists p'.
-    eapply evstep_trans; [|apply H].
-    apply progress_evstep. pose proof (bounce ws p ([1; 1]%sym ^^ k *> r)) as B.
-    cbn [lpow]. rewrite Str_app_assoc. exact B.
-Qed.
-
-(* If the block is followed by 0 1, the next right sweep ends with B on 0 0 1. *)
-Lemma halts_of_odd k ws p r :
-  halts tm (zl ws (pre p) {{A}}> [1]%sym *> [1; 1]%sym ^^ k *> [0; 1]%sym *> r).
-Proof.
-  destruct (bounces k ws p ([0; 1]%sym *> r)) as [p' H].
-  eapply halts_evstep; [|apply H].
-  eapply halts_evstep with
-    (c' := zl (titer k ws) (pre p') <{{pst true}} [0; 0; 1]%sym *> r).
-  2:{ destruct (zl (titer k ws) (pre p')) as [y Y]. execute. }
-  eapply halts_evstep; [|apply sweep].
-  eapply halts_evstep; [|apply lend].
-  eapply halts_evstep; [|apply rsweep].
-  solve_halt.
-Qed.
-
 (* The first right turn from blank tape (step 48): tape 1 11 11 11 10 11 10 A> 1. *)
 Lemma start :
   c0 -->* [0; 1; 1; 1; 0; 1; 1; 1; 1; 1; 1; 1; 1]%sym *> const 0 {{A}}> [1]%sym *> const 0.
 Proof.
   first [solve_init | es].
 Qed.
-
 
 (** ** The list program
 
@@ -777,11 +672,6 @@ Fixpoint Cs (cs : list bool) : Ser :=
 Lemma D_ext f g : (forall i, f i = g i) -> forall i, D f i = D g i.
 Proof. intros H i. unfold D, xr, sh. rewrite H. destruct i; [|rewrite H]; reflexivity. Qed.
 
-Lemma Dn_ext n : forall f g, (forall i, f i = g i) -> forall i, Dn n f i = Dn n g i.
-Proof.
-  induction n as [|n IH]; intros f g H; cbn [Dn]; [exact H|]. apply D_ext, IH, H.
-Qed.
-
 Lemma D_xr f g i : D (xr f g) i = xr (D f) (D g) i.
 Proof.
   unfold D, xr, sh. destruct i.
@@ -797,12 +687,6 @@ Proof.
     + reflexivity.
     + replace (S i - k) with 0 by lia. reflexivity.
     + replace (S i - k) with (S (i - k)) by lia. reflexivity.
-Qed.
-
-Lemma Dn_xr n : forall f g i, Dn n (xr f g) i = xr (Dn n f) (Dn n g) i.
-Proof.
-  induction n as [|n IH]; intros f g i; cbn [Dn]; [reflexivity|].
-  rewrite (D_ext _ _ (IH f g)). apply D_xr.
 Qed.
 
 Lemma Dn_add a b f : forall i, Dn (a + b) f i = Dn a (Dn b f) i.
@@ -932,9 +816,6 @@ Fixpoint back (n : nat) (h : Ser) : list bool :=
 
 Lemma un_ext f g : (forall i, f i = g i) -> forall i, un f i = un g i.
 Proof. intros H i. unfold un. now rewrite !H. Qed.
-
-Lemma unn_ext n : forall f g, (forall i, f i = g i) -> forall i, unn n f i = unn n g i.
-Proof. induction n as [|n IH]; intros f g H; cbn [unn]; [exact H|]. apply un_ext, IH, H. Qed.
 
 Lemma un_Q c f i : un (Q c f) i = f i.
 Proof. unfold un. cbn [Q]. destruct (Q c f i), (f i); reflexivity. Qed.
@@ -1556,12 +1437,6 @@ Qed.
 Lemma length_parsL cs : forall U, length (parsL cs U) = length cs.
 Proof. induction cs as [|c cs IH]; intro U; cbn [parsL length]; [reflexivity|now rewrite IH]. Qed.
 
-Lemma length_rnL cs : forall U, length (rnL cs U) = length U.
-Proof.
-  induction cs as [|c cs IH]; intro U; cbn [rnL]; [reflexivity|]. now rewrite IH, length_qs.
-Qed.
-
-
 Import Word.
 From Coq Require Import BinNums.
 
@@ -2097,9 +1972,6 @@ Proof. reflexivity. Qed.
 Lemma good_nil ws ws' p : good (mkT ws [] p) -> good (mkT ws' [] p).
 Proof. unfold good. cbn [tw tc tp rev parsL]. auto. Qed.
 
-Lemma tier_eta x : mkT (tw x) (tc x) (tp x) = x.
-Proof. now destruct x. Qed.
-
 Lemma tier_reach st a b sk a' b' :
   (good a' -> good a /\ cur a' = cur a) -> (good b' -> good b /\ cur b' = cur b) ->
   Reach (mkPS st a b sk) (mkPS st a' b' sk).
@@ -2630,7 +2502,8 @@ Definition pol (P : Par) (target : N) (x : PX) (ps : PS) (d : nat) : option (cmd
       Some (flushStep true pB, mk LA pA (xHt x) true false false force false sNeed)
     else if Nat.eqb pB 0 && cr && N.eqb (N.modulo pA 32) 0 && N.ltb 0 pA
             && negb (isnil (tw (tA ps)))
-            && Nat.ltb (length (tw (tB ps))) (Nat.div (pD P) 4) then
+            && Nat.ltb (length (tw (tB ps)))
+                 (if N.eqb (N.modulo pA (8 * N.of_nat s0)) 0 then Nat.div (pD P) 4 else 64) then
       (* the middle bulk runs low: bring words back from the far bulk *)
       Some (nop, mk LA pA (xHt x) true false true force false sNeed)
     else
@@ -2700,7 +2573,7 @@ Proof.
 Qed.
 
 (* The parameters of the policy: block sizes of the two bulks, window and stash bounds. *)
-Definition runPar : Par := mkPar 10 1 64 400 600 900 60 512 4096 300 4096.
+Definition runPar : Par := mkPar 9 1 16 300 450 700 60 512 4096 1000 1536.
 
 Lemma halt : halts tm c0.
 Proof.
