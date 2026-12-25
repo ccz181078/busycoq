@@ -25,7 +25,7 @@ BB25_HOLDOUT_VFILES := BC_2x5.v BEC_2x5.v BMO3.v BTC_2x5.v Bouncer2x5v1.v CEC_2x
 	Loop4ExpList_2x5.v Loop4Mono_2x5.v Loop4_2x5.v RRBA2x5Haltv1.v RRBA2x5v1.v \
 	RRBA2x5v2.v RWLAcc2x5.v RWLAcc2x5Haltv1.v SOBC_2x5.v SOC2x5v1.v SOC2x5v2.v \
 	SOCSS_2x5.v SOMDC2x5v1.v SOMDC2x5v2.v SRec_2x5.v Sk17_2x5.v TC2x5v1.v \
-	UBRRBA2x5Haltv1.v _1RB0LB2LA4LB3LA_2LAHHH3RA4RB2RB.v \
+	UBRRBA2x5Haltv1.v _1RB0LB2LA4LB3LA_2LAHHH3RA4RB2RB.v BB25FAR.v BB25Line36.v \
 	Enumerate25Reduction.v Enumerate25Certificates.v Enumerate25Holdouts.v
 
 all: check #verify skelet1

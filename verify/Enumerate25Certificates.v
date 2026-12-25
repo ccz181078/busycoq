@@ -5,7 +5,7 @@ From BusyCoq Require
   Fractal_2x5 Fractalv2_2x5 Ind2x5v1 Ind2x5v2 LA2x5Halts LA2x5Haltsv2 LongAcc2x5v1 Loop4ExpList_2x5
   Loop4Mono_2x5 Loop4_2x5 RRBA2x5Haltv1 RRBA2x5v1 RRBA2x5v2 RWLAcc2x5 RWLAcc2x5Haltv1 SOBC_2x5
   SOC2x5v1 SOC2x5v2 SOCSS_2x5 SOMDC2x5v1 SOMDC2x5v2 SRec_2x5 Sk17_2x5 TC2x5v1 UBRRBA2x5Haltv1
-  _1RB0LB2LA4LB3LA_2LAHHH3RA4RB2RB LA2x5_4.
+  _1RB0LB2LA4LB3LA_2LAHHH3RA4RB2RB LA2x5_4 BB25FAR BB25Line36.
 From Ltac2 Require Import Ltac2 Env Int String.
 Import ListNotations Enumerate25Proof.Enumerate25Proof.
 Set Default Proof Mode "Classic".
@@ -127,6 +127,7 @@ Proof.
             [@SOC2x5v1; @TM_2LB; @nonhalt]; [@SOC2x5v1; @TM_Sibling; @nonhalt]; [@SOC2x5v2; @TM28; @nonhalt];
             [@SOC2x5v2; @TM32; @nonhalt]; [@SOC2x5v2; @TM38; @nonhalt]; [@SOC2x5v2; @TM54; @nonhalt];
             [@SOC2x5v2; @TM55; @nonhalt]; [@Fractal2x5v3; @TM60; @nonhalt]; [@LA2x5Haltsv2; @TM507; @halt];
-            [@LA2x5Haltsv2; @TM231; @halt]; [@BusyCoq; @LA2x5_4; @TM4; @halt]]
+            [@LA2x5Haltsv2; @TM231; @halt]; [@BusyCoq; @LA2x5_4; @TM4; @halt];
+            [@BB25FAR; @TM25; @nonhalt]; [@BB25Line36; @TM36; @nonhalt]]
   ]).
 Defined.
