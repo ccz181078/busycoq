@@ -1142,6 +1142,9 @@ Qed.
 Definition initial_bits := [B0;B1].
 Definition start := lhs {{{ (snd ha,L) }}} canonical 1%nat initial_bits.
 
+Lemma blank_start: c0 -[tm]->* start.
+Proof. esx. Qed.
+
 Lemma seed: good (1%nat,initial_bits).
 Proof.
   constructor. cbn[initial_bits].
@@ -1161,8 +1164,11 @@ Proof.
   - exact seed.
 Qed.
 
-Theorem nonhalt: ~halts tm start.
-Proof. eapply multistep_nonhalt; [exact init|exact macro_nonhalt]. Qed.
+Theorem nonhalt: ~halts tm c0.
+Proof.
+  eapply multistep_nonhalt; [exact blank_start|].
+  eapply multistep_nonhalt; [exact init|exact macro_nonhalt].
+Qed.
 
 Print Assumptions nonhalt.
 
