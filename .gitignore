@@ -4,6 +4,8 @@ Makefile.bb33
 Makefile.bb33.conf
 Makefile.bb25
 Makefile.bb25.conf
+Makefile.bb6
+Makefile.bb6.conf
 *.vo
 *.vos
 *.vok

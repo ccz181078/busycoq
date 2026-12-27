@@ -28,6 +28,9 @@ BB25_HOLDOUT_VFILES := BC_2x5.v BEC_2x5.v BMO3.v BTC_2x5.v Bouncer2x5v1.v CEC_2x
 	UBRRBA2x5Haltv1.v _1RB0LB2LA4LB3LA_2LAHHH3RA4RB2RB.v BB25FAR.v BB25Line36.v \
 	Enumerate25Reduction.v Enumerate25Certificates.v Enumerate25Holdouts.v
 
+BB6_HOLDOUT_VFILES := Enumerate62Fast.v Enumerate62Data.v \
+	$(sort $(wildcard Enumerate62Parts/Slice*.v)) Enumerate62Full.v
+
 all: check #verify skelet1
 
 Makefile.coq: Makefile $(ALLVFILES)
@@ -50,11 +53,18 @@ Makefile.bb25: Makefile $(ALLVFILES) $(BB25_HOLDOUT_VFILES)
 bb25-holdouts: Makefile.bb25
 	$(MAKE) -f Makefile.bb25 Enumerate25Holdouts.vo
 
+# The 128 independent BB(6) slices use short imports within BusyCoq.
+Makefile.bb6: Makefile $(ALLVFILES) $(BB6_HOLDOUT_VFILES)
+	coq_makefile -R . BusyCoq -o $@ $(ALLVFILES) $(BB6_HOLDOUT_VFILES)
+
+bb6-holdouts: Makefile.bb6
+	$(MAKE) -f Makefile.bb6 Enumerate62Full.vo
+
 %.vo: %.v Makefile.coq
 
 clean::
-	for f in $(wildcard Makefile.coq Makefile.bb33 Makefile.bb25); do $(MAKE) -f $$f cleanall || exit; done
-	$(RM) $(wildcard Makefile.coq Makefile.coq.conf Makefile.bb33 Makefile.bb33.conf Makefile.bb25 Makefile.bb25.conf) extraction.ml extraction.mli skelet1.mli skelet1.ml *.cmi *.cmx *.o verify skelet1 decider Inductive.mli Inductive.ml
+	for f in $(wildcard Makefile.coq Makefile.bb33 Makefile.bb25 Makefile.bb6); do $(MAKE) -f $$f cleanall || exit; done
+	$(RM) $(wildcard Makefile.coq Makefile.coq.conf Makefile.bb33 Makefile.bb33.conf Makefile.bb25 Makefile.bb25.conf Makefile.bb6 Makefile.bb6.conf) extraction.ml extraction.mli skelet1.mli skelet1.ml *.cmi *.cmx *.o verify skelet1 decider Inductive.mli Inductive.ml
 
 #verify: extraction.mli extraction.ml main.ml
 #	ocamlopt.opt -o $@ $^
@@ -70,4 +80,4 @@ decider:
 
 -include Makefile.coq
 
-.PHONY: build clean decider bb33-holdouts bb25-holdouts
+.PHONY: build clean decider bb33-holdouts bb25-holdouts bb6-holdouts

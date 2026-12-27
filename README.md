@@ -8,13 +8,16 @@ First, there are some proven correct [deciders](https://wiki.bbchallenge.org/wik
 
 Then, for the rest of the TMs, we can write individual proof for them. If a TM (up to equivalence) haven't been proven, it becomes a holdout.
 
-For BB(6), there're about 607 holdouts.
+The correctness of [TNF enumeration](https://wiki.bbchallenge.org/wiki/Tree_Normal_Form) is proved in Rocq.
+For BB(6), [the enumerator](verify/Enumerate62Fast.v) leaves exactly
+[16,491 roots](verify/Enumerate62Data.v), **before** individual proofs and equivalences.
+[TNF62Full.bb6_from_holdouts](verify/Enumerate62Full.v) reduces the halting
+problem to these **subtrees**: each missing transition may be left undefined
+or replaced with an ordinary transition. For 108 roots more than one
+transition is missing, so deciding the root alone need not suffice.
 
-For BB(2,5), there're about 37 holdouts.
-
-For BB(3,3), see [BB(3,3) - BusyBeaverWiki](https://wiki.bbchallenge.org/wiki/BB(3,3)).
-
-The correctness of [TNF enumeration](https://wiki.bbchallenge.org/wiki/Tree_Normal_Form) haven't been proven in Rocq.
+Including individual proofs, the formal reductions for [BB(2,5)](verify/Enumerate25Holdouts.v)
+and [BB(3,3)](verify/Enumerate33Holdouts.v) leave 35 and 4 machines, respectively.
 
 This project is based on [meithecatte/busycoq: Busy Beaver deciders backed by Coq proof](https://github.com/meithecatte/busycoq), a framework of TM definition, simulation and deciders.
 
@@ -172,6 +175,12 @@ If none of TMs in the equivalence class is decided, one TM in this class is sele
 **All Rocq files are in the `verify` folder.**
 
 Use `make` to compile the framework. (tested on Coq 8.20)
+
+To replay the BB(6) enumeration in `verify`, run `make -jN bb6-holdouts`
+with a suitable number of workers in place of `N`. This is an opt-in computation
+with 128 independent slices. A run with Coq 8.20.1 and 28 workers took
+about 224 CPU hours (8 h 36 min elapsed). The corresponding optional targets
+for the other two reductions are `bb25-holdouts` and `bb33-holdouts`.
 
 Individual proofs, hard-coded decider parameters for some TMs, and decider pipeline running on TNF enumeration won't be compiled by `make` because they'll take about **a month** (they depend on the part compiled by `make`, so **don't refactor anything** unless you know what you're doing).
 
