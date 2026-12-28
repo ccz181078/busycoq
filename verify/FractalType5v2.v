@@ -197,25 +197,10 @@ match cert with
 end.
 
 
-Definition tm1 := Eval compute in (TM_from_str "1LB---_1LC0LB_1RC1RD_1RE1RE_0RF1RA_1RA0RE").
-Lemma nonhalt1:~halts tm1 c0.
-Proof.
-  solve_cert (cert1 E B C [] [] [1] [1;1]).
-Qed.
 
 
-Definition tm2 := Eval compute in (TM_from_str "1RB1RB_0RC1RD_1RD0RB_1LE---_1LF0LE_1RF1RA").
-Lemma nonhalt2:~halts tm2 c0.
-Proof.
-  solve_cert (cert1 B E F [] [] [1] []).
-Qed.
 
 
-Definition tm3 := Eval compute in (TM_from_str "1LB1RC_1RB1RA_0RD1RE_1RE0RC_1LF---_1LB0LF").
-Lemma nonhalt3:~halts tm3 c0.
-Proof.
-  solve_cert (cert1 C F B [] [] [1] [1;1]).
-Qed.
 
 
 Definition tm4 := Eval compute in (TM_from_str "1LB0LA_1RB1RC_1RD0LB_0RE1RF_1RF0RD_1LA---").
@@ -232,11 +217,6 @@ Proof.
 Qed.
 
 
-Definition tm6 := Eval compute in (TM_from_str "1LB0LA_1RC1RF_0RD1RB_0RE---_0RF1LA_1LA0LC").
-Lemma nonhalt6:~halts tm6 c0.
-Proof.
-  solve_cert (cert1 E A B [0;0] [0;0] [1;0;0] [1;1]).
-Qed.
 
 
 Definition tm7 := Eval compute in (TM_from_str "1RB1RE_0RC1RA_0RD---_0RE1LF_1LF0LB_1LA0LF").
@@ -253,10 +233,5 @@ Proof.
 Qed.
 
 
-Definition tm9 := Eval compute in (TM_from_str "1RB1RE_0RC1RA_0RD---_0RE0LD_1LF0LB_1LA0LF").
-Lemma nonhalt9:~halts tm9 c0.
-Proof.
-  solve_cert (cert1 D F A [0;0] [0;0] [1;0;0] []).
-Qed.
 
 

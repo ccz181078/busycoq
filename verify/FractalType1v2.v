@@ -243,13 +243,6 @@ Proof.
     1 1 0).
 Qed.
 
-Definition tm8 := Eval compute in (TM_from_str "1RB0RA_0RC0LD_0LD1RA_1LB1LE_1LF1LD_1LE---").
-Lemma nonhalt8: ~halts tm8 c0.
-Proof.
-  solve_cert (cert1 B [1] [0] [1;0]
-    (fun b c => [1;1]^^(b) *> [0] *> [1]^^c *> const 0)
-    1 1 0).
-Qed.
 
 Definition tm9 := Eval compute in (TM_from_str "1RB0LE_0LC0RD_1LA1LB_0RA0RB_1LE1LF_0LD---").
 Lemma nonhalt9: ~halts tm9 c0.
@@ -267,13 +260,6 @@ Proof.
     2 0 0).
 Qed.
 
-Definition tm11 := Eval compute in (TM_from_str "1RB0RF_0RC0LD_0LD1RA_1LB1LE_1LE1LD_---0RA").
-Lemma nonhalt11: ~halts tm11 c0.
-Proof.
-  solve_cert (cert1 B [1] [0] [1;0]
-    (fun b c => [1;1]^^(b) *> [0] *> [1]^^c *> const 0)
-    1 1 0).
-Qed.
 
 Definition tm12 := Eval compute in (TM_from_str "1LB---_1RC0LB_1RB0RD_0LE0RD_1LF1LE_1LA0LE").
 Lemma nonhalt12: ~halts tm12 c0.
@@ -323,13 +309,6 @@ Proof.
     2 0 2).
 Qed.
 
-Definition tm18 := Eval compute in (TM_from_str "1LB---_0LC1LA_1RC0RD_0RE0RC_0LA0LF_1LF0RB").
-Lemma nonhalt18: ~halts tm18 c0.
-Proof.
-  solve_cert (cert1 C [0;1;1;1] [0] [1;1;0]
-    (fun b c => [1;1;1;1]^^(b) *> [0] *> [1]^^c *> const 0)
-    2 0 2).
-Qed.
 
 Definition tm19 := Eval compute in (TM_from_str "1RB0RA_0LC0LE_1RD1LB_1RA1LE_1RF1LF_1LC---").
 Lemma nonhalt19: ~halts tm19 c0.

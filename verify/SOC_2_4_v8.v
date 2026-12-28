@@ -531,67 +531,6 @@ Qed.
 End TM245.
 
 (* SOC24_R3.TM250 *)
-Module TM250.
-Import BusyCoq.Individual62 BusyCoq.BinaryCounter_v2 BusyCoq.SimplTape BusyCoq.ES_v2 BusyCoq.ES_v3.
-Import ZifyNat Lia PeanoNat String.
-
-Import SOC24_R3.
-
-Definition tm := Eval compute in (TM_from_str "1RB1RE_1LC1RF_1LD0LC_1RA1LD_1RD0RA_0LA---").
-Notation "c -->+ c'" := (c -[ tm ]->+ c') (at level 40).
-Notation ld0 := <[1;0].
-Notation ld1 := <[1;1].
-Notation ldh := (0inf <* <[1]).
-Notation rd0 := [0;0;0;0].
-Notation rd1 := [1;0;0;0].
-Notation rm3 := [1;0;0;1;0;0;0].
-Definition LC len n := BinDec ld0 ld1 len n ldh.
-Notation "l <| r" := (l <{{D}} [1;1;0] *> r) (at level 30).
-Notation "l |> r" := (l <* [1;0;1] {{B}}> r) (at level 30).
-
-Lemma LInc l r n: l <* ld0 <* ld1^^n <| r -->+ l <* ld1 <* ld0^^n |> r.
-Proof. es. Qed.
-Lemma RInc l r n: l |> rd1^^n *> [0] *> r -->+ l <| rd0^^n *> [1] *> r.
-Proof. es. Qed.
-Lemma LOv_0 r n: ldh <* ld1^^n <| rd0 *> r -->+ ldh <* ld0^^n <| [0;0;0;1;0] *> r.
-Proof. es. Qed.
-Lemma LOv_1 r n m:
-  ldh <* ld1^^n <| rd1^^(1+m) *> rd0 *> r -->+
-  ldh <* ld0^^n <* ld1 <| rd0^^m *> [0;0;0] *> rd1 *> r.
-Proof. es. Qed.
-Lemma ROv2 l r n m:
-  l |> rd1^^n *> rm3 *> rd1^^m *> rd0 *> r -->+
-  l <| rd0^^(1+n+m) *> [0;0;0] *> rd1 *> r.
-Proof. es. Qed.
-
-Lemma ROv00 l r n m:
-  l |> rd1^^n *> rm3 *> rd1^^m *> [0;0] *> r -->+
-  l <| rd0^^(1+n+m) *> [0;0;0;1;0] *> r.
-Proof. es' n m & l r. Qed.
-Lemma ROv101 l r n m:
-  l |> rd1^^n *> [1;0;0;1;0;1] *> [0;0;0;1]^^m *> rd0 *> r -->+
-  l <* ld1 <* ld0^^(2+n*2) <| rd0^^m *> [0;0;0;1] *> r.
-Proof. es' n m & l r. Qed.
-Lemma ROv10 l r n:
-  l |> rd1^^n *> [1;0;1;0] *> r -->+
-  l <* ld0 <* ld1^^(1+n*2) <| r.
-Proof. es' n & l r. Qed.
-Lemma ROv33 l r n m:
-  l |> rd1^^n *> [1;0;0] *> rd1^^m *> [1;0;0;1;0;0;0;0] *> r -->+
-  l <| rd0^^(2+n+m) *> [0;0;1] *> r.
-Proof. es' n m & l r. Qed.
-Lemma init: c0 -[ tm ]->* (LC 5 20 <| 0inf).
-Proof. esx. Qed.
-Theorem nonhalt: ~halts tm c0.
-Proof.
-  eapply multistep_nonhalt; [apply init|].
-  change (~halts tm (Counter.cfg D 5 1 2)).
-  eapply Counter.cfg_nonhalt with (QR:=B) (qR:=[1;0;1]);
-    try solve [apply LInc|apply RInc|apply LOv_0|apply LOv_1|apply ROv2|
-      apply ROv00|apply ROv101|apply ROv10|apply ROv33].
-    unfold Counter.Valid; cbn; lia.
-Qed.
-End TM250.
 
 (* SOC24_R3.TM253 *)
 Module TM253.

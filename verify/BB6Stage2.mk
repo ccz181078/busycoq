@@ -1,0 +1,21 @@
+# Compile only the dependency closure of BB6Stage2, not every individual proof.
+COQC ?= coqc
+COQDEP ?= coqdep
+SOURCES := $(wildcard [A-Za-z_]*.v CounterClass1/*.v BigInt/*.v Enumerate62Parts/Slice*.v)
+.DEFAULT_GOAL := BB6Stage2.vo
+.DELETE_ON_ERROR:
+
+.bb6-stage2.d: BB6Stage2.mk $(SOURCES)
+	$(COQDEP) -R . BusyCoq -Q BigInt BigInt $(SOURCES) > $@
+include .bb6-stage2.d
+
+# Stage 1 uses short imports. Only the non-computational joins omit native code.
+MAP := -Q . BusyCoq
+Enumerate62Fast.vo Enumerate62Data.vo Enumerate62Full.vo: private MAP := -R . BusyCoq
+Enumerate62Parts/%.vo: private MAP := -R . BusyCoq
+NATIVE := yes
+BB6Increment.vo BB6Holdouts.vo S2Expanded.vo BB6Stage2.vo: private NATIVE := no
+BB6Part%.vo: private NATIVE := no
+
+%.vo: %.v
+	$(COQC) -q $(MAP) -Q BigInt BigInt -w -deprecated-native-compiler-option -native-compiler $(NATIVE) $<

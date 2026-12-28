@@ -295,38 +295,8 @@ Qed.
 End V1.
 End V1.
 
-Module TM67.
-Definition tm := Eval compute in (TM_from_str "1RB1LA_1LC1RE_1LD0LC_1RA0RF_1RD0RB_---1LC").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ A B [1;1;1;1] [0;1;0;1] 4 11 1).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM67.
 
-Module TM68.
-Definition tm := Eval compute in (TM_from_str "1RB0RD_1RC0RF_1RD1LC_1LE1RA_1LB0LE_---1LE").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ C D [1;1;1;1] [0;1;0;1] 2 3 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM68.
 
-Module TM69.
-Definition tm := Eval compute in (TM_from_str "1LB1RE_1LC0LB_1RD0RF_1RA1LD_1RC0RA_---1LB").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ D A [1;1;1;1] [0;1;0;1] 3 3 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM69.
 
 Module TM70.
 Definition tm := Eval compute in (TM_from_str "1LB1RE_1LC0LB_1RD1RF_1RA1LD_1RC0RA_---0LE").
@@ -372,82 +342,12 @@ Proof.
 Qed.
 End TM73.
 
-Module TM74.
-Definition tm := Eval compute in (TM_from_str "1RB1LA_1LC1RE_0LE0LD_0RB0LC_1RF0RB_1RA---").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ A B [1;1;1;1] [0;1;0;1] 4 11 1).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM74.
 
-Module TM75.
-Definition tm := Eval compute in (TM_from_str "1RB0RD_1RC---_1RD1LC_1LE1RA_0LA0LF_0RD0LE").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ C D [1;1;1;1] [0;1;0;1] 7 75 2).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM75.
 
-Module TM76.
-Definition tm := Eval compute in (TM_from_str "1RB1LA_1LC1RF_0LF0LD_1RE0LC_1RA---_1RE0RB").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ A B [1;1;1;1] [0;1;0;1] 3 3 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM76.
 
-Module TM77.
-Definition tm := Eval compute in (TM_from_str "1RB---_1RC1LB_1LD1RF_0LF0LE_1RF0LD_1RA0RC").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ B C [1;1;1;1] [0;1;0;1] 7 75 2).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM77.
 
-Module TM78.
-Definition tm := Eval compute in (TM_from_str "1RB---_1RC1LB_1LD1RF_0LF0LE_0RF0LD_1RA0RC").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ B C [1;1;1;1] [0;1;0;1] 4 11 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM78.
 
-Module TM79.
-Definition tm := Eval compute in (TM_from_str "1RB---_1RC1LB_1LD1RF_0LF0LE_1LA0LD_1RA0RC").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ B C [1;1;1;1] [0;1;0;1] 7 75 2).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM79.
 
-Module TM80.
-Definition tm := Eval compute in (TM_from_str "1RB1LA_1LC1RF_0LF0LD_1LE0LC_1RA---_1RE0RB").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ A B [1;1;1;1] [0;1;0;1] 4 11 1).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM80.
 
 Module TM81.
 Definition tm := Eval compute in (TM_from_str "1RB0RD_1RC---_1RD1LC_1LE1RA_0LA0LF_1LB0LE").
@@ -482,49 +382,9 @@ Proof.
 Qed.
 End TM83.
 
-Module TM84.
-Definition tm := Eval compute in (TM_from_str "1LB0LC_1LC1RD_0LD0LA_1RE0RB_1RF---_1RB1LF").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ F B [1;1;1;1] [0;1;0;1] 4 11 1).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM84.
 
-Module TM85.
-Definition tm := Eval compute in (TM_from_str "1RB1LA_1LC1RE_0LE0LD_1RC0LC_1RF0RB_1RA---").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ A B [1;1;1;1] [0;1;0;1] 4 11 1).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM85.
 
-Module TM86.
-Definition tm := Eval compute in (TM_from_str "1RB0RD_1RC---_1RD1LC_1LE1RA_0LA0LF_1RE0LE").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ C D [1;1;1;1] [0;1;0;1] 7 75 2).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM86.
 
-Module TM87.
-Definition tm := Eval compute in (TM_from_str "1RB0LB_0LC0LA_1RE0RD_1LB1RC_1RF---_1RD1LF").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ F D [1;1;1;1] [0;1;0;1] 3 3 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM87.
 
 Module TM88.
 Definition tm := Eval compute in (TM_from_str "1RB---_1RC1LB_1LD1RF_0LF0LE_1LD0LD_1RA0RC").
@@ -548,38 +408,8 @@ Proof.
 Qed.
 End TM89.
 
-Module TM90.
-Definition tm := Eval compute in (TM_from_str "1LB0LB_0LC0LA_1RD0RF_1RE---_1RF1LE_1LB1RC").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ E F [1;1;1;1] [0;1;0;1] 3 3 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM90.
 
-Module TM91.
-Definition tm := Eval compute in (TM_from_str "1LB1RC_0LC0LF_1RD0RA_1RE---_1RA1LE_---0LB").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ E A [1;1;1;1] [0;1;0;1] 3 3 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM91.
 
-Module TM92.
-Definition tm := Eval compute in (TM_from_str "1RB1LA_1LC1RE_0LE0LD_0RC0LC_1RF0RB_1RA---").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ A B [1;1;1;1] [0;1;0;1] 3 3 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM92.
 
 Module TM93.
 Definition tm := Eval compute in (TM_from_str "1RB1LA_1LC1RE_0LE0LD_0LB0LC_1RF0RB_1RA---").
@@ -614,38 +444,8 @@ Proof.
 Qed.
 End TM95.
 
-Module TM96.
-Definition tm := Eval compute in (TM_from_str "1RB---_0LC0LB_1RE0RD_1LB1RC_1RF---_1RD1LF").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ F D [1;1;1;1] [0;1;0;1] 3 3 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM96.
 
-Module TM97.
-Definition tm := Eval compute in (TM_from_str "1LB---_1LC1RD_0LD0LC_1RE0RB_1RF---_1RB1LF").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ F B [1;1;1;1] [0;1;0;1] 4 11 1).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM97.
 
-Module TM98.
-Definition tm := Eval compute in (TM_from_str "1LB---_0LC0LB_1RD0RF_1RE---_1RF1LE_1LB1RC").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ E F [1;1;1;1] [0;1;0;1] 3 3 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM98.
 
 Module TM99.
 Definition tm := Eval compute in (TM_from_str "1LB---_1RC0RD_1RE1RA_1LF1RB_1RD1LE_0LB0LF").
@@ -669,137 +469,17 @@ Proof.
 Qed.
 End TM100.
 
-Module TM103.
-Definition tm := Eval compute in (TM_from_str "1RB1LA_1LC1RE_1LD0LC_1RA0LE_1RF0RB_1RA---").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ A B [1;1;1;1] [0;1;0;1] 4 11 1).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM103.
 
-Module TM104.
-Definition tm := Eval compute in (TM_from_str "1RB0RD_1RC---_1RD1LC_1LE1RA_1LF0LE_1RC0LA").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ C D [1;1;1;1] [0;1;0;1] 2 3 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM104.
 
-Module TM105.
-Definition tm := Eval compute in (TM_from_str "1LB1RE_1LC0LB_1RD0LE_1RA1LD_1RF0RA_1RD---").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ D A [1;1;1;1] [0;1;0;1] 3 3 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM105.
 
-Module TM106.
-Definition tm := Eval compute in (TM_from_str "1RB---_1RC1LB_1LD1RF_1LE0LD_0LF0LF_1RA0RC").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ B C [1;1;1;1] [0;1;0;1] 7 75 2).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM106.
 
-Module TM107.
-Definition tm := Eval compute in (TM_from_str "1LB1RD_1LC0LB_0LD0LD_1RE0RA_1RF---_1RA1LF").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ F A [1;1;1;1] [0;1;0;1] 4 11 1).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM107.
 
-Module TM108.
-Definition tm := Eval compute in (TM_from_str "1LB1RE_1LC0LB_0RD0LE_1RA1LD_1RF0RA_1RD---").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ D A [1;1;1;1] [0;1;0;1] 4 11 1).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM108.
 
-Module TM109.
-Definition tm := Eval compute in (TM_from_str "1RB0RD_1RC---_1RD1LC_1LE1RA_1LF0LE_0RA0LA").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ C D [1;1;1;1] [0;1;0;1] 4 11 1).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM109.
 
-Module TM110.
-Definition tm := Eval compute in (TM_from_str "1LB1RD_1LC0LB_1RA0LD_1RE0RA_1RF---_1RA1LF").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ F A [1;1;1;1] [0;1;0;1] 4 11 1).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM110.
 
-Module TM111.
-Definition tm := Eval compute in (TM_from_str "1RB---_1RC1LB_1LD1RF_1LE0LD_0LA0LF_1RA0RC").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ B C [1;1;1;1] [0;1;0;1] 4 11 1).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM111.
 
-Module TM112.
-Definition tm := Eval compute in (TM_from_str "1LB1RD_1LC0LB_0RA0LD_1RE0RA_1RF---_1RA1LF").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ F A [1;1;1;1] [0;1;0;1] 4 11 1).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM112.
 
-Module TM113.
-Definition tm := Eval compute in (TM_from_str "1LB0LE_1RC---_1RD1LC_1LF1RE_1RB0RD_1LA0LF").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ C D [1;1;1;1] [0;1;0;1] 4 11 1).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM113.
 
-Module TM114.
-Definition tm := Eval compute in (TM_from_str "1RB---_1RC1LB_1LD1RF_1LE0LD_1LA0LF_1RA0RC").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ B C [1;1;1;1] [0;1;0;1] 7 75 2).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM114.
 
 Module TM115.
 Definition tm := Eval compute in (TM_from_str "1LB1RD_1LC0LB_1RD0LD_1RE0RA_1RF---_1RA1LF").
@@ -812,16 +492,6 @@ Proof.
 Qed.
 End TM115.
 
-Module TM116.
-Definition tm := Eval compute in (TM_from_str "1RB---_1RC1LB_1LD1RF_1LE0LD_1RF0LF_1RA0RC").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ B C [1;1;1;1] [0;1;0;1] 4 11 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM116.
 
 Module TM117.
 Definition tm := Eval compute in (TM_from_str "1LB0LA_1RC0LC_1RE0RD_1LA1RC_1RF---_1RD1LF").
@@ -845,148 +515,18 @@ Proof.
 Qed.
 End TM118.
 
-Module TM119.
-Definition tm := Eval compute in (TM_from_str "1LB1RD_1LC0LB_0RC0LD_1RE0RA_1RF---_1RA1LF").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ F A [1;1;1;1] [0;1;0;1] 3 3 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM119.
 
-Module TM120.
-Definition tm := Eval compute in (TM_from_str "1RB0RD_1RC---_1RD1LC_1LE1RA_1LF0LE_1LC1LF").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ C D [1;1;1;1] [0;1;0;1] 2 3 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM120.
 
-Module TM121.
-Definition tm := Eval compute in (TM_from_str "1LB1RE_1LC0LB_1LD1LC_1RA1LD_1RF0RA_1RD---").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ D A [1;1;1;1] [0;1;0;1] 3 3 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM121.
 
-Module TM122.
-Definition tm := Eval compute in (TM_from_str "1RB1LA_1LC1RE_1LD0LC_1LA1LD_1RF0RB_1RA---").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ A B [1;1;1;1] [0;1;0;1] 4 11 1).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM122.
 
-Module TM123.
-Definition tm := Eval compute in (TM_from_str "1RB1LA_1LC1RE_1LD0LC_1LA0LE_1RF0RB_1RA---").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ A B [1;1;1;1] [0;1;0;1] 4 11 1).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM123.
 
-Module TM124.
-Definition tm := Eval compute in (TM_from_str "1LB1RE_1LC0LB_1LD0LE_1RA1LD_1RF0RA_1RD---").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ D A [1;1;1;1] [0;1;0;1] 3 3 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM124.
 
-Module TM125.
-Definition tm := Eval compute in (TM_from_str "1RB0RD_1RC---_1RD1LC_1LE1RA_1LF0LE_1LC0LA").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ C D [1;1;1;1] [0;1;0;1] 2 3 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM125.
 
-Module TM126.
-Definition tm := Eval compute in (TM_from_str "1LB1RC_0LC0LB_1RD0RA_1RE---_1RA1LF_0RF1LE").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ E A [1;1;1;1] [0;1;0;1] 3 3 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM126.
 
-Module TM143.
-Definition tm := Eval compute in (TM_from_str "1LB1RE_1LC0LB_1RD1LC_1RA1LD_1RF0RA_1RD---").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ D A [1;1;1;1] [0;1;0;1] 3 3 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM143.
 
-Module TM144.
-Definition tm := Eval compute in (TM_from_str "1RB1LA_1LC1RE_1LD0LC_1RA1LD_1RF0RB_1RA---").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ A B [1;1;1;1] [0;1;0;1] 4 11 1).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM144.
 
-Module TM145.
-Definition tm := Eval compute in (TM_from_str "1RB0RD_1RC---_1RD1LC_1LE1RA_1LF0LE_1RC1LF").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ C D [1;1;1;1] [0;1;0;1] 2 3 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM145.
 
-Module TM146.
-Definition tm := Eval compute in (TM_from_str "1LB1RC_0LC0LB_1RD0RA_0LE---_1RF1RE_1RA1LF").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ F A [1;1;1;1] [0;1;0;1] 3 3 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM146.
 
-Module TM147.
-Definition tm := Eval compute in (TM_from_str "1LB1RC_0LC0LB_0RD0RA_1LE---_1RE1RF_1RA1LF").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V1.nonhalt _ F A [1;1;1;1] [0;1;0;1] 3 3 0).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM147.
 
 
 Module V2.
@@ -1539,27 +1079,7 @@ Proof.
 Qed.
 End TM20.
 
-Module TM33.
-Definition tm := Eval compute in (TM_from_str "1LB1RD_1LC0LB_1RA0RE_1RF0RA_0LB1LB_1RC---").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2a.nonhalt _ C A [1;1] [0;1] 4 9 2).
-  1-5: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM33.
 
-Module TM34.
-Definition tm := Eval compute in (TM_from_str "1RB---_1RC0RF_1LD1RE_1LB0LD_1RA0RC_0LD1LD").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2a.nonhalt _ B C [1;1] [0;1] 4 10 0).
-  1-5: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM34.
 
 Module V2b.
 Section V2b.
@@ -1798,49 +1318,9 @@ End V2b.
 End V2b.
 
 
-Module TM21.
-Definition tm := Eval compute in (TM_from_str "1RB---_1RC1RF_1LD1RE_1LB0LD_1RA0RC_0LE0LE").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2b.nonhalt _ B C [1;1] [0;1] 7 71 2).
-  1-5: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM21.
 
-Module TM22.
-Definition tm := Eval compute in (TM_from_str "1LB1RD_1LC0LB_1RA1RE_1RF0RA_0LD0LD_1RC---").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2b.nonhalt _ C A [1;1] [0;1] 4 7 4).
-  1-5: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM22.
 
-Module TM23.
-Definition tm := Eval compute in (TM_from_str "1LB1RD_1LC0LB_1RA1RE_1RF0RA_1LC0LD_1RC---").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2b.nonhalt _ C A [1;1] [0;1] 4 7 4).
-  1-5: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM23.
 
-Module TM24.
-Definition tm := Eval compute in (TM_from_str "1RB---_1RC1RF_1LD1RE_1LB0LD_1RA0RC_1LB0LE").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2b.nonhalt _ B C [1;1] [0;1] 7 71 2).
-  1-5: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM24.
 
 Module TM25.
 Definition tm := Eval compute in (TM_from_str "1LB1RD_1LC0LB_1RA1RE_1RF0RA_1LE0LD_1RC---").
@@ -1864,49 +1344,9 @@ Proof.
 Qed.
 End TM26.
 
-Module TM29.
-Definition tm := Eval compute in (TM_from_str "1LB1RD_1LC0LB_1RA1RE_1RF0RA_0LD0LC_1RC---").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2b.nonhalt _ C A [1;1] [0;1] 4 7 4).
-  1-5: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM29.
 
-Module TM30.
-Definition tm := Eval compute in (TM_from_str "1RB---_1RC1RF_1LD1RE_1LB0LD_1RA0RC_0LE0LB").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2b.nonhalt _ B C [1;1] [0;1] 7 71 2).
-  1-5: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM30.
 
-Module TM36.
-Definition tm := Eval compute in (TM_from_str "1RB---_1RC0RF_1LD1RE_1LB0LD_1RA0RC_1LD1LD").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2b.nonhalt _ B C [1;1] [0;1] 7 71 2).
-  1-5: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM36.
 
-Module TM37.
-Definition tm := Eval compute in (TM_from_str "1LB1RD_1LC0LB_1RA0RE_1RF0RA_1LB1LB_1RC---").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2b.nonhalt _ C A [1;1] [0;1] 4 7 4).
-  1-5: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM37.
 
 Module TM40.
 Definition tm := Eval compute in (TM_from_str "1RB---_1RC1RD_1LD1RF_1LE0LD_1RC1LE_1RA0RC").
@@ -1919,16 +1359,6 @@ Proof.
 Qed.
 End TM40.
 
-Module TM41.
-Definition tm := Eval compute in (TM_from_str "1LB1RD_1LC0LB_1RA1LC_1RE0RA_1RF---_1RA1RB").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2b.nonhalt _ C A [1;1] [0;1] 5 11 2).
-  1-5: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM41.
 
 Module TM53.
 Definition tm := Eval compute in (TM_from_str "1RB0RD_1RC---_1RD1RE_1LE1RA_0LF0LE_1RF0RD").
@@ -1941,16 +1371,6 @@ Proof.
 Qed.
 End TM53.
 
-Module TM54.
-Definition tm := Eval compute in (TM_from_str "1RB---_1RC1RD_1LD1RF_0LE0LD_1RE0RC_1RA0RC").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2b.nonhalt _ E C [0;1] [0;1] 3 3 1).
-  1-5: es_r.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM54.
 
 Module TM55.
 Definition tm := Eval compute in (TM_from_str "1RB1RC_1LC1RE_0LD0LC_1RD0RB_1RF0RB_1RA---").
@@ -2366,16 +1786,6 @@ Proof.
 Qed.
 End TM1.
 
-Module TM2.
-Definition tm := Eval compute in (TM_from_str "1LB0LA_1LC0LF_1RD---_1RE1LE_1LA1RF_1RC0RE").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2c.nonhalt _ F E [0;1] [0;1] 5 25 2).
-  1-6: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM2.
 
 Module TM3.
 Definition tm := Eval compute in (TM_from_str "1RB0RD_1RC---_1RD1LD_1LE1RA_1LF0LE_1LB0LA").
@@ -2410,27 +1820,7 @@ Proof.
 Qed.
 End TM5.
 
-Module TM6.
-Definition tm := Eval compute in (TM_from_str "1RB---_1RC0RC_1LD1RF_1LE0LD_1LA0LF_1RA0RC").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2c.nonhalt _ F C [0;1] [0;1] 9 485 2).
-  1-6: es_r.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM6.
 
-Module TM7.
-Definition tm := Eval compute in (TM_from_str "1LB0LF_1RC---_1RD0RD_1LE1RF_1LA0LE_1RB0RD").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2c.nonhalt _ F D [0;1] [0;1] 5 12 1).
-  1-6: es_r.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM7.
 
 Module TM8.
 Definition tm := Eval compute in (TM_from_str "1LB0LA_1LC0LF_1RD---_1RE0RE_1LA1RF_1RC0RE").
@@ -2443,27 +1833,7 @@ Proof.
 Qed.
 End TM8.
 
-Module TM9.
-Definition tm := Eval compute in (TM_from_str "1LB1RF_1LC0LB_1LD0LF_1RE---_1RA0RA_1RD0RA").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2c.nonhalt _ F A [0;1] [0;1] 8 48 1).
-  1-6: es_r.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM9.
 
-Module TM10.
-Definition tm := Eval compute in (TM_from_str "1RB0RD_1RC---_1RD0RD_1LE1RA_1LF0LE_1LB0LA").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2c.nonhalt _ A D [0;1] [0;1] 7 72 1).
-  1-6: es_r.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM10.
 
 
 Module V2d.
@@ -3028,27 +2398,7 @@ Proof.
 Qed.
 End TM137.
 
-Module TM138.
-Definition tm := Eval compute in (TM_from_str "1RB---_1RC0RF_1LD1RE_1LB0LD_1RA0RC_0RC1LD").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2e.nonhalt _ B C [1;1] [0;1] 10 543 2).
-  1-5: es_r.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM138.
 
-Module TM139.
-Definition tm := Eval compute in (TM_from_str "1LB1RD_1LC0LB_1RA0RE_1RF0RA_0RA1LB_1RC---").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2e.nonhalt _ C A [1;1] [0;1] 4 10 1).
-  1-5: es_r.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM139.
 
 Module TM140.
 Definition tm := Eval compute in (TM_from_str "1RB---_1RC0RF_1LD1RE_1LB0LD_1RA0RC_0RC0LF").
@@ -3310,16 +2660,6 @@ Qed.
 End V2f.
 End V2f.
 
-Module TM129.
-Definition tm := Eval compute in (TM_from_str "1RB---_1RC1RF_1LD1RE_1LB0LD_1RA0RC_0RC0LE").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2f.nonhalt _ B C [1;1] [0;1] 8 144 0).
-  1-5: es_r.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM129.
 
 Module TM130.
 Definition tm := Eval compute in (TM_from_str "1RB---_1RC1RF_1LD1RE_1LB0LD_1RA0RC_1LC0LE").
@@ -3343,16 +2683,6 @@ Proof.
 Qed.
 End TM131.
 
-Module TM132.
-Definition tm := Eval compute in (TM_from_str "1LB1RD_1LC0LB_1RA1RE_1RF0RA_0RA0LD_1RC---").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2f.nonhalt _ C A [1;1] [0;1] 4 10 1).
-  1-5: es_r.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM132.
 
 Module TM133.
 Definition tm := Eval compute in (TM_from_str "1LB1RD_1LC0LB_1RA1RE_1RF0RA_1LA0LD_1RC---").
@@ -3912,16 +3242,6 @@ Qed.
 End V2h.
 End V2h.
 
-Module TM18.
-Definition tm := Eval compute in (TM_from_str "1LB1RD_1LC0LB_1RA1RE_1RF0RA_1LD0LD_1RC---").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2h.nonhalt _ C A [1;1] [0;1] 4 10 1).
-  1-5: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM18.
 
 
 Module V4.
@@ -4122,16 +3442,6 @@ Proof.
 Qed.
 End TM184.
 
-Module TM185.
-Definition tm := Eval compute in (TM_from_str "1RB0RD_1LC0LB_1RD1LC_1RE1RA_1RF---_1LB1RC").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V4.nonhalt _ C F [1;1;0;0] [1;1;0;1] 2 1 1).
-  1-4: es.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM185.
 
 Module TM186.
 Definition tm := Eval compute in (TM_from_str "1LB1RC_1LC0LB_1RD1LC_1RF1RE_0RA0RD_1RA---").
@@ -6014,49 +5324,9 @@ Proof.
 Qed.
 End TM151.
 
-Module TM152.
-Definition tm := Eval compute in (TM_from_str "1RB---_1RC0RC_1LD1RF_1LE0LD_0LA0LF_1RA0RC").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2cd.nonhalt _ F C [0;1] [0;1] 3 3 2).
-  1-6: es_r.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM152.
 
-Module TM153.
-Definition tm := Eval compute in (TM_from_str "1LB1RF_1LC0LB_0LD0LF_1RE---_1RA0RA_1RD0RA").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2cd.nonhalt _ F A [0;1] [0;1] 6 42 1).
-  1-6: es_r.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM153.
 
-Module TM154.
-Definition tm := Eval compute in (TM_from_str "1RB---_1RC0RC_1LD1RF_1LE0LD_0RC0LF_1RA0RC").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2cc.nonhalt _ F C [0;1] [0;1] 5 25 2).
-  1-6: es_r.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM154.
 
-Module TM155.
-Definition tm := Eval compute in (TM_from_str "1LB1RD_1LC0LB_0RA0LD_1RE0RA_1RF---_1RA0RA").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply (V2cc.nonhalt _ D A [0;1] [0;1] 4 10 2).
-  1-6: es_r.
-  1: esx.
-  1: cbn; lia.
-Qed.
-End TM155.
 
 Module TM156.
 Definition tm := Eval compute in (TM_from_str "1LB1RF_1LC0LB_0LD1LE_1RE---_1RA1LC_1RD0RA").

@@ -197,39 +197,14 @@ Proof.
 Qed.
 
 
-Definition tm2 := Eval compute in (TM_from_str "1RB1RC_1RC1RA_1LD---_0RA0LE_0LE0LF_0RD0RF").
-Lemma nonhalt2:~halts tm2 c0.
-Proof.
-  solve_cert (cert1 A E F D [] [0] 1 1).
-Qed.
 
 
-Definition tm3 := Eval compute in (TM_from_str "1RB0RC_0RC1RA_1LD---_0LD0LE_0RF0RE_0RA---").
-Lemma nonhalt3:~halts tm3 c0.
-Proof.
-  solve_cert (cert1 A D E F [] [0] 1 1).
-Qed.
 
 
-Definition tm4 := Eval compute in (TM_from_str "1RB0RD_1LC1RA_0RA1RA_1LE---_0LE0LF_0RC0RF").
-Lemma nonhalt4:~halts tm4 c0.
-Proof.
-  solve_cert (cert1 A E F C [] [0] 1 1).
-Qed.
 
 
-Definition tm5 := Eval compute in (TM_from_str "1RB1RC_1LB1RA_1LD---_0RA0LE_0LE0LF_0RD0RF").
-Lemma nonhalt5:~halts tm5 c0.
-Proof.
-  solve_cert (cert1 A E F D [] [0] 1 1).
-Qed.
 
 
-Definition tm6 := Eval compute in (TM_from_str "1RB0RC_1LB1RA_1LD---_0LD0LE_0RF0RE_0RA---").
-Lemma nonhalt6:~halts tm6 c0.
-Proof.
-  solve_cert (cert1 A D E F [] [0] 1 1).
-Qed.
 
 
 Definition tm7 := Eval compute in (TM_from_str "1LB0RA_0RC1RE_1LF0RD_0RE---_1RB0RC_0LF0LA").
@@ -246,24 +221,9 @@ Proof.
 Qed.
 
 
-Definition tm9 := Eval compute in (TM_from_str "1RB0RC_0RC1RA_1LD---_0RE0RD_0RA1LF_0LF0LD").
-Lemma nonhalt9:~halts tm9 c0.
-Proof.
-  solve_cert (cert1 A F D E [] [0] 1 1).
-Qed.
 
 
-Definition tm10 := Eval compute in (TM_from_str "1RB0RC_0RC1RA_1LD---_0LD0LE_0RF0RE_1LE0RA").
-Lemma nonhalt10:~halts tm10 c0.
-Proof.
-  solve_cert (cert1 A D E F [] [0] 1 1).
-Qed.
 
 
-Definition tm11 := Eval compute in (TM_from_str "1RB0RC_1LB1RA_1LD---_0RE0RD_0RA1LF_0LF0LD").
-Lemma nonhalt11:~halts tm11 c0.
-Proof.
-  solve_cert (cert1 A F D E [] [0] 1 1).
-Qed.
 
 

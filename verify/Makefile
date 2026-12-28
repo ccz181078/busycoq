@@ -60,6 +60,10 @@ Makefile.bb6: Makefile $(ALLVFILES) $(BB6_HOLDOUT_VFILES)
 bb6-holdouts: Makefile.bb6
 	$(MAKE) -f Makefile.bb6 Enumerate62Full.vo
 
+# Opt-in: individual proofs and equivalences on top of the enumeration.
+bb6-stage2:
+	$(MAKE) -f BB6Stage2.mk BB6Stage2.vo
+
 %.vo: %.v Makefile.coq
 
 clean::
@@ -80,4 +84,4 @@ decider:
 
 -include Makefile.coq
 
-.PHONY: build clean decider bb33-holdouts bb25-holdouts bb6-holdouts
+.PHONY: build clean decider bb33-holdouts bb25-holdouts bb6-holdouts bb6-stage2

@@ -135,16 +135,6 @@ Time Qed.
 End TM1.
 
 
-Module TM2.
-Definition tm := TM_from_str "1RB---_1LC1LD_0RB0LC_0RE1LB_1RB1RF_0RA1RE".
-Definition tm' := TM_from_str "1RB1RE_1LC1LD_0RB0LC_0RA1LB_0RF1RA_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDAE") 1 1.
-Time Qed.
-End TM2.
-
-
 Module TM3.
 Definition tm := TM_from_str "1RB1RA_1RC0RB_0LC0LD_1LA1LE_0RB0LF_---1LD".
 Definition tm' := TM_from_str "1RB0RA_0LB0LC_1LD1LE_1RA1RD_0RA0LF_---1LC".
@@ -205,16 +195,6 @@ Time Qed.
 End TM8.
 
 
-Module TM9.
-Definition tm := TM_from_str "1LB0RC_1RC0LB_0RD1LB_0LA1RE_0RA0RF_0LE---".
-Definition tm' := TM_from_str "1RB0LA_0RC1LA_0LD1RE_1LA0RB_0RD0RF_0LE---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 3 4.
-Time Qed.
-End TM9.
-
-
 Module TM10.
 Definition tm := TM_from_str "1LB0RD_0RC0LE_1RA0LD_0LB0RD_1LC0LF_1RE---".
 Definition tm' := TM_from_str "1RB---_1LC0LA_1RF0LD_0LE0RD_0RC0LB_1LE0RD".
@@ -233,16 +213,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CBDEFA") 1 1.
 Time Qed.
 End TM11.
-
-
-Module TM12.
-Definition tm := TM_from_str "1RB1LA_0LA0RC_1RD1LB_1RB0RE_0RB1RF_1RA---".
-Definition tm' := TM_from_str "1RB0RE_0LC0RD_1RB1LC_1RA1LB_0RB1RF_1RC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CBDAEF") 1 1.
-Time Qed.
-End TM12.
 
 
 Module TM13.
@@ -335,16 +305,6 @@ Time Qed.
 End TM21.
 
 
-Module TM22.
-Definition tm := TM_from_str "1LB1LE_0RC0LD_1LD1RC_0LA1RB_0LB1LF_1RB---".
-Definition tm' := TM_from_str "1RB---_0RC0LD_1LD1RC_0LE1RB_1LB1LF_0LB1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDFA") 7 1.
-Time Qed.
-End TM22.
-
-
 Module TM23.
 Definition tm := TM_from_str "1LB0RA_1RC1LF_1LD1RC_1RA1LE_1LC0LD_0RC---".
 Definition tm' := TM_from_str "1RB1LF_1LC0RB_1RE1LD_0RE---_1LA1RE_1LE0LA".
@@ -383,16 +343,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DEAFBC") 2 9.
 Time Qed.
 End TM26.
-
-
-Module TM27.
-Definition tm := TM_from_str "1LB1RA_0LC0LD_1RC0RA_---0LE_1RF1LE_1RB0RC".
-Definition tm' := TM_from_str "1RB0RC_0LC0LE_1RC0RD_1LB1RD_---0LF_1RA1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DBCEFA") 1 4.
-Time Qed.
-End TM27.
 
 
 Module TM28.
@@ -465,16 +415,6 @@ Time Qed.
 End TM34.
 
 
-Module TM35.
-Definition tm := TM_from_str "1RB1RE_1RC0LF_1LD---_0RE0LD_0RF1RA_1LD1LF".
-Definition tm' := TM_from_str "1RB0LE_1LC---_0RD0LC_0RE1RF_1LC1LE_1RA1RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 7 6.
-Time Qed.
-End TM35.
-
-
 Module TM36.
 Definition tm := TM_from_str "1RB0LD_1RC0RB_1RD0RF_0RE1RF_0LF---_1LA0LD".
 Definition tm' := TM_from_str "1RB0RA_1RC0RE_0RD1RE_0LE---_1LF0LC_1RA0LC".
@@ -503,16 +443,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DBCAEF") 19 1.
 Time Qed.
 End TM38.
-
-
-Module TM39.
-Definition tm := TM_from_str "1LB0RD_0RC0LE_1RA0LD_0LB0LF_1LC1RB_1RB---".
-Definition tm' := TM_from_str "1RB0LE_1LC0RE_0RA0LD_1LA1RC_0LC0LF_1RC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCAEDF") 6 1.
-Time Qed.
-End TM39.
 
 
 Module TM40.
@@ -585,16 +515,6 @@ Time Qed.
 End TM46.
 
 
-Module TM47.
-Definition tm := TM_from_str "1LB1RE_0RB0LC_0RD0LF_1RA---_1RD1LB_0LB0RA".
-Definition tm' := TM_from_str "1RB1LD_1RC---_1LD1RA_0RD0LE_0RB0LF_0LD0RC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEBAF") 1 9.
-Time Qed.
-End TM47.
-
-
 Module TM48.
 Definition tm := TM_from_str "1LB1RD_1LC0LB_1RA1RE_1RC0RA_1RF0LD_1LC---".
 Definition tm' := TM_from_str "1RB0LD_1LC---_1RE1RA_1RC0RE_1LF1RD_1LC0LF".
@@ -633,36 +553,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CBDEAF") 1 1.
 Time Qed.
 End TM51.
-
-
-Module TM52.
-Definition tm := TM_from_str "1LB1RE_0LC0RE_0RC0LD_0RE0LB_1RF1LB_1RA---".
-Definition tm' := TM_from_str "1RB---_1LC1RD_0LE0RD_1RA1LC_0RE0LF_0RD0LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCEFDA") 1 4.
-Time Qed.
-End TM52.
-
-
-Module TM53.
-Definition tm := TM_from_str "1RB1LD_0RC0RB_1LC0LA_0RB0LE_0LF1LA_1RD---".
-Definition tm' := TM_from_str "1RB---_0RC0LF_0RD0RC_1LD0LE_1RC1LB_0LA1LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "ECDBFA") 39 44.
-Time Qed.
-End TM53.
-
-
-Module TM54.
-Definition tm := TM_from_str "1LB0LB_1RC1LB_1RA0RD_0LC0RE_1LF1RE_---0LA".
-Definition tm' := TM_from_str "1RB1LA_1RC0RD_1LA0LA_0LB0RE_1LF1RE_---0LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 4 1.
-Time Qed.
-End TM54.
 
 
 Module TM55.
@@ -725,16 +615,6 @@ Time Qed.
 End TM60.
 
 
-Module TM61.
-Definition tm := TM_from_str "1RB1LA_0LA0RC_1RD1LB_0LC0RE_0RB1RF_1LB---".
-Definition tm' := TM_from_str "1RB1LC_0LA0RE_0LD0RA_1RC1LD_0RC1RF_1LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DCABEF") 9 6.
-Time Qed.
-End TM61.
-
-
 Module TM62.
 Definition tm := TM_from_str "1RB---_1RC0LE_0LD0RF_1LB0RE_0RC0LC_1RD0RA".
 Definition tm' := TM_from_str "1RB0RF_1LC0RD_1RE0LD_0RE0LE_0LB0RA_1RC---".
@@ -785,26 +665,6 @@ Time Qed.
 End TM66.
 
 
-Module TM67.
-Definition tm := TM_from_str "1RB1RA_1RC1LB_1RD1RA_1LE0RF_0RC0LE_1RB---".
-Definition tm' := TM_from_str "1RB---_1RC1LB_1RD1RF_1LE0RA_0RC0LE_1RB1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM67.
-
-
-Module TM68.
-Definition tm := TM_from_str "1LB0RF_1RC0LD_0LD0RC_0LE---_1LA1LE_1RD1RF".
-Definition tm' := TM_from_str "1RB1RA_0LC---_1LD1LC_1LE0RA_1RF0LB_0LB0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEFBCA") 4 1.
-Time Qed.
-End TM68.
-
-
 Module TM69.
 Definition tm := TM_from_str "1RB1LF_1LC0RE_1LE0LD_0LC0RA_0RA0LA_1RB---".
 Definition tm' := TM_from_str "1RB---_1LC0RE_1LE0LD_0LC0RF_0RF0LF_1RB1LA".
@@ -813,26 +673,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
 Time Qed.
 End TM69.
-
-
-Module TM70.
-Definition tm := TM_from_str "1RB---_1LC0RB_0LD1LD_1RE1LF_1RB1LF_0RA0LF".
-Definition tm' := TM_from_str "1RB1LE_1LC0RB_0LD1LD_1RA1LE_0RF0LE_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDAE") 1 1.
-Time Qed.
-End TM70.
-
-
-Module TM71.
-Definition tm := TM_from_str "1RB0LE_1LC0RE_0RA0LD_1LA0RD_0LC1LF_1RB---".
-Definition tm' := TM_from_str "1RB---_1LC0RF_0RE0LD_1LE0RD_1RB0LF_0LC1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDFA") 1 1.
-Time Qed.
-End TM71.
 
 
 Module TM72.
@@ -1035,16 +875,6 @@ Time Qed.
 End TM91.
 
 
-Module TM92.
-Definition tm := TM_from_str "1LB0LA_0RC0RD_---0RD_1RE1RF_1LA1LE_0LA1RB".
-Definition tm' := TM_from_str "1RB1RF_1LC1LB_1LD0LC_0RE0RA_---0RA_0LC1RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 4 1.
-Time Qed.
-End TM92.
-
-
 Module TM93.
 Definition tm := TM_from_str "1RB---_1LC0RF_0RE0LD_1LE1LF_1RB0LF_0LC0RA".
 Definition tm' := TM_from_str "1RB0LE_1LC0RE_0RA0LD_1LA1LE_0LC0RF_1RB---".
@@ -1063,16 +893,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FCEBDA") 114 122.
 Time Qed.
 End TM94.
-
-
-Module TM95.
-Definition tm := TM_from_str "1RB---_1LC1LB_0RD0LC_1RE---_0RA1RF_1RB1RF".
-Definition tm' := TM_from_str "1RB1RA_1LC1LB_0RD0LC_1RE---_0RF1RA_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM95.
 
 
 Module TM96.
@@ -1115,16 +935,6 @@ Time Qed.
 End TM99.
 
 
-Module TM100.
-Definition tm := TM_from_str "1LB---_0LC0RB_0RD1LC_1RE0LA_1RB1RF_1RB0RA".
-Definition tm' := TM_from_str "1RB0RE_0LC0RB_0RD1LC_1RF0LE_1LB---_1RB1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDFA") 1 6.
-Time Qed.
-End TM100.
-
-
 Module TM101.
 Definition tm := TM_from_str "1RB0RC_1RC---_1RD1RF_1LE0LD_0LA1LE_1RE0RA".
 Definition tm' := TM_from_str "1RB0RC_0LC1LB_1RF0RD_1RE1RA_1LB0LE_1RD---".
@@ -1135,16 +945,6 @@ Time Qed.
 End TM101.
 
 
-Module TM102.
-Definition tm := TM_from_str "1LB---_1RC0LB_0RD1LB_0LF1RE_0RF1RA_1LB0RC".
-Definition tm' := TM_from_str "1RB0LA_0RC1LA_0LD1RE_1LA0RB_0RD1RF_1LA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCED") 3 4.
-Time Qed.
-End TM102.
-
-
 Module TM103.
 Definition tm := TM_from_str "1RB1RE_0LC1RD_1LD0LD_1RA1LC_1RF0RA_---1LA".
 Definition tm' := TM_from_str "1RB1LD_1RC1RE_0LD1RA_1LA0LA_1RF0RB_---1LB".
@@ -1153,16 +953,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCDAEF") 4 1.
 Time Qed.
 End TM103.
-
-
-Module TM104.
-Definition tm := TM_from_str "1LB1RE_1RC0LB_0RE1LD_1LF0LC_1RA1LD_---0RA".
-Definition tm' := TM_from_str "1RB1LE_1LC1RA_1RD0LC_0RA1LE_1LF0LD_---0RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEAF") 3 10.
-Time Qed.
-End TM104.
 
 
 Module TM105.
@@ -1193,16 +983,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDABEF") 10 9.
 Time Qed.
 End TM107.
-
-
-Module TM108.
-Definition tm := TM_from_str "1LB1LF_0RC0LB_1RE1RD_1RA1RD_0RA---_1RD1LA".
-Definition tm' := TM_from_str "1RB1LC_1RC1RB_1LD1LA_0RE0LD_1RF1RB_0RC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEBFA") 3 1.
-Time Qed.
-End TM108.
 
 
 Module TM109.
@@ -1265,16 +1045,6 @@ Time Qed.
 End TM114.
 
 
-Module TM115.
-Definition tm := TM_from_str "1RB1LB_1LC1RF_0RE0LD_0LC0RE_1RA---_1RE1LC".
-Definition tm' := TM_from_str "1RB---_1RC1LC_1LD1RF_0RA0LE_0LD0RA_1RA1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEAF") 2 9.
-Time Qed.
-End TM115.
-
-
 Module TM116.
 Definition tm := TM_from_str "1RB0LE_1LC0RD_1LA1LB_1RB1RA_0LB1LF_0RB---".
 Definition tm' := TM_from_str "1RB1RD_1LC0RA_1LD1LB_1RB0LE_0LB1LF_0RB---".
@@ -1303,16 +1073,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
 Time Qed.
 End TM118.
-
-
-Module TM119.
-Definition tm := TM_from_str "1LB1LD_0RC1LA_1RA0LB_0LA0RE_0LC0RF_---1RD".
-Definition tm' := TM_from_str "1RB0LC_1LC1LD_0RA1LB_0LB0RE_0LA0RF_---1RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCADEF") 5 1.
-Time Qed.
-End TM119.
 
 
 Module TM120.
@@ -1353,16 +1113,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCDAE") 1 1.
 Time Qed.
 End TM123.
-
-
-Module TM124.
-Definition tm := TM_from_str "1RB---_1LC1LF_1RD0LB_1RA1RE_0RC0RE_1LB1LB".
-Definition tm' := TM_from_str "1RB1RF_1RC---_1LD1LE_1RA0LC_1LC1LC_0RD0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAFE") 8 2.
-Time Qed.
-End TM124.
 
 
 Module TM125.
@@ -1435,16 +1185,6 @@ Time Qed.
 End TM131.
 
 
-Module TM132.
-Definition tm := TM_from_str "1LB0RA_0LC1RA_0RD1LE_1RA0LB_0LD0LF_1RA---".
-Definition tm' := TM_from_str "1RB0LC_1LC0RB_0LD1RB_0RA1LE_0LA0LF_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 4 3.
-Time Qed.
-End TM132.
-
-
 Module TM133.
 Definition tm := TM_from_str "1LB1LF_1LC0RD_0RB0LB_1LA1RE_1RB0LA_1LE---".
 Definition tm' := TM_from_str "1RB0LE_1LC0RD_0RB0LB_1LE1RA_1LB1LF_1LA---".
@@ -1453,26 +1193,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EBCDAF") 8 5.
 Time Qed.
 End TM133.
-
-
-Module TM134.
-Definition tm := TM_from_str "1RB---_1LC0RB_0LD1RB_0RF1LE_0LF0LA_1RB0LC".
-Definition tm' := TM_from_str "1RB0LC_1LC0RB_0LD1RB_0RA1LE_0LA0LF_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM134.
-
-
-Module TM135.
-Definition tm := TM_from_str "1LB1RD_1LC0LC_1RD0LB_1RF1RE_1LE0RA_0LE---".
-Definition tm' := TM_from_str "1RB1RC_0LC---_1LC0RD_1LE1RA_1LF0LF_1RA0LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEFACB") 1 4.
-Time Qed.
-End TM135.
 
 
 Module TM136.
@@ -1505,16 +1225,6 @@ Time Qed.
 End TM138.
 
 
-Module TM139.
-Definition tm := TM_from_str "1LB---_1RC1RD_0LD1RB_0RB0LE_0RA0LF_---1LD".
-Definition tm' := TM_from_str "1RB1RC_0LC1RA_0RA0LD_0RE0LF_1LA---_---1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 1 5.
-Time Qed.
-End TM139.
-
-
 Module TM140.
 Definition tm := TM_from_str "1RB0LE_1RC---_0RD0RC_1LD0LA_1RB0LF_---0LA".
 Definition tm' := TM_from_str "1RB0LF_1RC---_0RD0RC_1LD0LE_1RB0LA_---0LE".
@@ -1523,16 +1233,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
 Time Qed.
 End TM140.
-
-
-Module TM141.
-Definition tm := TM_from_str "1RB---_1RC0RC_1LD1RF_0LE0LB_0RA0LF_1RA0LE".
-Definition tm' := TM_from_str "1RB0LF_1RC---_1RD0RD_1LE1RA_0LF0LC_0RB0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEFA") 1 20.
-Time Qed.
-End TM141.
 
 
 Module TM142.
@@ -1565,16 +1265,6 @@ Time Qed.
 End TM144.
 
 
-Module TM145.
-Definition tm := TM_from_str "1RB---_1RC1LC_1LC1RD_1RA1LE_0RA0LF_0LE0RF".
-Definition tm' := TM_from_str "1RB1LB_1LB1RC_1RF1LD_0RF0LE_0LD0RE_1RA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 11 2.
-Time Qed.
-End TM145.
-
-
 Module TM146.
 Definition tm := TM_from_str "1RB0LC_1RC0RF_0LD1LA_1LF1LE_1RA1LE_1RB---".
 Definition tm' := TM_from_str "1RB---_1RC0RA_0LD1LF_1LA1LE_1RF1LE_1RB0LC".
@@ -1595,26 +1285,6 @@ Time Qed.
 End TM147.
 
 
-Module TM148.
-Definition tm := TM_from_str "1LB1LF_0RC1LC_1RE1RD_0RC0LA_0LB1RC_---0RD".
-Definition tm' := TM_from_str "1RB1RD_0LC1RA_0RA1LA_0RA0LE_1LC1LF_---0RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "ECADBF") 1 14.
-Time Qed.
-End TM148.
-
-
-Module TM149.
-Definition tm := TM_from_str "1LB0RD_0RC0LE_1RA0LD_0LB1LF_1LC0RE_1RB---".
-Definition tm' := TM_from_str "1RB0LE_1LC0RE_0RA0LD_1LA0RD_0LC1LF_1RC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCAEDF") 6 1.
-Time Qed.
-End TM149.
-
-
 Module TM150.
 Definition tm := TM_from_str "1LB0RB_0LC1RF_1RD1LE_0RA---_0LF0LD_0RA0LB".
 Definition tm' := TM_from_str "1RB1LE_0RC---_1LD0RD_0LA1RF_0LF0LB_0RC0LD".
@@ -1633,16 +1303,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EABCDF") 16 22.
 Time Qed.
 End TM151.
-
-
-Module TM152.
-Definition tm := TM_from_str "1RB0LF_1RC---_1RD1RE_0LE1RC_0RC0LA_---1LE".
-Definition tm' := TM_from_str "1RB1RC_0LC1RA_0RA0LD_1RE0LF_1RA---_---1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEABCF") 1 4.
-Time Qed.
-End TM152.
 
 
 Module TM153.
@@ -1695,26 +1355,6 @@ Time Qed.
 End TM157.
 
 
-Module TM158.
-Definition tm := TM_from_str "1LB1RD_1RC---_1LC1LA_0RF0RE_1LF0RD_0LA0LC".
-Definition tm' := TM_from_str "1RB---_1LB1LC_1LA1RD_0RF0RE_1LF0RD_0LC0LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 10 1.
-Time Qed.
-End TM158.
-
-
-Module TM159.
-Definition tm := TM_from_str "1LB1RA_0RA0LC_1LD1RB_1RA0LE_0LB1LF_1RB---".
-Definition tm' := TM_from_str "1RB0LE_1LC1RB_0RB0LD_1LA1RC_0LC1LF_1RC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 3 1.
-Time Qed.
-End TM159.
-
-
 Module TM160.
 Definition tm := TM_from_str "1RB1LA_1RC1RE_1RD0LA_1LC1RD_0RF0RD_---1LA".
 Definition tm' := TM_from_str "1RB0LC_1LA1RB_1RD1LC_1RA1RE_0RF0RB_---1LC".
@@ -1723,16 +1363,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDABEF") 19 31.
 Time Qed.
 End TM160.
-
-
-Module TM161.
-Definition tm := TM_from_str "1LB1LE_1RC0RD_1RD0LC_1LA0RB_1LF---_1LC1RD".
-Definition tm' := TM_from_str "1RB0LA_1LC0RF_1LF1LD_1LE---_1LA1RB_1RA0RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CFABDE") 5 1.
-Time Qed.
-End TM161.
 
 
 Module TM162.
@@ -1795,26 +1425,6 @@ Time Qed.
 End TM167.
 
 
-Module TM168.
-Definition tm := TM_from_str "1LB0RA_1LC0RA_0LD1LD_1LE---_1RF1RB_0LB0RF".
-Definition tm' := TM_from_str "1RB1RC_0LC0RB_1LE0RD_1LC0RD_0LF1LF_1LA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DCEFAB") 1 4.
-Time Qed.
-End TM168.
-
-
-Module TM169.
-Definition tm := TM_from_str "1RB0LF_1LC---_0RD0LC_0RE1RE_1RA0RF_1RD1LF".
-Definition tm' := TM_from_str "1RB1LA_0RC1RC_1RD0RA_1RE0LA_1LF---_0RB0LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEFBCA") 7 1.
-Time Qed.
-End TM169.
-
-
 Module TM170.
 Definition tm := TM_from_str "1RB1RF_0RC1RD_1RD---_1LE0RA_0RC1LF_1RA0LE".
 Definition tm' := TM_from_str "1RB---_1LC0RE_0RA1LD_1RE0LC_1RF1RD_0RA1RB".
@@ -1823,16 +1433,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EFABCD") 107 228.
 Time Qed.
 End TM170.
-
-
-Module TM171.
-Definition tm := TM_from_str "1LB---_0LC0RD_1RB1LC_1RE1LB_0LD0RF_0RB1RA".
-Definition tm' := TM_from_str "1RB1LC_0LA0RE_0LD0RA_1RC1LD_0RC1RF_1LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FCDABE") 1 3.
-Time Qed.
-End TM171.
 
 
 Module TM172.
@@ -1855,26 +1455,6 @@ Time Qed.
 End TM173.
 
 
-Module TM174.
-Definition tm := TM_from_str "1RB1LC_0LA0RB_0LD1LD_1LE1LF_1RB1RE_---1RA".
-Definition tm' := TM_from_str "1RB1RA_0LC0RB_1RB1LD_0LE1LE_1LA1LF_---1RC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CBDEAF") 1 1.
-Time Qed.
-End TM174.
-
-
-Module TM175.
-Definition tm := TM_from_str "1LB1RC_1RA1LD_0LB0LF_1LB0LE_1LC---_0RF0RB".
-Definition tm' := TM_from_str "1RB1LC_1LA1RD_1LA0LF_0LA0LE_0RE0RA_1LD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BADCFE") 1 18.
-Time Qed.
-End TM175.
-
-
 Module TM176.
 Definition tm := TM_from_str "1RB1LA_1LC1RE_0RD0LC_1LE1RF_1RA0RB_1RB---".
 Definition tm' := TM_from_str "1RB---_1LC1RE_0RD0LC_1LE1RA_1RF0RB_1RB1LF".
@@ -1893,16 +1473,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DBCEFA") 1 1.
 Time Qed.
 End TM177.
-
-
-Module TM178.
-Definition tm := TM_from_str "1RB1LE_0RC---_1LD1RF_1RA0RB_0LA1RF_0RD0LA".
-Definition tm' := TM_from_str "1RB0RC_1RC1LE_0RD---_1LA1RF_0LB1RF_0RA0LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 4 8.
-Time Qed.
-End TM178.
 
 
 Module TM179.
@@ -1935,16 +1505,6 @@ Time Qed.
 End TM181.
 
 
-Module TM182.
-Definition tm := TM_from_str "1RB1RA_1RC0LA_1LD1LC_0RE0LD_1RF---_0RB0LA".
-Definition tm' := TM_from_str "1RB0LF_1LC1LB_0RD0LC_1RE---_0RA0LF_1RA1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 9 7.
-Time Qed.
-End TM182.
-
-
 Module TM183.
 Definition tm := TM_from_str "1LB1RE_0LC1LF_0RD0LA_1RA0RE_1RF---_0RC0RC".
 Definition tm' := TM_from_str "1RB0RF_1LC1RF_0LE1LD_0RE0RE_0RA0LB_1RD---".
@@ -1953,16 +1513,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCEAFD") 7 12.
 Time Qed.
 End TM183.
-
-
-Module TM184.
-Definition tm := TM_from_str "1RB1RA_0LC0RB_1RB1LD_0LE1RD_1LA1LF_---1LE".
-Definition tm' := TM_from_str "1RB1LC_0LA0RB_0LD1RC_1LE1LF_1RB1RE_---1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBACDF") 1 1.
-Time Qed.
-End TM184.
 
 
 Module TM185.
@@ -2015,16 +1565,6 @@ Time Qed.
 End TM189.
 
 
-Module TM190.
-Definition tm := TM_from_str "1RB1RC_0LC1RA_0RA1LD_1RB0RE_0LF0LE_---1LC".
-Definition tm' := TM_from_str "1RB0RE_0LC1RD_0RD1LA_1RB1RC_0LF0LE_---1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DBCAEF") 1 1.
-Time Qed.
-End TM190.
-
-
 Module TM191.
 Definition tm := TM_from_str "1LB0RB_0LC0RF_1RD1LE_0RA0LF_0LD1LF_0LC---".
 Definition tm' := TM_from_str "1RB1LE_0RC0LF_1LD0RD_0LA0RF_0LB1LF_0LA---".
@@ -2073,26 +1613,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
 Time Qed.
 End TM195.
-
-
-Module TM196.
-Definition tm := TM_from_str "1LB---_0LC0RB_0RD1LC_1RE0LA_1LC1RF_1RB0RA".
-Definition tm' := TM_from_str "1RB0RE_0LC0RB_0RD1LC_1RF0LE_1LB---_1LC1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDFA") 1 6.
-Time Qed.
-End TM196.
-
-
-Module TM197.
-Definition tm := TM_from_str "1RB0LA_0LC---_1LE0RD_1RC0RA_1LF1LC_0LA0LB".
-Definition tm' := TM_from_str "1RB0RE_1LC0RA_1LD1LB_0LE0LF_1RF0LE_0LB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EFBACD") 4 1.
-Time Qed.
-End TM197.
 
 
 Module TM198.
@@ -2235,16 +1755,6 @@ Time Qed.
 End TM211.
 
 
-Module TM212.
-Definition tm := TM_from_str "1LB1LA_0RC---_1RD1RC_1RE1LA_1LF1RB_0RB0LF".
-Definition tm' := TM_from_str "1RB1LF_1LC1RD_0RD0LC_0RE---_1RA1RE_1LD1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDEABC") 1 4.
-Time Qed.
-End TM212.
-
-
 Module TM213.
 Definition tm := TM_from_str "1LB1RE_0LC0RF_1RD0LD_0RA1LB_1RD0RB_---0RD".
 Definition tm' := TM_from_str "1RB0RD_0RC1LD_1LD1RA_0LE0RF_1RB0LB_---0RB".
@@ -2253,16 +1763,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDEBAF") 32 22.
 Time Qed.
 End TM213.
-
-
-Module TM214.
-Definition tm := TM_from_str "1RB1RC_0LC0LE_0RA0LD_1RE0LF_1RA1RE_---1LC".
-Definition tm' := TM_from_str "1RB0LF_1RC1RB_1RD1RE_0LE0LB_0RC0LA_---1LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 4 1.
-Time Qed.
-End TM214.
 
 
 Module TM215.
@@ -2305,36 +1805,6 @@ Time Qed.
 End TM218.
 
 
-Module TM219.
-Definition tm := TM_from_str "1RB---_0RC1RE_1RD0LD_1LC1LB_1RF0RE_0LF0RA".
-Definition tm' := TM_from_str "1RB0RA_0LB0RC_1RD---_0RE1RA_1RF0LF_1LE1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEFAB") 1 4.
-Time Qed.
-End TM219.
-
-
-Module TM220.
-Definition tm := TM_from_str "1LB1RE_0LC0RD_0RD0LB_1RA1LB_1RF1LB_1RD---".
-Definition tm' := TM_from_str "1RB1LC_1LC1RE_0LD0RA_0RA0LC_1RF1LC_1RA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 1 4.
-Time Qed.
-End TM220.
-
-
-Module TM221.
-Definition tm := TM_from_str "1RB0LE_1LC0RE_0RF0LD_1LA1RC_0LC1LF_1RB---".
-Definition tm' := TM_from_str "1RB---_1LC0RF_0RA0LD_1LE1RC_1RB0LF_0LC1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDFA") 1 1.
-Time Qed.
-End TM221.
-
-
 Module TM222.
 Definition tm := TM_from_str "1LB0LC_0RC0RB_1LE1LD_1RB---_0LF1LC_1LA0LF".
 Definition tm' := TM_from_str "1RB---_0RC0RB_1LD1LA_0LE1LC_1LF0LE_1LB0LC".
@@ -2363,16 +1833,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCDAEF") 5 19.
 Time Qed.
 End TM224.
-
-
-Module TM225.
-Definition tm := TM_from_str "1RB1RF_1LC1LB_1RD0LC_1LE---_1RB0RA_0RE1RA".
-Definition tm' := TM_from_str "1RB0RE_1LC1LB_1RD0LC_1LA---_1RB1RF_0RA1RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
-Time Qed.
-End TM225.
 
 
 Module TM226.
@@ -2423,36 +1883,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EFBCAD") 1 6.
 Time Qed.
 End TM230.
-
-
-Module TM231.
-Definition tm := TM_from_str "1LB---_1LC1LD_1LD1RC_1LE1LB_1RF0LA_0LD0RF".
-Definition tm' := TM_from_str "1RB0LF_0LC0RB_1LA1LD_1LE1LC_1LC1RE_1LD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDECAB") 1 3.
-Time Qed.
-End TM231.
-
-
-Module TM232.
-Definition tm := TM_from_str "1LB0LF_1RC1RE_0LE1RD_0RB1LE_0RD0LA_---1LC".
-Definition tm' := TM_from_str "1RB1RC_0LC1RE_0RE0LD_1LA0LF_0RA1LC_---1LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABECF") 1 4.
-Time Qed.
-End TM232.
-
-
-Module TM233.
-Definition tm := TM_from_str "1LB0LE_0RC0LB_0LD1RC_1LF0RE_1RB---_1RD1LA".
-Definition tm' := TM_from_str "1RB1LC_1LA0RF_1LD0LF_0RE0LD_0LB1RE_1RD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEBFA") 8 1.
-Time Qed.
-End TM233.
 
 
 Module TM234.
@@ -2533,26 +1963,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DEBCFA") 1701 1530.
 Time Qed.
 End TM241.
-
-
-Module TM242.
-Definition tm := TM_from_str "1LB---_0LC0RE_1LD0RF_1RB0LF_1RC0LE_0RB0RA".
-Definition tm' := TM_from_str "1RB0LA_1LC0RD_1RE0LD_0RE0RF_0LB0RA_1LE---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FEBCAD") 1 4.
-Time Qed.
-End TM242.
-
-
-Module TM243.
-Definition tm := TM_from_str "1RB1LD_1RC1RA_0LC1LB_0LF0LE_0RA1RE_---0LD".
-Definition tm' := TM_from_str "1RB1RC_0LB1LA_1RA1LD_0LF0LE_0RC1RE_---0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 3 4.
-Time Qed.
-End TM243.
 
 
 Module TM244.
@@ -2665,16 +2075,6 @@ Time Qed.
 End TM254.
 
 
-Module TM255.
-Definition tm := TM_from_str "1LB1RE_1LC1RD_0RB0LC_0RA0LB_1RA0LF_---1LE".
-Definition tm' := TM_from_str "1RB0LF_1LC1RA_1LE1RD_0RB0LC_0RC0LE_---1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCEDAF") 3 2.
-Time Qed.
-End TM255.
-
-
 Module TM256.
 Definition tm := TM_from_str "1LB1RC_1RA1RD_1RB0LC_---0RE_1LF0RA_1LF0LC".
 Definition tm' := TM_from_str "1RB1RC_1LA1RF_---0RD_1LE0RB_1LE0LF_1RA0LF".
@@ -2693,16 +2093,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
 Time Qed.
 End TM257.
-
-
-Module TM258.
-Definition tm := TM_from_str "1RB1RA_1RC0RD_0LD1RC_---0LE_0RA1LF_1RA1LD".
-Definition tm' := TM_from_str "1RB0RC_0LC1RB_---0LD_0RE1LF_1RA1RE_1RE1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 1 5.
-Time Qed.
-End TM258.
 
 
 Module TM259.
@@ -2825,26 +2215,6 @@ Time Qed.
 End TM270.
 
 
-Module TM271.
-Definition tm := TM_from_str "1LB1RC_0RA1LD_1RA1LE_1RB0LD_1LF0LE_---0RA".
-Definition tm' := TM_from_str "1RB1LE_1LC1RA_0RB1LD_1RC0LD_1LF0LE_---0RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCADEF") 6 5.
-Time Qed.
-End TM271.
-
-
-Module TM272.
-Definition tm := TM_from_str "1LB0RA_0RC0LE_---0LD_1RA1LE_1LD1RF_0RB0RE".
-Definition tm' := TM_from_str "1RB1LD_1LC0RB_0RE0LD_1LA1RF_---0LA_0RC0RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCEADF") 4 1.
-Time Qed.
-End TM272.
-
-
 Module TM273.
 Definition tm := TM_from_str "1RB---_1RC1LB_1LD1RF_0LF0LE_0RC0LD_1RA0RC".
 Definition tm' := TM_from_str "1RB1LA_1LC1RE_0LE0LD_0RB0LC_1RF0RB_1RA---".
@@ -2863,16 +2233,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FDBEAC") 5 1.
 Time Qed.
 End TM274.
-
-
-Module TM275.
-Definition tm := TM_from_str "1LB1RD_1RC0LB_0LE0RD_1RA1LF_---0RA_0LC0LF".
-Definition tm' := TM_from_str "1RB0LA_0LC0RE_---0RD_1LA1RE_1RD1LF_0LB0LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABECF") 1 4.
-Time Qed.
-End TM275.
 
 
 Module TM276.
@@ -2935,16 +2295,6 @@ Time Qed.
 End TM281.
 
 
-Module TM282.
-Definition tm := TM_from_str "1RB1LC_0LC1RE_---0LD_0RE1LA_1RF1RB_1LB0RE".
-Definition tm' := TM_from_str "1RB1RC_1LC0RA_0LD1RA_---0LE_0RA1LF_1RC1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FCDEAB") 5 1.
-Time Qed.
-End TM282.
-
-
 Module TM283.
 Definition tm := TM_from_str "1LB0RA_1RB1RC_1LD0LA_1RA1LE_1LF0LD_1LC---".
 Definition tm' := TM_from_str "1RB1LE_1LC0RB_1RC1RD_1LA0LB_1LF0LA_1LD---".
@@ -2953,16 +2303,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCDAEF") 1 6.
 Time Qed.
 End TM283.
-
-
-Module TM284.
-Definition tm := TM_from_str "1RB0LB_1LC1LF_---1RD_0LF1RE_1RD1RF_0RE0LA".
-Definition tm' := TM_from_str "1RB1RC_0LC1RA_0RA0LD_1RE0LE_1LF1LC_---1RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEFBAC") 1 4.
-Time Qed.
-End TM284.
 
 
 Module TM285.
@@ -3055,16 +2395,6 @@ Time Qed.
 End TM293.
 
 
-Module TM294.
-Definition tm := TM_from_str "1RB1RA_1LB1LC_1RD0LF_1RF1LE_---0RA_0LE0LC".
-Definition tm' := TM_from_str "1RB1LC_0LC0LF_---0RD_1RE1RD_1LE1LF_1RA0LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEFACB") 1 4.
-Time Qed.
-End TM294.
-
-
 Module TM295.
 Definition tm := TM_from_str "1LB0LB_1RC1LE_1RE1RD_0RE---_0LA0RF_1RA0RC".
 Definition tm' := TM_from_str "1RB0RE_1LC0LC_1RE1LD_0LB0RA_1RD1RF_0RD---".
@@ -3073,16 +2403,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCEFDA") 12 1.
 Time Qed.
 End TM295.
-
-
-Module TM296.
-Definition tm := TM_from_str "1LB1RC_1RC1LA_0LB0RD_0RE0LB_0LB0RF_---0RC".
-Definition tm' := TM_from_str "1RB1LC_0LA0RD_1LA1RB_0RE0LA_0LA0RF_---0RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 2 11.
-Time Qed.
-End TM296.
 
 
 Module TM297.
@@ -3095,26 +2415,6 @@ Time Qed.
 End TM297.
 
 
-Module TM298.
-Definition tm := TM_from_str "1RB---_1LC0RB_0LF1LD_1RC0LE_0RA0LE_1RA1LE".
-Definition tm' := TM_from_str "1RB1LF_1RC---_1LD0RC_0LA1LE_1RD0LF_0RB0LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEFA") 5 4.
-Time Qed.
-End TM298.
-
-
-Module TM299.
-Definition tm := TM_from_str "1RB---_1LC0RA_0RD0LC_1RE0RE_1RF1LE_1RB1RD".
-Definition tm' := TM_from_str "1RB1RD_1LC0RF_0RD0LC_1RE0RE_1RA1LE_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM299.
-
-
 Module TM300.
 Definition tm := TM_from_str "1RB1RF_1RC0RB_1LD0RA_1LE0LD_1RB0LC_0RB---".
 Definition tm' := TM_from_str "1RB0LC_1RC0RB_1LD0RE_1LA0LD_1RB1RF_0RB---".
@@ -3123,16 +2423,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
 Time Qed.
 End TM300.
-
-
-Module TM301.
-Definition tm := TM_from_str "1LB0RF_1LC---_1RD0LF_1RE0RD_0RA0RA_0LE0LA".
-Definition tm' := TM_from_str "1RB0LF_1RC0RB_0RD0RD_1LE0RF_1LA---_0LC0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEABCF") 7 16.
-Time Qed.
-End TM301.
 
 
 Module TM302.
@@ -3165,16 +2455,6 @@ Time Qed.
 End TM304.
 
 
-Module TM305.
-Definition tm := TM_from_str "1LB1RF_1RC0LC_0RD1LC_1LA0RE_0LA1RA_---0RE".
-Definition tm' := TM_from_str "1RB0LB_0RC1LB_1LD0RE_1LA1RF_0LD1RD_---0RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 35 4.
-Time Qed.
-End TM305.
-
-
 Module TM306.
 Definition tm := TM_from_str "1RB0LF_1LC1LE_0RD1LB_1RB1RD_---1RF_1LA0RA".
 Definition tm' := TM_from_str "1RB1RA_1LC1LD_0RA1LB_---1RE_1LF0RF_1RB0LE".
@@ -3193,16 +2473,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDEAFB") 17257 15353.
 Time Qed.
 End TM307.
-
-
-Module TM308.
-Definition tm := TM_from_str "1LB---_0RC1LD_1RF1RA_1RE0LB_1RC1RD_1LD0RE".
-Definition tm' := TM_from_str "1RB1RD_1RC1RF_1LD0RA_1RA0LE_0RB1LD_1LE---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FEBDAC") 212 89.
-Time Qed.
-End TM308.
 
 
 Module TM309.
@@ -3265,16 +2535,6 @@ Time Qed.
 End TM314.
 
 
-Module TM315.
-Definition tm := TM_from_str "1RB0LF_1RC0RC_1RD1RE_0LE0LB_0RC0LA_---1LE".
-Definition tm' := TM_from_str "1RB1RC_0LC0LE_0RA0LD_1RE0LF_1RA0RA_---1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEABCF") 1 4.
-Time Qed.
-End TM315.
-
-
 Module TM316.
 Definition tm := TM_from_str "1LB1RE_1RC0LA_1LD0RD_1RB0RB_0RF---_0RB1RA".
 Definition tm' := TM_from_str "1RB0LD_1LC0RC_1RA0RA_1LA1RE_0RF---_0RA1RD".
@@ -3335,16 +2595,6 @@ Time Qed.
 End TM321.
 
 
-Module TM322.
-Definition tm := TM_from_str "1RB1LF_1LC1LB_0RD0LC_1RE---_0RA1RA_1RB1RF".
-Definition tm' := TM_from_str "1RB1RA_1LC1LB_0RD0LC_1RE---_0RF1RF_1RB1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM322.
-
-
 Module TM323.
 Definition tm := TM_from_str "1LB0RC_1RC0LA_1RA1RD_1LE0RC_1RF0LD_---1RE".
 Definition tm' := TM_from_str "1RB0LC_1RC1RD_1LA0RB_1LE0RB_1RF0LD_---1RE".
@@ -3363,16 +2613,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DEFABC") 1 4.
 Time Qed.
 End TM324.
-
-
-Module TM325.
-Definition tm := TM_from_str "1RB1LA_1RC1RB_1RD0LA_1LE1RF_0RF0LE_0RB---".
-Definition tm' := TM_from_str "1RB0LF_1LC1RD_0RD0LC_0RE---_1RA1RE_1RE1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FEABCD") 1 6.
-Time Qed.
-End TM325.
 
 
 Module TM326.
@@ -3425,16 +2665,6 @@ Time Qed.
 End TM330.
 
 
-Module TM331.
-Definition tm := TM_from_str "1RB1RC_0LC---_1LE0RD_1RC0RA_1LF1LC_0LA0LB".
-Definition tm' := TM_from_str "1RB0RE_1LC0RA_1LD1LB_0LE0LF_1RF1RB_0LB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EFBACD") 4 1.
-Time Qed.
-End TM331.
-
-
 Module TM332.
 Definition tm := TM_from_str "1LB0LF_0RC1RF_0RF1RD_0LD0RE_1RF---_1LA0RB".
 Definition tm' := TM_from_str "1RB---_1LC0RD_1LD0LB_0RE1RB_0RB1RF_0LF0RA".
@@ -3445,26 +2675,6 @@ Time Qed.
 End TM332.
 
 
-Module TM333.
-Definition tm := TM_from_str "1LB1RE_0LC0RE_1RC0LD_0RF0LB_1RF1LB_1RA---".
-Definition tm' := TM_from_str "1RB---_1LC1RD_0LE0RD_1RA1LC_1RE0LF_0RA0LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCEFDA") 1 4.
-Time Qed.
-End TM333.
-
-
-Module TM334.
-Definition tm := TM_from_str "1LB1LF_1LC---_1RD1RC_1RF1RE_0LF0RE_0LD1LA".
-Definition tm' := TM_from_str "1RB1RA_1RC1RD_0LB1LE_0LC0RD_1LF1LC_1LA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EFABDC") 6 2.
-Time Qed.
-End TM334.
-
-
 Module TM335.
 Definition tm := TM_from_str "1RB0RA_1LC0RA_1RF1LD_0LE---_0LF1LC_0LB0RA".
 Definition tm' := TM_from_str "1RB1LE_0LC0RD_1LA0RD_1RC0RD_0LF---_0LB1LA".
@@ -3473,16 +2683,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DCAEFB") 1 4.
 Time Qed.
 End TM335.
-
-
-Module TM336.
-Definition tm := TM_from_str "1LB0RC_1RC0LB_0RD1LB_0LA1RE_0RA1RF_1LB---".
-Definition tm' := TM_from_str "1RB0LA_0RC1LA_0LD1RE_1LA0RB_0RD1RF_1LA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 3 4.
-Time Qed.
-End TM336.
 
 
 Module TM337.
@@ -3625,16 +2825,6 @@ Time Qed.
 End TM350.
 
 
-Module TM351.
-Definition tm := TM_from_str "1RB0LF_1RC1RF_1LD1RE_0RC0LD_0RF---_1RB1LA".
-Definition tm' := TM_from_str "1RB1LF_1RC1RA_1LD1RE_0RC0LD_0RA---_1RB0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM351.
-
-
 Module TM352.
 Definition tm := TM_from_str "1LB1RE_1RC1LB_1LE0RD_1RC0LC_1RA1RF_---1LD".
 Definition tm' := TM_from_str "1RB0LB_1LC0RA_1RE1RD_---1LA_1LF1RC_1RB1LF".
@@ -3755,16 +2945,6 @@ Time Qed.
 End TM363.
 
 
-Module TM364.
-Definition tm := TM_from_str "1RB0LA_0LC---_1RF0RD_1RE1LD_0RC1RC_1LA1LF".
-Definition tm' := TM_from_str "1RB1LA_0RC1RC_1RD0RA_1LE1LD_1RF0LE_0LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EFCABD") 4 1.
-Time Qed.
-End TM364.
-
-
 Module TM365.
 Definition tm := TM_from_str "1LB0RA_0LC1RA_0RD1LE_1RA0LB_0LD1LF_0LD---".
 Definition tm' := TM_from_str "1RB0LC_1LC0RB_0LD1RB_0RA1LE_0LA1LF_0LA---".
@@ -3795,16 +2975,6 @@ Time Qed.
 End TM367.
 
 
-Module TM368.
-Definition tm := TM_from_str "1RB0LA_0RC0LA_1LB1RD_1RC1LE_0LF0LE_---0RC".
-Definition tm' := TM_from_str "1RB1LE_1LC1RA_0RB0LD_1RC0LD_0LF0LE_---0RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DCBAEF") 4 5.
-Time Qed.
-End TM368.
-
-
 Module TM369.
 Definition tm := TM_from_str "1RB0LE_1LC1LB_0RD0LC_1RA0RE_1RF1RD_0LE---".
 Definition tm' := TM_from_str "1RB1RC_0LA---_1RD0RA_1RE0LA_1LF1LE_0RC0LF".
@@ -3823,16 +2993,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DABECF") 1 4.
 Time Qed.
 End TM370.
-
-
-Module TM371.
-Definition tm := TM_from_str "1RB1LB_1RC0RB_0LC0LD_0LF1LE_1RA1LC_1RE---".
-Definition tm' := TM_from_str "1RB0RA_0LB0LC_0LD1LE_1RE---_1RF1LB_1RA1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCED") 10 1.
-Time Qed.
-End TM371.
 
 
 Module TM372.
@@ -3895,26 +3055,6 @@ Time Qed.
 End TM377.
 
 
-Module TM378.
-Definition tm := TM_from_str "1RB1RD_0LC0RB_1RB1LD_0LE1RA_1LA1LF_---1LE".
-Definition tm' := TM_from_str "1RB1LC_0LA0RB_0LD1RE_1LE1LF_1RB1RC_---1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBACDF") 1 1.
-Time Qed.
-End TM378.
-
-
-Module TM379.
-Definition tm := TM_from_str "1RB0RE_0LC1RE_---0LD_0RE1LF_1RA0LD_1RB1LC".
-Definition tm' := TM_from_str "1RB0LE_1RC0RA_0LD1RA_---0LE_0RA1LF_1RC1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEAF") 5 1.
-Time Qed.
-End TM379.
-
-
 Module TM380.
 Definition tm := TM_from_str "1LB0RA_1RC1RC_1LD1RC_1RA1LE_1LF0LD_1LC---".
 Definition tm' := TM_from_str "1RB1LE_1LC0RB_1RD1RD_1LA1RD_1LF0LA_1LD---".
@@ -3923,16 +3063,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCDAEF") 2 3.
 Time Qed.
 End TM380.
-
-
-Module TM381.
-Definition tm := TM_from_str "1RB1LE_0LC0RB_1RB1LD_0LE---_1LF1RF_1LA0RF".
-Definition tm' := TM_from_str "1RB1LC_0LA0RB_0LD---_1LE1RE_1LF0RE_1RB1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBACDE") 1 1.
-Time Qed.
-End TM381.
 
 
 Module TM382.
@@ -4005,26 +3135,6 @@ Time Qed.
 End TM388.
 
 
-Module TM389.
-Definition tm := TM_from_str "1LB0LA_0RC1LA_1RD0LB_1RE0RD_1LC0RF_0LC---".
-Definition tm' := TM_from_str "1RB0LD_1RC0RB_1LA0RF_0RA1LE_1LD0LE_0LA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EDABCF") 5 1.
-Time Qed.
-End TM389.
-
-
-Module TM390.
-Definition tm := TM_from_str "1RB1LE_1LC1LB_0RD0LC_1RE---_0RF1LA_1RA1RF".
-Definition tm' := TM_from_str "1RB---_0RC1LD_1RD1RC_1RE1LB_1LF1LE_0RA0LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEFABC") 77 39.
-Time Qed.
-End TM390.
-
-
 Module TM391.
 Definition tm := TM_from_str "1RB0RA_1LC0RA_1LD0LB_1RB1LE_0LA0LF_0LE---".
 Definition tm' := TM_from_str "1RB1LE_1LC0RD_1LA0LB_1RB0RD_0LD0LF_0LE---".
@@ -4043,16 +3153,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "ECDABF") 59 88.
 Time Qed.
 End TM392.
-
-
-Module TM393.
-Definition tm := TM_from_str "1LB1RF_1RC0RD_1RA0LD_0RA1LE_1RD0LE_0RB---".
-Definition tm' := TM_from_str "1RB0LD_1LC1RF_1RA0RD_0RB1LE_1RD0LE_0RC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCADEF") 3 3.
-Time Qed.
-End TM393.
 
 
 Module TM394.
@@ -4075,16 +3175,6 @@ Time Qed.
 End TM395.
 
 
-Module TM396.
-Definition tm := TM_from_str "1RB0LD_1LC1LB_0RD0LC_1RE1RD_0RF1RA_1RB---".
-Definition tm' := TM_from_str "1RB---_1LC1LB_0RD0LC_1RE1RD_0RA1RF_1RB0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM396.
-
-
 Module TM397.
 Definition tm := TM_from_str "1LB1RD_1LC0LB_1RD0LD_1RA0RE_1RD1RF_1RC---".
 Definition tm' := TM_from_str "1RB1RF_1RC0RA_1LD1RB_1LE0LD_1RB0LB_1RE---".
@@ -4093,16 +3183,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDEBAF") 7 11.
 Time Qed.
 End TM397.
-
-
-Module TM398.
-Definition tm := TM_from_str "1RB1LA_1RC1RB_1RD1RF_1LE0RB_0RD0LE_1LA---".
-Definition tm' := TM_from_str "1RB1RE_1LC0RD_0RB0LC_1RA1RD_1LF---_1RD1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDABCE") 1 8.
-Time Qed.
-End TM398.
 
 
 Module TM399.
@@ -4125,16 +3205,6 @@ Time Qed.
 End TM400.
 
 
-Module TM401.
-Definition tm := TM_from_str "1LB0RE_1LC0LC_0LD1LA_1RE---_1RA0RF_1RB1RA".
-Definition tm' := TM_from_str "1RB---_1RC0RF_1LD0RB_1LE0LE_0LA1LC_1RD1RC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 31 4.
-Time Qed.
-End TM401.
-
-
 Module TM402.
 Definition tm := TM_from_str "1RB0RF_1LC1RE_1LD0LC_1RB1LD_1RA0RB_0RB---".
 Definition tm' := TM_from_str "1RB1LA_1LC1RD_1LA0LC_1RE0RB_1RB0RF_0RB---".
@@ -4143,16 +3213,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EBCADF") 1 1.
 Time Qed.
 End TM402.
-
-
-Module TM403.
-Definition tm := TM_from_str "1RB0LF_1LC0RD_1RB1LC_1LE1RD_---0LA_0RA1LF".
-Definition tm' := TM_from_str "1RB1LA_1LA0RC_1LD1RC_---0LE_1RB0LF_0RE1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBACDF") 1 1.
-Time Qed.
-End TM403.
 
 
 Module TM404.
@@ -4215,26 +3275,6 @@ Time Qed.
 End TM409.
 
 
-Module TM410.
-Definition tm := TM_from_str "1LB1RA_0RA0LC_1LD1RB_1RC0LE_0LB1LF_1RA---".
-Definition tm' := TM_from_str "1RB---_1LC1RB_0RB0LD_1LE1RC_1RD0LF_0LC1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEFA") 3 1.
-Time Qed.
-End TM410.
-
-
-Module TM411.
-Definition tm := TM_from_str "1RB1RE_0RC1RB_1LD0RD_1LA0RE_---0LF_1RB0LB".
-Definition tm' := TM_from_str "1RB0LB_0RC1RB_1LD0RD_1LE0RF_1RB1RF_---0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDFA") 1 1.
-Time Qed.
-End TM411.
-
-
 Module TM412.
 Definition tm := TM_from_str "1RB---_0RC0RE_0RD0RA_1LD1LE_1RB1LF_0LE0LF".
 Definition tm' := TM_from_str "1RB1LE_0RC0RA_0RD0RF_1LD1LA_0LA0LE_1RB---".
@@ -4265,36 +3305,6 @@ Time Qed.
 End TM414.
 
 
-Module TM415.
-Definition tm := TM_from_str "1LB0LA_1LC1LA_0RD0RE_0LA1RC_1RA0RF_---1RD".
-Definition tm' := TM_from_str "1RB0RF_1LC0LB_1LD1LB_0RE0RA_0LB1RD_---1RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEAF") 1 20.
-Time Qed.
-End TM415.
-
-
-Module TM416.
-Definition tm := TM_from_str "1RB0LD_1RC1RE_1RD1LD_1LA1LC_0RA0RF_---0RE".
-Definition tm' := TM_from_str "1RB1LB_1LC1LA_1RD0LB_1RA1RE_0RC0RF_---0RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDABEF") 6 13.
-Time Qed.
-End TM416.
-
-
-Module TM417.
-Definition tm := TM_from_str "1RB1LA_1RC1RB_1RD1LA_1LE0RF_0RD0LE_1RA---".
-Definition tm' := TM_from_str "1RB1RA_1RC1LF_1LD0RE_0RC0LD_1RF---_1RA1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 13 14.
-Time Qed.
-End TM417.
-
-
 Module TM418.
 Definition tm := TM_from_str "1LB0RF_0RC1LD_1RE0LD_0LB1LF_1RA---_0LC0RD".
 Definition tm' := TM_from_str "1RB0LE_1RC---_1LD0RF_0RA1LE_0LD1LF_0LA0RE".
@@ -4313,16 +3323,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
 Time Qed.
 End TM419.
-
-
-Module TM420.
-Definition tm := TM_from_str "1RB1LC_0LA0RE_0LD0RA_1RC1LD_0RC1RF_1RD---".
-Definition tm' := TM_from_str "1RB1LA_0LA0RC_1RD1LB_0LC0RE_0RB1RF_1RA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDBAEF") 6 9.
-Time Qed.
-End TM420.
 
 
 Module TM421.
@@ -4345,26 +3345,6 @@ Time Qed.
 End TM422.
 
 
-Module TM423.
-Definition tm := TM_from_str "1RB1LA_0LA0RC_1RD1LB_0LC0RE_0RB1RF_1LA---".
-Definition tm' := TM_from_str "1RB1LC_0LA0RE_0LD0RA_1RC1LD_0RC1RF_1LD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DCABEF") 9 6.
-Time Qed.
-End TM423.
-
-
-Module TM424.
-Definition tm := TM_from_str "1RB1RF_1LC1LF_0RD0LC_1RE---_0RF1RF_1RA0LB".
-Definition tm' := TM_from_str "1RB0LC_1RC1RA_1LD1LA_0RE0LD_1RF---_0RA1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEFA") 1 9.
-Time Qed.
-End TM424.
-
-
 Module TM425.
 Definition tm := TM_from_str "1LB0RB_1RC0LE_0RF1RD_1RA---_0LB0LA_1RD1LD".
 Definition tm' := TM_from_str "1RB1LB_1RC---_1LD0RD_1RF0LE_0LD0LC_0RA1RB".
@@ -4373,16 +3353,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDFBEA") 1 23.
 Time Qed.
 End TM425.
-
-
-Module TM426.
-Definition tm := TM_from_str "1LB1RD_1RC1RF_0LD0RC_1LE0LA_0LA1LA_---1RB".
-Definition tm' := TM_from_str "1RB1RF_0LC0RB_1LE0LD_1LA1RC_0LD1LD_---1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 1 4.
-Time Qed.
-End TM426.
 
 
 Module TM427.
@@ -4505,16 +3475,6 @@ Time Qed.
 End TM438.
 
 
-Module TM439.
-Definition tm := TM_from_str "1LB0RD_1LC1LC_1RA1LA_---1RE_0LF1RA_0LC1LF".
-Definition tm' := TM_from_str "1RB1LB_1LC0RD_1LA1LA_---1RE_0LF1RB_0LA1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCADEF") 2 3.
-Time Qed.
-End TM439.
-
-
 Module TM440.
 Definition tm := TM_from_str "1RB0RD_1LC0RA_1LA0LC_0RE0LB_1LB0RF_1RB---".
 Definition tm' := TM_from_str "1RB---_1LC0RD_1LD0LC_1RB0RE_0RF0LB_1LB0RA".
@@ -4525,26 +3485,6 @@ Time Qed.
 End TM440.
 
 
-Module TM441.
-Definition tm := TM_from_str "1LB1LE_1RC0LA_0LB0RD_1RE1RC_1LA0LF_---0RD".
-Definition tm' := TM_from_str "1RB0LC_0LA0RD_1LA1LE_1RE1RB_1LC0LF_---0RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 1 4.
-Time Qed.
-End TM441.
-
-
-Module TM442.
-Definition tm := TM_from_str "1LB1LC_0RC1LE_0LE0RD_1RA0RF_0LA1RB_---1RC".
-Definition tm' := TM_from_str "1RB0RF_1LC1LE_0RE1LD_0LB1RC_0LD0RA_---1RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCEADF") 4 1.
-Time Qed.
-End TM442.
-
-
 Module TM443.
 Definition tm := TM_from_str "1RB0LE_1LC1RF_0LD0LC_1RD0RA_0RA---_1RA0RA".
 Definition tm' := TM_from_str "1RB0RB_1RC0LF_1LD1RA_0LE0LD_1RE0RB_0RB---".
@@ -4553,16 +3493,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCDEFA") 36 46.
 Time Qed.
 End TM443.
-
-
-Module TM444.
-Definition tm := TM_from_str "1LB---_1RC0RF_1RE1LD_0LA0LB_0LC0RE_1LA0RF".
-Definition tm' := TM_from_str "1RB0RE_1RC1LD_0LB0RC_0LF0LA_1LF0RE_1LA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABDCE") 2 3.
-Time Qed.
-End TM444.
 
 
 Module TM445.
@@ -4645,16 +3575,6 @@ Time Qed.
 End TM452.
 
 
-Module TM453.
-Definition tm := TM_from_str "1LB0LA_0LC0LC_1RD0LF_1RE---_1LA0RF_0RB0RC".
-Definition tm' := TM_from_str "1RB---_1LC0RF_1LD0LC_0LE0LE_1RA0LF_0RD0RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 7 10.
-Time Qed.
-End TM453.
-
-
 Module TM454.
 Definition tm := TM_from_str "1RB1LC_1LA1RD_0LB1LE_1RB0RB_0LF1LA_---1LA".
 Definition tm' := TM_from_str "1RB0RB_1LC1RA_1RB1LD_0LB1LE_0LF1LC_---1LC".
@@ -4693,16 +3613,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DBCEFA") 1 1.
 Time Qed.
 End TM457.
-
-
-Module TM458.
-Definition tm := TM_from_str "1LB1RE_1RC0RF_1RF1LD_0LC1RE_0RB0LC_0RA---".
-Definition tm' := TM_from_str "1RB0RC_1RC1LE_0RD---_1LA1RF_0LB1RF_0RA0LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABEFC") 2 11.
-Time Qed.
-End TM458.
 
 
 Module TM459.
@@ -4745,16 +3655,6 @@ Time Qed.
 End TM462.
 
 
-Module TM463.
-Definition tm := TM_from_str "1LB1RA_1LC0LC_0LD1LD_1RE0RB_0RF---_1LC0RA".
-Definition tm' := TM_from_str "1RB0RE_0RC---_1LD0RF_0LA1LA_1LD0LD_1LE1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FEDABC") 1 5.
-Time Qed.
-End TM463.
-
-
 Module TM464.
 Definition tm := TM_from_str "1RB---_0RC0RF_1LD1RA_0LD1LE_1RF0LE_1RB1RE".
 Definition tm' := TM_from_str "1RB1RE_0RC0RA_1LD1RF_0LD1LE_1RA0LE_1RB---".
@@ -4773,26 +3673,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CBDEAF") 1 1.
 Time Qed.
 End TM465.
-
-
-Module TM466.
-Definition tm := TM_from_str "1LB1RA_0LC0LE_0RD---_1LE0RA_0LF1LF_1RC0RB".
-Definition tm' := TM_from_str "1RB0RE_0RC---_1LD0RF_0LA1LA_0LB0LD_1LE1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FEBCDA") 1 5.
-Time Qed.
-End TM466.
-
-
-Module TM467.
-Definition tm := TM_from_str "1RB---_1LC1LB_0RD0LC_1RE---_0RA1LF_1RB1RF".
-Definition tm' := TM_from_str "1RB1RA_1LC1LB_0RD0LC_1RE---_0RF1LA_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM467.
 
 
 Module TM468.
@@ -4865,26 +3745,6 @@ Time Qed.
 End TM474.
 
 
-Module TM475.
-Definition tm := TM_from_str "1RB0RE_0LC0RB_1RA1LD_1LC0LD_---1RF_1RB0RF".
-Definition tm' := TM_from_str "1RB0RA_0LC0RB_1RE1LD_1LC0LD_1RB0RF_---1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDFA") 1 1.
-Time Qed.
-End TM475.
-
-
-Module TM476.
-Definition tm := TM_from_str "1RB0LD_1LC1RD_1LA0LC_1LB0LE_1RB0RF_1RE---".
-Definition tm' := TM_from_str "1RB0RF_1LC1RE_1LD0LC_1RB0LE_1LB0LA_1RA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DBCEAF") 1 1.
-Time Qed.
-End TM476.
-
-
 Module TM477.
 Definition tm := TM_from_str "1RB0RD_1LC0RF_1RA1LB_1RE1LD_0LF0RA_---0LB".
 Definition tm' := TM_from_str "1RB1LA_0LC0RF_---0LD_1LE0RC_1RF1LD_1RD0RA".
@@ -4903,16 +3763,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DCEAFB") 1 5.
 Time Qed.
 End TM478.
-
-
-Module TM479.
-Definition tm := TM_from_str "1LB0RD_0RC0LE_1RA0LD_0LB1LF_1LC1RB_1RA---".
-Definition tm' := TM_from_str "1RB0LE_1LC0RE_0RA0LD_1LA1RC_0LC1LF_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCAEDF") 6 1.
-Time Qed.
-End TM479.
 
 
 Module TM480.
@@ -4985,16 +3835,6 @@ Time Qed.
 End TM486.
 
 
-Module TM487.
-Definition tm := TM_from_str "1RB0LD_0LC1RE_1RD0RB_1LA1RD_1RF0RC_---1LB".
-Definition tm' := TM_from_str "1RB0RD_1LC1RB_1RD0LB_0LA1RE_1RF0RA_---1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDABEF") 5 1.
-Time Qed.
-End TM487.
-
-
 Module TM488.
 Definition tm := TM_from_str "1LB0LF_1LC---_1RD0RC_0LE1LD_1RF1LA_1RC0LA".
 Definition tm' := TM_from_str "1RB0LE_1RC0RB_0LD1LC_1RA1LE_1LF0LA_1LB---".
@@ -5023,16 +3863,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCADE") 1 1.
 Time Qed.
 End TM490.
-
-
-Module TM491.
-Definition tm := TM_from_str "1LB---_1RC1LB_1RD1RC_1RE1RA_1LF0RB_0RE0LF".
-Definition tm' := TM_from_str "1RB1RF_1LC0RD_0RB0LC_1RE1LD_1RA1RE_1LD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDEABC") 1 8.
-Time Qed.
-End TM491.
 
 
 Module TM492.
@@ -5135,16 +3965,6 @@ Time Qed.
 End TM501.
 
 
-Module TM502.
-Definition tm := TM_from_str "1RB1RC_0LC0LE_0RA0LD_1RE1LF_1RA1LC_---1RB".
-Definition tm' := TM_from_str "1RB1LF_1RC1LE_1RD1RE_0LE0LB_0RC0LA_---1RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 4 1.
-Time Qed.
-End TM502.
-
-
 Module TM503.
 Definition tm := TM_from_str "1RB---_1LC0LD_1LE0RD_0LA1LB_1RF1RE_0LB0RF".
 Definition tm' := TM_from_str "1RB1RA_0LC0RB_1LF0LD_0LE1LC_1RC---_1LA0RD".
@@ -5175,16 +3995,6 @@ Time Qed.
 End TM505.
 
 
-Module TM506.
-Definition tm := TM_from_str "1LB0RA_1RC1LD_0LB0RC_0LE1LE_0LF1RA_1RB---".
-Definition tm' := TM_from_str "1RB---_1RC1LD_0LB0RC_0LE1LE_0LA1RF_1LB0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 4 1.
-Time Qed.
-End TM506.
-
-
 Module TM507.
 Definition tm := TM_from_str "1LB0RF_0RC0LE_1RD1LC_1RA0LD_1RD0LD_0RB---".
 Definition tm' := TM_from_str "1RB0LA_1LC0RE_0RF0LD_1RA0LA_0RC---_1RA1LF".
@@ -5203,16 +4013,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DEBAFC") 1 5.
 Time Qed.
 End TM508.
-
-
-Module TM509.
-Definition tm := TM_from_str "1LB1LD_0RC0RE_0LD1RB_1LA0LD_1RB0RF_---1RC".
-Definition tm' := TM_from_str "1RB0RF_0RC0RA_0LD1RB_1LE0LD_1LB1LD_---1RC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDAF") 3 1.
-Time Qed.
-End TM509.
 
 
 Module TM510.
@@ -5285,36 +4085,6 @@ Time Qed.
 End TM516.
 
 
-Module TM517.
-Definition tm := TM_from_str "1LB0LF_0LC0LA_0RD1LB_1RE0RB_1RB1RD_---1LC".
-Definition tm' := TM_from_str "1RB0RC_1RC1RA_0LD0LE_0RA1LC_1LC0LF_---1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "ECDABF") 26 1.
-Time Qed.
-End TM517.
-
-
-Module TM518.
-Definition tm := TM_from_str "1LB1RE_1RC0LF_1RF1LD_---0RA_1RA1LB_0LD0LB".
-Definition tm' := TM_from_str "1RB1LC_0LC0LE_---0RD_1LE1RF_1RA0LB_1RD1LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEACFB") 1 4.
-Time Qed.
-End TM518.
-
-
-Module TM519.
-Definition tm := TM_from_str "1RB1RA_0LC0RB_1RB1LD_0LE1LE_1LA1LF_---1LE".
-Definition tm' := TM_from_str "1RB1LC_0LA0RB_0LD1LD_1LE1LF_1RB1RE_---1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBACDF") 1 1.
-Time Qed.
-End TM519.
-
-
 Module TM520.
 Definition tm := TM_from_str "1RB1LF_0LC1RD_---1LA_0RE1RE_1RF0LB_1RB0LB".
 Definition tm' := TM_from_str "1RB0LB_0LC1RE_---1LD_1RB1LA_0RF1RF_1RA0LB".
@@ -5335,16 +4105,6 @@ Time Qed.
 End TM521.
 
 
-Module TM522.
-Definition tm := TM_from_str "1RB0LC_0RC---_0LD0LF_1RE1LE_1RC1RA_0RA1LD".
-Definition tm' := TM_from_str "1RB1LB_1RC1RD_0LA0LE_1RF0LC_0RD1LA_0RC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DFCABE") 1 9.
-Time Qed.
-End TM522.
-
-
 Module TM523.
 Definition tm := TM_from_str "1LB---_1RC0RA_1RD0LD_0LE0RB_1RF1LE_0LF1LC".
 Definition tm' := TM_from_str "1RB1LA_0LB1LC_1RD0LD_0LA0RE_1RC0RF_1LE---".
@@ -5363,16 +4123,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCDAE") 1 1.
 Time Qed.
 End TM524.
-
-
-Module TM525.
-Definition tm := TM_from_str "1LB0RD_0LC0LE_1RD0LB_1RA1LB_0LF1RD_---0RB".
-Definition tm' := TM_from_str "1RB0LD_1RC1LD_1LD0RB_0LA0LE_0LF1RB_---0RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDABEF") 4 6.
-Time Qed.
-End TM525.
 
 
 Module TM526.
@@ -5403,16 +4153,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DBCAEF") 1 1.
 Time Qed.
 End TM528.
-
-
-Module TM529.
-Definition tm := TM_from_str "1RB0RE_0LC0RD_1RB1LC_1RA1LB_0RB1RF_1LC---".
-Definition tm' := TM_from_str "1RB1LA_0LA0RC_1RD1LB_1RB0RE_0RB1RF_1LA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DBACEF") 1 1.
-Time Qed.
-End TM529.
 
 
 Module TM530.
@@ -5495,16 +4235,6 @@ Time Qed.
 End TM537.
 
 
-Module TM538.
-Definition tm := TM_from_str "1LB0RC_1RC0LB_0RD1LB_0LA1RE_0RA1RF_1RD---".
-Definition tm' := TM_from_str "1RB---_0LC1RF_1LE0RD_0RB1LE_1RD0LE_0RC1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CEDBFA") 1 6.
-Time Qed.
-End TM538.
-
-
 Module TM539.
 Definition tm := TM_from_str "1LB---_1LC0RE_0RD1LF_1RB0LE_0LC1LD_1RD1LA".
 Definition tm' := TM_from_str "1RB1LE_1RC0LF_1LD0RF_0RB1LA_1LC---_0LD1LB".
@@ -5585,26 +4315,6 @@ Time Qed.
 End TM546.
 
 
-Module TM547.
-Definition tm := TM_from_str "1LB1RB_1RC0LE_0RA1RD_0LB1RC_---1LF_0RD1LB".
-Definition tm' := TM_from_str "1RB0LE_0RC1RD_1LA1RA_0LA1RB_---1LF_0RD1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 8 1.
-Time Qed.
-End TM547.
-
-
-Module TM548.
-Definition tm := TM_from_str "1RB---_1LC1LB_0RD0LC_1RE---_0RA1RF_1RB1RE".
-Definition tm' := TM_from_str "1RB1RE_1LC1LB_0RD0LC_1RE---_0RF1RA_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM548.
-
-
 Module TM549.
 Definition tm := TM_from_str "1LB0RC_1LC0LA_0RD1RA_0RA1RE_0LE0RF_1RA---".
 Definition tm' := TM_from_str "1RB---_1LC0RD_1LD0LB_0RE1RB_0RB1RF_0LF0RA".
@@ -5645,26 +4355,6 @@ Time Qed.
 End TM552.
 
 
-Module TM553.
-Definition tm := TM_from_str "1RB---_1RC1LE_1RD1LD_1RE0RD_0LE0LF_0LA1LB".
-Definition tm' := TM_from_str "1RB0RA_0LB0LC_0LD1LE_1RE---_1RF1LB_1RA1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEFABC") 1 5.
-Time Qed.
-End TM553.
-
-
-Module TM554.
-Definition tm := TM_from_str "1LB1RF_1RC0LD_0LE1RD_1LE0LB_---0RA_1RA1LB".
-Definition tm' := TM_from_str "1RB0LE_0LC1RE_---0RD_1LA1RF_1LC0LA_1RD1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABECF") 1 4.
-Time Qed.
-End TM554.
-
-
 Module TM555.
 Definition tm := TM_from_str "1LB1RD_1LC0LB_1RA0RE_1RC0RE_1RF1RA_1RB---".
 Definition tm' := TM_from_str "1RB---_1LC0LB_1RE0RD_1RA1RE_1LB1RF_1RC0RD".
@@ -5693,16 +4383,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FCABDE") 165 87.
 Time Qed.
 End TM557.
-
-
-Module TM558.
-Definition tm := TM_from_str "1RB1RA_1RC0LE_1LD0RE_0RC0LD_1LF1LE_0RA---".
-Definition tm' := TM_from_str "1RB0LD_1LC0RD_0RB0LC_1LE1LD_0RF---_1RA1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 9 8.
-Time Qed.
-End TM558.
 
 
 Module TM559.
@@ -5805,16 +4485,6 @@ Time Qed.
 End TM568.
 
 
-Module TM569.
-Definition tm := TM_from_str "1RB---_1RC0RC_0LD1RC_1RA0LE_0RA1LF_1RB1LD".
-Definition tm' := TM_from_str "1RB1LD_1RC0RC_0LD1RC_1RF0LE_0RF1LA_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM569.
-
-
 Module TM570.
 Definition tm := TM_from_str "1RB1RC_1LC1RB_1LD0RA_0LE0LB_1LF1LB_1RC---".
 Definition tm' := TM_from_str "1RB---_1LC0RF_0LE0LD_1LB1RD_1LA1LD_1RD1RB".
@@ -5823,16 +4493,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FDBCEA") 4 1.
 Time Qed.
 End TM570.
-
-
-Module TM571.
-Definition tm := TM_from_str "1LB1LA_0RC---_1RD1RC_1RE0LA_1LF0RC_0RB0LF".
-Definition tm' := TM_from_str "1RB0LF_1LC0RE_0RD0LC_0RE---_1RA1RE_1LD1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDEABC") 1 4.
-Time Qed.
-End TM571.
 
 
 Module TM572.
@@ -5885,16 +4545,6 @@ Time Qed.
 End TM576.
 
 
-Module TM577.
-Definition tm := TM_from_str "1LB0RA_0RC1LE_---0LD_1RA1LF_1RC0RE_1LD1RE".
-Definition tm' := TM_from_str "1RB1LF_1LC0RB_0RE1LD_1RE0RD_---0LA_1LA1RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCEADF") 4 1.
-Time Qed.
-End TM577.
-
-
 Module TM578.
 Definition tm := TM_from_str "1LB---_1RC0LE_0RD1RC_1LA0RB_1LB1LF_0LE1LD".
 Definition tm' := TM_from_str "1RB0LE_0RC1RB_1LD0RA_1LA---_1LA1LF_0LE1LC".
@@ -5915,16 +4565,6 @@ Time Qed.
 End TM579.
 
 
-Module TM580.
-Definition tm := TM_from_str "1LB---_1LC1RD_0RB0LC_0RE1RE_0RA1LF_1RB0LE".
-Definition tm' := TM_from_str "1RB0LE_1LC1RD_0RB0LC_0RE1RE_0RF1LA_1LB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 4.
-Time Qed.
-End TM580.
-
-
 Module TM581.
 Definition tm := TM_from_str "1RB0LC_0LA1RD_1LA1LC_1RE1RF_0RA0RD_---0RE".
 Definition tm' := TM_from_str "1RB1RF_0RC0RA_1RD0LE_0LC1RA_1LC1LE_---0RB".
@@ -5943,16 +4583,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCDEAF") 910 1198.
 Time Qed.
 End TM582.
-
-
-Module TM583.
-Definition tm := TM_from_str "1RB0RC_0LC1RC_1RA0LD_0RC1LE_1RB1LF_---0LD".
-Definition tm' := TM_from_str "1RB1LF_0LC1RC_1RE0LD_0RC1LA_1RB0RC_---0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
-Time Qed.
-End TM583.
 
 
 Module TM584.
@@ -6043,16 +4673,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDBFEA") 4 3.
 Time Qed.
 End TM592.
-
-
-Module TM593.
-Definition tm := TM_from_str "1RB1LF_1LC0RA_1RE0LD_0LC0RE_1RA---_0LA0LE".
-Definition tm' := TM_from_str "1RB0LE_1RC---_1RD1LF_1LA0RC_0LA0RB_0LC0LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDAEBF") 7 11.
-Time Qed.
-End TM593.
 
 
 Module TM594.
@@ -6215,16 +4835,6 @@ Time Qed.
 End TM609.
 
 
-Module TM610.
-Definition tm := TM_from_str "1LB0RC_0LC1LE_1RB1RD_1RA0RC_1LF1LA_---0LA".
-Definition tm' := TM_from_str "1RB1RC_0LA1LE_1RD0RA_1LB0RA_1LF1LD_---0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DBACEF") 32 42.
-Time Qed.
-End TM610.
-
-
 Module TM611.
 Definition tm := TM_from_str "1RB1RF_0LC---_1RD1RC_1LE1LD_0RF0LE_1RC0RA".
 Definition tm' := TM_from_str "1RB0RE_1RC1RB_1LD1LC_0RA0LD_1RF1RA_0LB---".
@@ -6345,16 +4955,6 @@ Time Qed.
 End TM622.
 
 
-Module TM623.
-Definition tm := TM_from_str "1RB1RA_1RC1LF_1LD1RE_0RE0LD_0RF---_1RA1LF".
-Definition tm' := TM_from_str "1RB1LE_1LC1RD_0RD0LC_0RE---_1RF1LE_1RA1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 7 6.
-Time Qed.
-End TM623.
-
-
 Module TM624.
 Definition tm := TM_from_str "1LB0LA_1LC1RF_1RD0RA_0LC0RE_0RF1RC_---1RD".
 Definition tm' := TM_from_str "1RB0RC_0LA0RE_1LD0LC_1LA1RF_0RF1RA_---1RB".
@@ -6373,16 +4973,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DEBCAF") 22 42.
 Time Qed.
 End TM625.
-
-
-Module TM626.
-Definition tm := TM_from_str "1RB0LE_0LC0RA_1RE0LD_1RE1LF_1RA0LB_---1LC".
-Definition tm' := TM_from_str "1RB1LF_1RC0LD_1RD0LB_0LE0RC_1RB0LA_---1LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 4 1.
-Time Qed.
-End TM626.
 
 
 Module TM627.
@@ -6415,16 +5005,6 @@ Time Qed.
 End TM629.
 
 
-Module TM630.
-Definition tm := TM_from_str "1LB0RA_0LC1RA_0RD1LE_1RA0LB_0LD1LF_1RD---".
-Definition tm' := TM_from_str "1RB0LC_1LC0RB_0LD1RB_0RA1LE_0LA1LF_1RA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 4 3.
-Time Qed.
-End TM630.
-
-
 Module TM631.
 Definition tm := TM_from_str "1LB1RE_0LC0RD_1RD0LF_0RA---_0RB1RD_0RA1LB".
 Definition tm' := TM_from_str "1RB0LE_0RC---_1LD1RF_0LA0RB_0RC1LD_0RD1RB".
@@ -6445,16 +5025,6 @@ Time Qed.
 End TM632.
 
 
-Module TM633.
-Definition tm := TM_from_str "1RB1RE_1RC1LC_1LD1LB_1RA0LC_0RD0RF_---0RE".
-Definition tm' := TM_from_str "1RB1LB_1LC1LA_1RD0LB_1RA1RE_0RC0RF_---0RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 2 8.
-Time Qed.
-End TM633.
-
-
 Module TM634.
 Definition tm := TM_from_str "1LB0RF_1LC0LA_1RD0LB_0RE0RC_0RA1LE_1RB---".
 Definition tm' := TM_from_str "1RB---_1LC0LF_1RD0LB_0RE0RC_0RF1LE_1LB0RA".
@@ -6463,16 +5033,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCDEA") 5 1.
 Time Qed.
 End TM634.
-
-
-Module TM635.
-Definition tm := TM_from_str "1RB---_1LC1LB_0RD0LC_1LC1RE_0RA1RF_1RB1RE".
-Definition tm' := TM_from_str "1RB1RE_1LC1LB_0RD0LC_1LC1RE_0RF1RA_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM635.
 
 
 Module TM636.
@@ -6505,26 +5065,6 @@ Time Qed.
 End TM638.
 
 
-Module TM639.
-Definition tm := TM_from_str "1RB1RA_1LC1LF_1RE0LD_0RE0LC_0RA---_1RB1LB".
-Definition tm' := TM_from_str "1RB1LB_1LC1LA_1RE0LD_0RE0LC_0RF---_1RB1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM639.
-
-
-Module TM640.
-Definition tm := TM_from_str "1RB1RD_0LC0LE_0RD1LB_1RA0RD_1RB0LF_---1LC".
-Definition tm' := TM_from_str "1RB0LF_0LC0LA_0RD1LB_1RE0RD_1RB1RD_---1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
-Time Qed.
-End TM640.
-
-
 Module TM641.
 Definition tm := TM_from_str "1LB0LE_1LC1LB_1RD1RC_0LA0RD_0LF1LA_0RA---".
 Definition tm' := TM_from_str "1RB1RA_0LC0RB_1LF0LD_0LE1LC_0RC---_1LA1LF".
@@ -6555,16 +5095,6 @@ Time Qed.
 End TM643.
 
 
-Module TM644.
-Definition tm := TM_from_str "1LB0RD_0RC0LE_1RA0LD_0LB1LF_1LC0RE_1RA---".
-Definition tm' := TM_from_str "1RB---_1LC0RF_0RE0LD_1LE0RD_1RB0LF_0LC1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCEFDA") 6 1.
-Time Qed.
-End TM644.
-
-
 Module TM645.
 Definition tm := TM_from_str "1RB---_1RC1RE_1LD0LD_0RE0LC_1RF0RA_0RB1RF".
 Definition tm' := TM_from_str "1RB1RD_1LC0LC_0RD0LB_1RF0RE_1RA---_0RA1RF".
@@ -6573,26 +5103,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EABCDF") 23 33.
 Time Qed.
 End TM645.
-
-
-Module TM646.
-Definition tm := TM_from_str "1RB1RE_1LC0RA_---0LD_1LE0LF_1RA0RC_1RE1RB".
-Definition tm' := TM_from_str "1RB0RD_1RC1RA_1LD0RB_---0LE_1LA0LF_1RA1RC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEAF") 20 32.
-Time Qed.
-End TM646.
-
-
-Module TM647.
-Definition tm := TM_from_str "1LB1RE_1RC0LB_0RE0LD_1LF0LC_1RA1LD_---0RD".
-Definition tm' := TM_from_str "1RB1LE_1LC1RA_1RD0LC_0RA0LE_1LF0LD_---0RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEAF") 6 1.
-Time Qed.
-End TM647.
 
 
 Module TM648.
@@ -6685,16 +5195,6 @@ Time Qed.
 End TM656.
 
 
-Module TM657.
-Definition tm := TM_from_str "1LB0LF_1RC0LB_0RA0LD_---0RE_1RA1RE_1LD1LF".
-Definition tm' := TM_from_str "1RB1RA_1LC0LE_1RD0LC_0RB0LF_1LF1LE_---0RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDFAE") 5 1.
-Time Qed.
-End TM657.
-
-
 Module TM658.
 Definition tm := TM_from_str "1LB0RA_1RC0LD_1LA0RD_0LE0RA_0RC1LF_0LC---".
 Definition tm' := TM_from_str "1RB0LD_1LC0RD_1LA0RC_0LE0RC_0RB1LF_0LB---".
@@ -6703,26 +5203,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CABDEF") 1 5.
 Time Qed.
 End TM658.
-
-
-Module TM659.
-Definition tm := TM_from_str "1LB1RE_1LC1RD_0RB0LC_0LD0RA_1RA0LF_---1LE".
-Definition tm' := TM_from_str "1RB0LF_1LC1RA_1LE1RD_0LD0RB_0RC0LE_---1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCEDAF") 3 2.
-Time Qed.
-End TM659.
-
-
-Module TM660.
-Definition tm := TM_from_str "1LB1RE_1RC1LA_0LB1RD_1LC0RD_0RF0RE_---0LB".
-Definition tm' := TM_from_str "1RB1LC_0LA1RD_1LA1RE_1LB0RD_0RF0RE_---0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 5 6.
-Time Qed.
-End TM660.
 
 
 Module TM661.
@@ -6865,16 +5345,6 @@ Time Qed.
 End TM674.
 
 
-Module TM675.
-Definition tm := TM_from_str "1LB1LC_1RA1LA_0LA0RD_0LA0RE_0LB0RF_---1RD".
-Definition tm' := TM_from_str "1RB1LB_1LA1LC_0LB0RD_0LB0RE_0LA0RF_---1RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BACDEF") 7 1.
-Time Qed.
-End TM675.
-
-
 Module TM676.
 Definition tm := TM_from_str "1RB1LD_1RC0RB_1LA1RF_0LC0RE_---1LD_0RD0RA".
 Definition tm' := TM_from_str "1RB0RA_1LC1RE_1RA1LD_0LB0RF_0RD0RC_---1LD".
@@ -6893,16 +5363,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCAFED") 2 5.
 Time Qed.
 End TM677.
-
-
-Module TM678.
-Definition tm := TM_from_str "1RB---_1LC1RD_0RA1LD_1RE0LF_1RA0RB_0RC0LD".
-Definition tm' := TM_from_str "1RB0LF_1RC0RD_1RD---_1LE1RA_0RC1LA_0RE0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 1 19.
-Time Qed.
-End TM678.
 
 
 Module TM679.
@@ -6963,16 +5423,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCAEFD") 9 7.
 Time Qed.
 End TM684.
-
-
-Module TM685.
-Definition tm := TM_from_str "1LB0LE_1LC1RA_1LD0LC_1RB0LA_1RB0RF_1RE---".
-Definition tm' := TM_from_str "1RB0RF_1LC1RE_1LD0LC_1RB0LE_1LB0LA_1RA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDAF") 8 11.
-Time Qed.
-End TM685.
 
 
 Module TM686.
@@ -7105,16 +5555,6 @@ Time Qed.
 End TM698.
 
 
-Module TM699.
-Definition tm := TM_from_str "1LB1RE_1LC1RD_0RB0LC_1LB0RA_1RA0LF_---1LE".
-Definition tm' := TM_from_str "1RB0LF_1LC1RA_1LE1RD_1LC0RB_0RC0LE_---1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCEDAF") 3 2.
-Time Qed.
-End TM699.
-
-
 Module TM700.
 Definition tm := TM_from_str "1LB0RE_1RC0LE_0LA0RD_1RA0RF_0RC0LA_0LA---".
 Definition tm' := TM_from_str "1RB0LD_0LC0RE_1LA0RD_0RB0LC_1RC0RF_0LC---".
@@ -7205,16 +5645,6 @@ Time Qed.
 End TM708.
 
 
-Module TM709.
-Definition tm := TM_from_str "1RB1LC_0LC1RE_---0LD_0RE1LA_1RF1RB_1RB0RC".
-Definition tm' := TM_from_str "1RB0RC_0LC1RE_---0LD_0RE1LF_1RA1RB_1RB1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM709.
-
-
 Module TM710.
 Definition tm := TM_from_str "1LB0RB_1RC0LE_0RA1RD_0RE---_1RF0LB_0LF1LE".
 Definition tm' := TM_from_str "1RB0LE_0RC1RD_1LA0RA_0RE---_1RF0LA_0LF1LE".
@@ -7245,46 +5675,6 @@ Time Qed.
 End TM712.
 
 
-Module TM713.
-Definition tm := TM_from_str "1LB0RA_0LC0RE_0RD1LE_1RA0LB_0LD1LF_1RA---".
-Definition tm' := TM_from_str "1RB---_1LC0RB_0LE0RD_0LF1LA_0RF1LD_1RB0LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCEFDA") 4 5.
-Time Qed.
-End TM713.
-
-
-Module TM714.
-Definition tm := TM_from_str "1RB1LD_1RC---_1LD1RA_0LE0RA_1RE0LF_0RB0LD".
-Definition tm' := TM_from_str "1RB---_1LC1RD_0LE0RD_1RA1LC_1RE0LF_0RA0LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 1 11.
-Time Qed.
-End TM714.
-
-
-Module TM715.
-Definition tm := TM_from_str "1LB1LA_1RC1RF_1LE0RD_1LE---_0RB0LE_1RA1RB".
-Definition tm' := TM_from_str "1RB1RE_1LC0RD_0RA0LC_1LC---_1RF1RA_1LA1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABDCE") 1 4.
-Time Qed.
-End TM715.
-
-
-Module TM716.
-Definition tm := TM_from_str "1RB0LC_0LA---_0LD1RE_0LE1LD_1RF0RE_1RC0RA".
-Definition tm' := TM_from_str "1RB0RA_1RC0RE_0LD1RA_0LA1LD_1RF0LC_0LE---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EFCDAB") 6 1.
-Time Qed.
-End TM716.
-
-
 Module TM717.
 Definition tm := TM_from_str "1LB1LA_0RC0LB_1RF0RD_1RE1RC_0LD---_1RA0LD".
 Definition tm' := TM_from_str "1RB1RC_0LA---_1RD0RA_1RE0LA_1LF1LE_0RC0LF".
@@ -7295,26 +5685,6 @@ Time Qed.
 End TM717.
 
 
-Module TM718.
-Definition tm := TM_from_str "1RB0RF_1LC0RE_1LC0LD_1RE0LB_1RF---_1RC1RA".
-Definition tm' := TM_from_str "1RB1RE_1LB0LC_1RD0LF_1RA---_1RF0RA_1LB0RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EFBCDA") 2 2.
-Time Qed.
-End TM718.
-
-
-Module TM719.
-Definition tm := TM_from_str "1LB0RA_0LC1LD_1LD1RE_1RA1LC_1RF0RC_---0LB".
-Definition tm' := TM_from_str "1RB1LD_1LC0RB_0LD1LA_1LA1RE_1RF0RD_---0LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 11 9.
-Time Qed.
-End TM719.
-
-
 Module TM720.
 Definition tm := TM_from_str "1LB1RC_1LC1LB_1LD0RC_1RE0LD_1RF0LD_1RA---".
 Definition tm' := TM_from_str "1RB0LA_1RC0LA_1RD---_1LE1RF_1LF1LE_1LA0RF".
@@ -7323,16 +5693,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DEFABC") 20 1.
 Time Qed.
 End TM720.
-
-
-Module TM721.
-Definition tm := TM_from_str "1LB1RC_0RA0LE_0RD0LA_1LC1RD_0LC0LF_1RC---".
-Definition tm' := TM_from_str "1RB---_0RC0LD_1LB1RC_1LE1RB_0RD0LF_0LB0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEBCFA") 3 1.
-Time Qed.
-End TM721.
 
 
 Module TM722.
@@ -7455,16 +5815,6 @@ Time Qed.
 End TM733.
 
 
-Module TM734.
-Definition tm := TM_from_str "1RB0LF_0LC0RB_1LA1LD_1LE1LC_1RC1RE_1RB---".
-Definition tm' := TM_from_str "1RB---_0LC0RB_1LF1LD_1LE1LC_1RC1RE_1RB0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM734.
-
-
 Module TM735.
 Definition tm := TM_from_str "1LB1LE_0RC0LD_1LA0RD_1RC1RB_0LA1LF_1RB---".
 Definition tm' := TM_from_str "1RB1RE_1LC0RA_1LE1LD_0LC1LF_0RB0LA_1RE---".
@@ -7493,16 +5843,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FCABDE") 14 17.
 Time Qed.
 End TM737.
-
-
-Module TM738.
-Definition tm := TM_from_str "1LB1RC_0LC0LE_0RD0LA_1LC1RD_0LC0LF_1RC---".
-Definition tm' := TM_from_str "1RB---_0RC0LD_1LB1RC_1LE1RB_0LB0LF_0LB0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEBCFA") 11 4.
-Time Qed.
-End TM738.
 
 
 Module TM739.
@@ -7595,16 +5935,6 @@ Time Qed.
 End TM747.
 
 
-Module TM748.
-Definition tm := TM_from_str "1LB1LE_1RC0LA_0LF0RD_1RE1RC_1LA0LC_---0LA".
-Definition tm' := TM_from_str "1RB0LD_0LC0RE_---0LD_1LA1LF_1RF1RB_1LD0LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABEFC") 1 4.
-Time Qed.
-End TM748.
-
-
 Module TM749.
 Definition tm := TM_from_str "1RB1LD_1RC0RB_0LA1RE_1LA0LD_1RF0RD_1RB---".
 Definition tm' := TM_from_str "1RB---_1RC0RB_0LD1RF_1RB1LE_1LD0LE_1RA0RE".
@@ -7613,16 +5943,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DBCEFA") 1 1.
 Time Qed.
 End TM749.
-
-
-Module TM750.
-Definition tm := TM_from_str "1RB0LE_1RC1LF_1LD1RB_---0LA_0RA1RE_0LD0LF".
-Definition tm' := TM_from_str "1RB1LF_1LC1RA_---0LD_1RA0LE_0RD1RE_0LC0LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 6 3.
-Time Qed.
-End TM750.
 
 
 Module TM751.
@@ -7665,16 +5985,6 @@ Time Qed.
 End TM754.
 
 
-Module TM755.
-Definition tm := TM_from_str "1LB1LD_1RC1RB_1LD1RA_---0LE_0RB0LF_0LD0RB".
-Definition tm' := TM_from_str "1RB1RA_1LC1RE_---0LD_0RA0LF_1LA1LC_0LC0RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 1 4.
-Time Qed.
-End TM755.
-
-
 Module TM756.
 Definition tm := TM_from_str "1LB1RD_1LC1LB_1RA0RF_1RC1RE_0RA0LD_---0LB".
 Definition tm' := TM_from_str "1RB0RF_1LC1RD_1LA1LC_1RA1RE_0RB0LD_---0LC".
@@ -7683,16 +5993,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCADEF") 4 8.
 Time Qed.
 End TM756.
-
-
-Module TM757.
-Definition tm := TM_from_str "1RB1LB_1RC1LE_1RD1RF_0LE1RD_0RC0LA_---0RC".
-Definition tm' := TM_from_str "1RB1RF_0LC1RB_0RA0LD_1RE1LE_1RA1LC_---0RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEABCF") 1 4.
-Time Qed.
-End TM757.
 
 
 Module TM758.
@@ -7775,16 +6075,6 @@ Time Qed.
 End TM765.
 
 
-Module TM766.
-Definition tm := TM_from_str "1RB1LC_1RC1RA_1LD0LA_0RE0LD_1RF---_0RB1RB".
-Definition tm' := TM_from_str "1RB---_0RC1RC_1RD1RF_1LE0LF_0RA0LE_1RC1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FCDEAB") 10 8.
-Time Qed.
-End TM766.
-
-
 Module TM767.
 Definition tm := TM_from_str "1RB0RC_1RC0LE_1LD1RE_1LB0LD_1RF0RC_1RA---".
 Definition tm' := TM_from_str "1RB---_1RC0RD_1RD0LF_1LE1RF_1LC0LE_1RA0RD".
@@ -7843,16 +6133,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCADE") 1 1.
 Time Qed.
 End TM772.
-
-
-Module TM773.
-Definition tm := TM_from_str "1RB0RE_0LC1RD_0LD1LC_1RA0RD_1RF0LB_0LE---".
-Definition tm' := TM_from_str "1RB0RA_1RC0RE_0LD1RA_0LA1LD_1RF0LC_0LE---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 1 38.
-Time Qed.
-End TM773.
 
 
 Module TM774.
@@ -7965,16 +6245,6 @@ Time Qed.
 End TM784.
 
 
-Module TM785.
-Definition tm := TM_from_str "1RB---_1RC0RC_0LD1RC_1RA0LE_0RF1LF_1RB1LD".
-Definition tm' := TM_from_str "1RB1LD_1RC0RC_0LD1RC_1RF0LE_0RA1LA_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM785.
-
-
 Module TM786.
 Definition tm := TM_from_str "1RB0RE_1RC0RA_0RD0LC_1LE1RF_1LC---_1RB1RA".
 Definition tm' := TM_from_str "1RB1RF_1RC0RF_0RD0LC_1LE1RA_1LC---_1RB0RE".
@@ -7995,16 +6265,6 @@ Time Qed.
 End TM787.
 
 
-Module TM788.
-Definition tm := TM_from_str "1RB1RE_1LC0RD_0RB0LC_1RA1RD_0LF---_1RD1LF".
-Definition tm' := TM_from_str "1RB1LA_1RC1RB_1RD1RF_1LE0RB_0RD0LE_0LA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEBFA") 8 1.
-Time Qed.
-End TM788.
-
-
 Module TM789.
 Definition tm := TM_from_str "1LB---_1RC1LF_0RE0LD_0LB0RD_1LD0RD_0LC1LA".
 Definition tm' := TM_from_str "1RB1LE_0RC0LD_1LD0RD_0LA0RD_0LB1LF_1LA---".
@@ -8013,16 +6273,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FABDCE") 6 1.
 Time Qed.
 End TM789.
-
-
-Module TM790.
-Definition tm := TM_from_str "1LB1RC_0RA0LB_0RD0LA_1LA1RE_1RD0LF_---1LE".
-Definition tm' := TM_from_str "1RB0LF_1LC1RA_1LE1RD_0RB0LC_0RC0LE_---1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CEDBAF") 2 4.
-Time Qed.
-End TM790.
 
 
 Module TM791.
@@ -8105,16 +6355,6 @@ Time Qed.
 End TM798.
 
 
-Module TM799.
-Definition tm := TM_from_str "1LB1RC_0RA0LF_1RD1LB_1RE---_1RA1LB_0LB0RF".
-Definition tm' := TM_from_str "1RB1LE_1RC---_1RD1LE_1LE1RA_0RD0LF_0LE0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEABCF") 34 11.
-Time Qed.
-End TM799.
-
-
 Module TM800.
 Definition tm := TM_from_str "1LB0RF_1LC1LA_1RD---_1LF0RE_1RA1RE_1RA0LD".
 Definition tm' := TM_from_str "1RB---_1LC0RF_1RD0LB_1LE0RC_1LA1LD_1RD1RF".
@@ -8155,16 +6395,6 @@ Time Qed.
 End TM803.
 
 
-Module TM804.
-Definition tm := TM_from_str "1LB0LE_1RC1LA_1LB1RD_0LB0LF_1LD---_0RF0RB".
-Definition tm' := TM_from_str "1RB1LC_1LA1RD_1LA0LF_0LA0LE_0RE0RA_1LD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDFE") 1 18.
-Time Qed.
-End TM804.
-
-
 Module TM805.
 Definition tm := TM_from_str "1LB1RD_1LC0LB_1RA0RE_1RC0RA_1RF1LB_1LC---".
 Definition tm' := TM_from_str "1RB1LD_1LC---_1RE0RA_1LC0LD_1LD1RF_1RC0RE".
@@ -8185,16 +6415,6 @@ Time Qed.
 End TM806.
 
 
-Module TM807.
-Definition tm := TM_from_str "1RB1RE_0RC1RB_1LD0RD_1LA0RE_---0LF_1RB1LD".
-Definition tm' := TM_from_str "1RB1LD_0RC1RB_1LD0RD_1LE0RF_1RB1RF_---0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDFA") 1 1.
-Time Qed.
-End TM807.
-
-
 Module TM808.
 Definition tm := TM_from_str "1RB0LA_0RC0RD_1RD1RF_0RE0LD_1LE1RA_1RE---".
 Definition tm' := TM_from_str "1RB---_1LB1RC_1RD0LC_0RE0RF_1RF1RA_0RB0LF".
@@ -8203,16 +6423,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDEFBA") 1 6.
 Time Qed.
 End TM808.
-
-
-Module TM809.
-Definition tm := TM_from_str "1RB---_1RC1RA_1LD0RB_1RC0LE_1LF1LD_1RB0RD".
-Definition tm' := TM_from_str "1RB0RD_1RC1RF_1LD0RB_1RC0LE_1LA1LD_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM809.
 
 
 Module TM810.
@@ -8233,16 +6443,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DEFBCA") 1165 1152.
 Time Qed.
 End TM811.
-
-
-Module TM812.
-Definition tm := TM_from_str "1RB1LF_1LC0RD_0RB0LC_1RE1RD_1RA---_1RD1LA".
-Definition tm' := TM_from_str "1RB1LD_1RC1RB_1RD---_1RE1LA_1LF0RB_0RE0LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEFBCA") 8 1.
-Time Qed.
-End TM812.
 
 
 Module TM813.
@@ -8335,36 +6535,6 @@ Time Qed.
 End TM821.
 
 
-Module TM822.
-Definition tm := TM_from_str "1LB0RE_1RC---_1LC1LD_1LA1RA_0LC0RF_0RA0LA".
-Definition tm' := TM_from_str "1RB---_1LB1LC_1LD1RD_1LA0RE_0LB0RF_0RD0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 6 1.
-Time Qed.
-End TM822.
-
-
-Module TM823.
-Definition tm := TM_from_str "1RB---_1RC0RB_0LD1RB_1RA0LE_0RA0LF_1RD1LD".
-Definition tm' := TM_from_str "1RB0RA_0LC1RA_1RE0LD_0RE0LF_1RA---_1RC1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 1 5.
-Time Qed.
-End TM823.
-
-
-Module TM824.
-Definition tm := TM_from_str "1LB0RD_0LC0LE_1RD0LB_1RA1LB_0LF1RE_---0RB".
-Definition tm' := TM_from_str "1RB0LD_1RC1LD_1LD0RB_0LA0LE_0LF1RE_---0RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDABEF") 1 7.
-Time Qed.
-End TM824.
-
-
 Module TM825.
 Definition tm := TM_from_str "1RB0RD_0RC0LD_1LD1RA_0LE0RF_1RB0LB_0RB---".
 Definition tm' := TM_from_str "1RB0LB_0RC0LD_1LD1RE_0LA0RF_1RB0RD_0RB---".
@@ -8385,26 +6555,6 @@ Time Qed.
 End TM826.
 
 
-Module TM827.
-Definition tm := TM_from_str "1LB1RA_0LC1RE_0RD1LF_1RE---_0RA0LB_0LE0LD".
-Definition tm' := TM_from_str "1RB---_0RC0LD_1LD1RC_0LE1RB_0RA1LF_0LB0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 6 1.
-Time Qed.
-End TM827.
-
-
-Module TM828.
-Definition tm := TM_from_str "1RB1LA_1RC1RF_1LD0RE_0RB0LD_1RA0LC_---1RE".
-Definition tm' := TM_from_str "1RB1RF_1LC0RD_0RA0LC_1RE0LB_1RA1LE_---1RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 13 1.
-Time Qed.
-End TM828.
-
-
 Module TM829.
 Definition tm := TM_from_str "1RB0RA_1LC0RA_1RB1LD_0LE---_0LF0RF_0LB0RA".
 Definition tm' := TM_from_str "1RB1LC_1LA0RF_0LD---_0LE0RE_0LB0RF_1RB0RF".
@@ -8415,16 +6565,6 @@ Time Qed.
 End TM829.
 
 
-Module TM830.
-Definition tm := TM_from_str "1RB1LC_0LC1RE_---0LD_0RE1LA_1RF0LD_1RB0RE".
-Definition tm' := TM_from_str "1RB0LE_1RC0RA_0LD1RA_---0LE_0RA1LF_1RC1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FCDEAB") 5 1.
-Time Qed.
-End TM830.
-
-
 Module TM831.
 Definition tm := TM_from_str "1RB1LC_0LA1RD_0LD0LC_0RE0RF_1RA---_1RF1RE".
 Definition tm' := TM_from_str "1RB---_1RC1LD_0LB1RE_0LE0LD_0RA0RF_1RF1RA".
@@ -8433,16 +6573,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCDEAF") 6 3.
 Time Qed.
 End TM831.
-
-
-Module TM832.
-Definition tm := TM_from_str "1RB---_1LC0RB_0LE1LD_1RC1RE_1RA1LF_0RA0LF".
-Definition tm' := TM_from_str "1RB1LF_1RC---_1LD0RC_0LA1LE_1RD1RA_0RB0LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEAF") 5 4.
-Time Qed.
-End TM832.
 
 
 Module TM833.
@@ -8535,16 +6665,6 @@ Time Qed.
 End TM841.
 
 
-Module TM842.
-Definition tm := TM_from_str "1LB---_1RC1LB_0LB0RD_1RE1LC_1RC0RF_0RC1RA".
-Definition tm' := TM_from_str "1RB1LA_0LA0RC_1RD1LB_1RB0RE_0RB1RF_1LA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 1 3.
-Time Qed.
-End TM842.
-
-
 Module TM843.
 Definition tm := TM_from_str "1RB---_1LC1RA_1RD1LC_1LF1RE_1RC0RD_1RB0LF".
 Definition tm' := TM_from_str "1RB0LA_1LC1RF_1RD1LC_1LA1RE_1RC0RD_1RB---".
@@ -8563,16 +6683,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
 Time Qed.
 End TM844.
-
-
-Module TM845.
-Definition tm := TM_from_str "1RB---_1LC0RB_0LD1RB_0RA1LE_0LF0LA_1RB0LC".
-Definition tm' := TM_from_str "1RB0LC_1LC0RB_0LD1RB_0RF1LE_0LA0LF_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM845.
 
 
 Module TM846.
@@ -8715,16 +6825,6 @@ Time Qed.
 End TM859.
 
 
-Module TM860.
-Definition tm := TM_from_str "1RB1LE_1RC---_1RD1LD_1LE1RA_0LF0RA_0RA0LE".
-Definition tm' := TM_from_str "1RB---_1RC1LC_1LD1RE_0LF0RE_1RA1LD_0RE0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 15 4.
-Time Qed.
-End TM860.
-
-
 Module TM861.
 Definition tm := TM_from_str "1RB0LD_1RC1RE_1LA0RB_0LA1LC_1RC1RF_1RB---".
 Definition tm' := TM_from_str "1RB---_1RC1RF_1LD0RB_1RB0LE_0LD1LC_1RC1RA".
@@ -8753,16 +6853,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FDECAB") 28 15.
 Time Qed.
 End TM863.
-
-
-Module TM864.
-Definition tm := TM_from_str "1LB1LF_1RC0LE_0RA1RD_0LB1RC_---1LF_0RD1LB".
-Definition tm' := TM_from_str "1RB0LE_0RC1RD_1LA1LF_0LA1RB_---1LF_0RD1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 8 1.
-Time Qed.
-End TM864.
 
 
 Module TM865.
@@ -8803,16 +6893,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DCAEBF") 1 4.
 Time Qed.
 End TM868.
-
-
-Module TM869.
-Definition tm := TM_from_str "1RB0RB_0LC1RB_1RE0LD_0RE1LF_1RA---_1RA1LC".
-Definition tm' := TM_from_str "1RB1LD_1RC0RC_0LD1RC_1RF0LE_0RF1LA_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEFA") 5 1.
-Time Qed.
-End TM869.
 
 
 Module TM870.
@@ -8875,16 +6955,6 @@ Time Qed.
 End TM875.
 
 
-Module TM876.
-Definition tm := TM_from_str "1RB1LE_1RC0RF_1RD0RC_0LE0LA_1LF0LA_---1RB".
-Definition tm' := TM_from_str "1RB0RA_0LC0LD_1LF0LD_1RE1LC_1RA0RF_---1RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEABCF") 1 4.
-Time Qed.
-End TM876.
-
-
 Module TM877.
 Definition tm := TM_from_str "1RB1RB_1RC1LB_1LD1RE_1LA0LD_1RF0RC_1RB---".
 Definition tm' := TM_from_str "1RB---_1RC1LB_1LD1RF_1LE0LD_1RB1RB_1RA0RC".
@@ -8905,16 +6975,6 @@ Time Qed.
 End TM878.
 
 
-Module TM879.
-Definition tm := TM_from_str "1LB1LF_0RC1LA_1RA0RD_0LC0RE_---1RC_0LB0LA".
-Definition tm' := TM_from_str "1RB0RD_1LC1LF_0RA1LB_0LA0RE_---1RA_0LC0LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCADEF") 5 1.
-Time Qed.
-End TM879.
-
-
 Module TM880.
 Definition tm := TM_from_str "1RB---_1RC1LE_1LD0RF_1RB1LD_1RF0LD_0LA0RE".
 Definition tm' := TM_from_str "1RB1LA_1RC1LD_1LA0RE_1RE0LA_0LF0RD_1RB---".
@@ -8923,16 +6983,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCADE") 1 1.
 Time Qed.
 End TM880.
-
-
-Module TM881.
-Definition tm := TM_from_str "1LB---_1LC0LB_0RC0RD_1RF1RE_0LB1RC_1LF1LA".
-Definition tm' := TM_from_str "1RB1RF_1LB1LC_1LD---_1LE0LD_0RE0RA_0LD1RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEAFB") 11 1.
-Time Qed.
-End TM881.
 
 
 Module TM882.
@@ -8963,26 +7013,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
 Time Qed.
 End TM884.
-
-
-Module TM885.
-Definition tm := TM_from_str "1RB---_1LC1RB_0RB0LD_1LE1RC_1RB0LF_0LC1LA".
-Definition tm' := TM_from_str "1RB0LE_1LC1RB_0RB0LD_1LA1RC_0LC1LF_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDAE") 1 1.
-Time Qed.
-End TM885.
-
-
-Module TM886.
-Definition tm := TM_from_str "1LB1LE_0RC0LD_1LD1RC_0LA1RB_0LB0LF_1RC---".
-Definition tm' := TM_from_str "1RB---_1LC1RB_0LE1RD_0RB0LC_1LD1LF_0LD0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EDBCFA") 3 1.
-Time Qed.
-End TM886.
 
 
 Module TM887.
@@ -9043,26 +7073,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DBCEFA") 3 2.
 Time Qed.
 End TM892.
-
-
-Module TM893.
-Definition tm := TM_from_str "1LB---_0LC0LB_1RC0RD_1LB1RE_0LB0RF_1RA1RD".
-Definition tm' := TM_from_str "1RB1RE_1LC---_0LD0LC_1RD0RE_1LC1RF_0LC0RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEFA") 39 45.
-Time Qed.
-End TM893.
-
-
-Module TM894.
-Definition tm := TM_from_str "1RB0RA_0LB0LC_1LD1LE_1RA1RD_0RA1LF_---0LC".
-Definition tm' := TM_from_str "1RB1RA_1RC0RB_0LC0LD_1LA1LE_0RB1LF_---0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 1 8.
-Time Qed.
-End TM894.
 
 
 Module TM895.
@@ -9135,16 +7145,6 @@ Time Qed.
 End TM901.
 
 
-Module TM902.
-Definition tm := TM_from_str "1RB1RF_1RC---_1LD1LC_1RA1LE_0RF0LE_0RD1RA".
-Definition tm' := TM_from_str "1RB---_1LC1LB_1RF1LD_0RE0LD_0RC1RF_1RA1RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 7 2.
-Time Qed.
-End TM902.
-
-
 Module TM903.
 Definition tm := TM_from_str "1RB0LE_1RC0RC_1LD1RC_1LF1LA_1RB1LE_---0LC".
 Definition tm' := TM_from_str "1RB1LA_1RC0RC_1LD1RC_1LF1LE_1RB0LA_---0LC".
@@ -9153,16 +7153,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
 Time Qed.
 End TM903.
-
-
-Module TM904.
-Definition tm := TM_from_str "1RB0RC_1LC1RB_---0LD_0RA0LE_1RF1LF_1RA1LD".
-Definition tm' := TM_from_str "1RB1LE_1RC0RD_1LD1RC_---0LE_0RB0LF_1RA1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEFA") 6 2.
-Time Qed.
-End TM904.
 
 
 Module TM905.
@@ -9195,16 +7185,6 @@ Time Qed.
 End TM907.
 
 
-Module TM908.
-Definition tm := TM_from_str "1RB0LC_1LA1RB_1RA0LD_1RE1LD_---0RF_1RB0RB".
-Definition tm' := TM_from_str "1RB0RB_1LC1RB_1RB0LD_1RC0LE_1RF1LE_---0RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CBDEFA") 1 1.
-Time Qed.
-End TM908.
-
-
 Module TM909.
 Definition tm := TM_from_str "1LB1RA_1LC0LB_0RC1RD_0RE0LD_1RA0RF_1RE---".
 Definition tm' := TM_from_str "1RB0RF_1LC1RB_1LD0LC_0RD1RE_0RA0LE_1RA---".
@@ -9213,16 +7193,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCDEAF") 8 1.
 Time Qed.
 End TM909.
-
-
-Module TM910.
-Definition tm := TM_from_str "1RB1LD_1RC0RC_1LD0RB_0LF1LE_1RE0LA_1RB---".
-Definition tm' := TM_from_str "1RB---_1RC0RC_1LD0RB_0LA1LE_1RE0LF_1RB1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM910.
 
 
 Module TM911.
@@ -9235,16 +7205,6 @@ Time Qed.
 End TM911.
 
 
-Module TM912.
-Definition tm := TM_from_str "1LB1RA_1RA0LC_1RB0LD_1RE1LD_1LF0RF_---0RA".
-Definition tm' := TM_from_str "1RB0LD_1RC0LA_1LB1RC_1RE1LD_1LF0RF_---0RC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CBADEF") 3 2.
-Time Qed.
-End TM912.
-
-
 Module TM913.
 Definition tm := TM_from_str "1RB---_1LC0RF_0RE0LD_1LE1LA_1RB0LF_0LC0RF".
 Definition tm' := TM_from_str "1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RE_1RB---".
@@ -9255,16 +7215,6 @@ Time Qed.
 End TM913.
 
 
-Module TM914.
-Definition tm := TM_from_str "1RB0LC_1LC1RE_---1LD_0RB0LF_1LA0RE_1RB0LF".
-Definition tm' := TM_from_str "1RB0LA_1LC1RE_---1LD_0RB0LA_1LF0RE_1RB0LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM914.
-
-
 Module TM915.
 Definition tm := TM_from_str "1RB1LE_0RC0LD_1LD0LF_0LA0RD_0LB1LC_1RC---".
 Definition tm' := TM_from_str "1RB---_1LC0LA_0LD0RC_1RE1LF_0RB0LC_0LE1LB".
@@ -9273,16 +7223,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DEBCFA") 1 6.
 Time Qed.
 End TM915.
-
-
-Module TM916.
-Definition tm := TM_from_str "1LB0LC_1LC0LF_1RD1LA_0RE0RD_1LE0LC_---0RB".
-Definition tm' := TM_from_str "1RB1LD_0RC0RB_1LC0LA_1LE0LA_1LA0LF_---0RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEABCF") 42 98.
-Time Qed.
-End TM916.
 
 
 Module TM917.
@@ -9305,16 +7245,6 @@ Time Qed.
 End TM918.
 
 
-Module TM919.
-Definition tm := TM_from_str "1RB---_1RC1LB_0LB0RD_1RE1LC_1RC0RF_0RC1RA".
-Definition tm' := TM_from_str "1RB1LC_1RC0RE_0LD0RA_1RC1LD_0RC1RF_1RD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDCABE") 2 2.
-Time Qed.
-End TM919.
-
-
 Module TM920.
 Definition tm := TM_from_str "1RB0LA_0RC0RA_1LD1RE_1LA0RA_---1RF_1RB0RD".
 Definition tm' := TM_from_str "1RB0RD_0RC0RE_1LD1RF_1LE0RE_1RB0LE_---1RA".
@@ -9335,16 +7265,6 @@ Time Qed.
 End TM921.
 
 
-Module TM922.
-Definition tm := TM_from_str "1RB0LC_1LA0RE_1LD1LA_1RE0RA_1RB1RF_1RE---".
-Definition tm' := TM_from_str "1RB1RF_1LC0RA_1RB0LD_1LE1LC_1RA0RC_1RA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CBDEAF") 1 1.
-Time Qed.
-End TM922.
-
-
 Module TM923.
 Definition tm := TM_from_str "1LB---_1RC1RB_1LD1LC_0RE0LD_1RB0RF_1RA1RE".
 Definition tm' := TM_from_str "1RB1RA_1LC1LB_0RD0LC_1RA0RE_1RF1RD_1LA---".
@@ -9353,16 +7273,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FABCDE") 757 750.
 Time Qed.
 End TM923.
-
-
-Module TM924.
-Definition tm := TM_from_str "1LB---_1RC1RD_1LE0RD_0LC0RF_0LA1LA_1LC0RD".
-Definition tm' := TM_from_str "1RB1RE_1LC0RE_0LD1LD_1LA---_0LB0RF_1LB0RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABECF") 4 1.
-Time Qed.
-End TM924.
 
 
 Module TM925.
@@ -9395,16 +7305,6 @@ Time Qed.
 End TM927.
 
 
-Module TM928.
-Definition tm := TM_from_str "1RB0RE_0LC1LD_1RA1LB_0RA1LB_---1RF_0LC1RA".
-Definition tm' := TM_from_str "1RB1LC_1RC0RE_0LA1LD_0RB1LC_---1RF_0LA1RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCADEF") 2 9.
-Time Qed.
-End TM928.
-
-
 Module TM929.
 Definition tm := TM_from_str "1LB0RC_1RC1LE_1RD0LA_0LB0RF_1LA---_0RD0RC".
 Definition tm' := TM_from_str "1RB0LE_0LC0RF_1RA1LD_1LE---_1LC0RA_0RB0RA".
@@ -9425,16 +7325,6 @@ Time Qed.
 End TM930.
 
 
-Module TM931.
-Definition tm := TM_from_str "1LB---_0LC0RD_1RB1LC_1RE1LB_1LB0RF_0RB0RA".
-Definition tm' := TM_from_str "1RB1LC_1LC0RE_0LD0RA_1RC1LD_0RC0RF_1LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FCDABE") 1 4.
-Time Qed.
-End TM931.
-
-
 Module TM932.
 Definition tm := TM_from_str "1LB1RF_1RC0LA_0RD0LD_1RA0RE_1RB0RA_0LB---".
 Definition tm' := TM_from_str "1RB0RE_1RC0LE_0RD0LD_1RE0RA_1LB1RF_0LB---".
@@ -9443,16 +7333,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EBCDAF") 5 1.
 Time Qed.
 End TM932.
-
-
-Module TM933.
-Definition tm := TM_from_str "1LB0RF_1LC0RE_0LD1LE_1RA0RE_0LC0RA_---1RE".
-Definition tm' := TM_from_str "1RB0RD_1LC0RF_1LE0RD_0LE0RB_0LA1LD_---1RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCEADF") 1 5.
-Time Qed.
-End TM933.
 
 
 Module TM934.
@@ -9465,16 +7345,6 @@ Time Qed.
 End TM934.
 
 
-Module TM935.
-Definition tm := TM_from_str "1LB1RE_1RC1LA_1LD0RC_0LA0RD_1RF0RE_---0LD".
-Definition tm' := TM_from_str "1RB1LD_1LC0RB_0LD0RC_1LA1RE_1RF0RE_---0LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 1 6.
-Time Qed.
-End TM935.
-
-
 Module TM936.
 Definition tm := TM_from_str "1RB---_0RC0LC_1LD0RF_1LE1LA_0LF1LC_1RB0LD".
 Definition tm' := TM_from_str "1RB0LD_0RC0LC_1LD0RA_1LE1LF_0LA1LC_1RB---".
@@ -9485,16 +7355,6 @@ Time Qed.
 End TM936.
 
 
-Module TM937.
-Definition tm := TM_from_str "1RB1LE_0RC0LD_1LD1RC_0LA1RB_0LB1LF_1RB---".
-Definition tm' := TM_from_str "1RB---_0RC0LD_1LD1RC_0LE1RB_1RB1LF_0LB1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDFA") 1 1.
-Time Qed.
-End TM937.
-
-
 Module TM938.
 Definition tm := TM_from_str "1RB---_0LC1RE_0LD1LC_1RA0LF_1RF1RD_1RB0RE".
 Definition tm' := TM_from_str "1RB0RF_0LC1RF_0LD1LC_1RE0LA_1RB---_1RA1RD".
@@ -9503,16 +7363,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EBCDFA") 1 1.
 Time Qed.
 End TM938.
-
-
-Module TM939.
-Definition tm := TM_from_str "1RB0LD_1RC1RF_1RD---_1LA1LE_1LD1LD_0RA0RF".
-Definition tm' := TM_from_str "1RB1RF_1RC---_1LD1LE_1RA0LC_1LC1LC_0RD0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 7 6.
-Time Qed.
-End TM939.
 
 
 Module TM940.
@@ -9543,16 +7393,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EFABCD") 4 1.
 Time Qed.
 End TM942.
-
-
-Module TM943.
-Definition tm := TM_from_str "1RB0LE_1RC0RD_0LD1RA_---0LE_0RA1LF_1RC1LD".
-Definition tm' := TM_from_str "1RB1LC_0LC1RE_---0LD_0RE1LA_1RF0LD_1RB0RC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EFBCDA") 1 5.
-Time Qed.
-End TM943.
 
 
 Module TM944.
@@ -9605,16 +7445,6 @@ Time Qed.
 End TM948.
 
 
-Module TM949.
-Definition tm := TM_from_str "1LB1RA_0RA0LC_1LD1RB_0RC0LE_0LB0LF_1RB---".
-Definition tm' := TM_from_str "1RB---_0RC0LD_1LB1RC_1LE1RB_0RD0LF_0LB0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CBDEFA") 9 4.
-Time Qed.
-End TM949.
-
-
 Module TM950.
 Definition tm := TM_from_str "1LB1RE_0RC1LF_0LA1RD_0RE0LB_1RB---_0LD0LC".
 Definition tm' := TM_from_str "1RB---_0RC1LE_0LD1RF_1LB1RA_0LF0LC_0RA0LB".
@@ -9645,16 +7475,6 @@ Time Qed.
 End TM952.
 
 
-Module TM953.
-Definition tm := TM_from_str "1RB0RA_0LB0LC_1RD1LE_1RA0RF_1LF0LC_---1RD".
-Definition tm' := TM_from_str "1RB1LE_1RC0RF_1RD0RC_0LD0LA_1LF0LA_---1RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDABEF") 4 1.
-Time Qed.
-End TM953.
-
-
 Module TM954.
 Definition tm := TM_from_str "1LB0RE_1RC0RD_1LD1RB_1RA0LE_1LC0RF_0LA---".
 Definition tm' := TM_from_str "1RB0LD_1LC0RD_1RE0RA_1LE0RF_1LA1RC_0LB---".
@@ -9683,36 +7503,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CFAEBD") 2 7.
 Time Qed.
 End TM956.
-
-
-Module TM957.
-Definition tm := TM_from_str "1RB1LC_1RC1RB_1RD1LF_1LE0RB_0RD0LE_---1LA".
-Definition tm' := TM_from_str "1RB1LE_1LC0RD_0RB0LC_1RA1RD_---1LF_1RD1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDABCE") 1 8.
-Time Qed.
-End TM957.
-
-
-Module TM958.
-Definition tm := TM_from_str "1RB---_1RC1LC_1LC1RD_1RA1LE_0LF0RD_0RD0LE".
-Definition tm' := TM_from_str "1RB1LE_1RC---_1RD1LD_1LD1RA_0LF0RA_0RA0LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 4 15.
-Time Qed.
-End TM958.
-
-
-Module TM959.
-Definition tm := TM_from_str "1LB0RF_1RC1LA_1RE1LD_0LB0LB_0LC0RE_---1RA".
-Definition tm' := TM_from_str "1RB1LC_0LA0RB_0LD0LD_1RA1LE_1LD0RF_---1RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EDACBF") 4 4.
-Time Qed.
-End TM959.
 
 
 Module TM960.
@@ -9765,16 +7555,6 @@ Time Qed.
 End TM964.
 
 
-Module TM965.
-Definition tm := TM_from_str "1LB0LF_1RC0RE_1RD1LC_1LC0RB_1LA1RE_---0LC".
-Definition tm' := TM_from_str "1RB1LA_1LA0RC_1RA0RD_1LE1RD_1LC0LF_---0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "ECABDF") 3 2.
-Time Qed.
-End TM965.
-
-
 Module TM966.
 Definition tm := TM_from_str "1LB1RC_1LC0RE_0LD0RD_1LE0LA_1RB1LF_0RB---".
 Definition tm' := TM_from_str "1RB1LF_1LC0RA_0LD0RD_1LA0LE_1LB1RC_0RB---".
@@ -9803,16 +7583,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCADE") 1 1.
 Time Qed.
 End TM968.
-
-
-Module TM969.
-Definition tm := TM_from_str "1LB1RC_1RC1LA_0LB0RD_0RE0LD_0LB0RF_---0RC".
-Definition tm' := TM_from_str "1RB1LC_0LA0RD_1LA1RB_0RE0LD_0LA0RF_---0RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 2 13.
-Time Qed.
-End TM969.
 
 
 Module TM970.
@@ -9895,16 +7665,6 @@ Time Qed.
 End TM977.
 
 
-Module TM978.
-Definition tm := TM_from_str "1RB1LE_0RC0LD_1RD0LE_1LB1RF_0RB0LC_1RA---".
-Definition tm' := TM_from_str "1RB---_1RC1LF_0RD0LE_1RE0LF_1LC1RA_0RC0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEFA") 9 12.
-Time Qed.
-End TM978.
-
-
 Module TM979.
 Definition tm := TM_from_str "1RB0LA_0RC1LE_0RD1RE_1LA1RF_---1LD_1RB1RD".
 Definition tm' := TM_from_str "1RB1RD_0RC1LF_0RD1RF_1LE1RA_1RB0LE_---1LD".
@@ -9953,16 +7713,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DBCAEF") 1 5.
 Time Qed.
 End TM983.
-
-
-Module TM984.
-Definition tm := TM_from_str "1LB1LE_0RC0RF_1RD1RB_1LE---_0LB1LA_0LE1RC".
-Definition tm' := TM_from_str "1RB1RE_1LC---_0LE1LD_1LE1LC_0RA0RF_0LC1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEABCF") 22 1.
-Time Qed.
-End TM984.
 
 
 Module TM985.
@@ -10055,16 +7805,6 @@ Time Qed.
 End TM993.
 
 
-Module TM994.
-Definition tm := TM_from_str "1LB0RE_1RC0LE_0LA0RD_1RA1LC_0RC0RF_0LD---".
-Definition tm' := TM_from_str "1RB0LD_0LC0RE_1LA0RD_0RB0RF_1RC1LB_0LE---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABEDF") 1 6.
-Time Qed.
-End TM994.
-
-
 Module TM995.
 Definition tm := TM_from_str "1RB0RB_1RC0LA_1LD1RA_1RB1LE_0LF1LD_---0LB".
 Definition tm' := TM_from_str "1RB1LD_1RC0LE_1LA1RE_0LF1LA_1RB0RB_---0LB".
@@ -10095,16 +7835,6 @@ Time Qed.
 End TM997.
 
 
-Module TM998.
-Definition tm := TM_from_str "1RB---_1LC1LB_1RF1LD_0RE0LD_0RC1RE_1RA1RF".
-Definition tm' := TM_from_str "1RB1RA_1RC---_1LD1LC_1RA1LE_0RF0LE_0RD1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEFA") 2 7.
-Time Qed.
-End TM998.
-
-
 Module TM999.
 Definition tm := TM_from_str "1LB1LF_0RC0LA_0LD1RD_0RE---_1RA1RF_1RE0RB".
 Definition tm' := TM_from_str "1RB0RD_1RC1RA_1LD1LA_0RE0LC_0LF1RF_0RB---".
@@ -10115,16 +7845,6 @@ Time Qed.
 End TM999.
 
 
-Module TM1000.
-Definition tm := TM_from_str "1LB---_1RC1LB_0LB0RD_1RE1LC_0LD0RF_0RC1RA".
-Definition tm' := TM_from_str "1RB1LC_0LA0RE_0LD0RA_1RC1LD_0RC1RF_1LD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDCABE") 7 6.
-Time Qed.
-End TM1000.
-
-
 Module TM1001.
 Definition tm := TM_from_str "1RB---_0LC0LB_1RC0RD_1RE0LA_1LB1RF_1RD0RD".
 Definition tm' := TM_from_str "1RB0LE_1LC1RF_0LD0LC_1RD0RA_1RC---_1RA0RA".
@@ -10133,16 +7853,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "ECDABF") 4 1.
 Time Qed.
 End TM1001.
-
-
-Module TM1002.
-Definition tm := TM_from_str "1LB1RC_0RA0LB_0LC0RD_1LA1RE_1RD0LF_---1LE".
-Definition tm' := TM_from_str "1RB0LF_1LC1RA_1LE1RD_0LD0RB_0RC0LE_---1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CEDBAF") 8 2.
-Time Qed.
-End TM1002.
 
 
 Module TM1003.
@@ -10175,26 +7885,6 @@ Time Qed.
 End TM1005.
 
 
-Module TM1006.
-Definition tm := TM_from_str "1LB1RD_0LC0LB_1RC0RA_0LB0RE_1RF1RA_1LB---".
-Definition tm' := TM_from_str "1RB1RE_1LC---_0LD0LC_1RD0RE_1LC1RF_0LC0RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "ECDFAB") 39 45.
-Time Qed.
-End TM1006.
-
-
-Module TM1007.
-Definition tm := TM_from_str "1RB---_0LC0RB_1LF1LD_1LE0LE_1LC1RE_1RB0LA".
-Definition tm' := TM_from_str "1RB0LF_0LC0RB_1LA1LD_1LE0LE_1LC1RE_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM1007.
-
-
 Module TM1008.
 Definition tm := TM_from_str "1LB1RD_0LC1LE_1RD1LC_1RA0RE_0RF1LB_---0RE".
 Definition tm' := TM_from_str "1RB0RD_1LC1RA_0LF1LD_0RE1LC_---0RD_1RA1LF".
@@ -10213,36 +7903,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DBCEAF") 1 1.
 Time Qed.
 End TM1009.
-
-
-Module TM1010.
-Definition tm := TM_from_str "1RB1RE_1RC0RC_1RD---_0LD0LE_1RA0LF_0RA1LE".
-Definition tm' := TM_from_str "1RB0RB_1RC---_0LC0LD_1RF0LE_0RF1LD_1RA1RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 1 7.
-Time Qed.
-End TM1010.
-
-
-Module TM1011.
-Definition tm := TM_from_str "1RB1RD_1LC1LB_0RD0LC_1RE1RA_0RF1LA_1RB---".
-Definition tm' := TM_from_str "1RB---_1LC1LB_0RD0LC_1RE1RF_0RA1LF_1RB1RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM1011.
-
-
-Module TM1012.
-Definition tm := TM_from_str "1LB1LA_0RC---_1RD1RC_1RE1LA_1LF1RF_0RB0LF".
-Definition tm' := TM_from_str "1RB1LF_1LC1RC_0RD0LC_0RE---_1RA1RE_1LD1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDEABC") 1 4.
-Time Qed.
-End TM1012.
 
 
 Module TM1013.
@@ -10345,16 +8005,6 @@ Time Qed.
 End TM1022.
 
 
-Module TM1023.
-Definition tm := TM_from_str "1LB0RF_1RC1RB_0LD0RC_1LE0LA_1RF1LA_---1LD".
-Definition tm' := TM_from_str "1RB1RA_0LC0RB_1LE0LD_1LA0RF_1RF1LD_---1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 1 4.
-Time Qed.
-End TM1023.
-
-
 Module TM1024.
 Definition tm := TM_from_str "1LB0LB_1RC0LA_1RD0LD_0RF0RE_1RB---_1RA0RF".
 Definition tm' := TM_from_str "1RB---_1RC0LF_1RD0LD_0RE0RA_1RF0RE_1LB0LB".
@@ -10385,36 +8035,6 @@ Time Qed.
 End TM1026.
 
 
-Module TM1027.
-Definition tm := TM_from_str "1RB1LC_1LC1RF_0RE0LD_0LC0RE_1RA---_1RE1LC".
-Definition tm' := TM_from_str "1RB---_1RC1LD_1LD1RF_0RA0LE_0LD0RA_1RA1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEAF") 2 7.
-Time Qed.
-End TM1027.
-
-
-Module TM1028.
-Definition tm := TM_from_str "1RB---_1RC1LD_1LD1RF_0RA0LE_0LD0RE_1RA1LD".
-Definition tm' := TM_from_str "1RB1LC_1LC1RF_0RE0LD_0LC0RD_1RA---_1RE1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 9 2.
-Time Qed.
-End TM1028.
-
-
-Module TM1029.
-Definition tm := TM_from_str "1LB0RF_1LC---_1RD0LC_1RF1RE_---0RA_1LD1RC".
-Definition tm' := TM_from_str "1RB0LA_1RC1RD_1LB1RA_---0RE_1LF0RC_1LA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EFABDC") 4 4.
-Time Qed.
-End TM1029.
-
-
 Module TM1030.
 Definition tm := TM_from_str "1RB1RB_1LC---_1LD1RC_1RF1LE_1LB0LD_0LA0RF".
 Definition tm' := TM_from_str "1RB1LF_0LC0RB_1RD1RD_1LE---_1LA1RE_1LD0LA".
@@ -10423,16 +8043,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDEAFB") 1 3.
 Time Qed.
 End TM1030.
-
-
-Module TM1031.
-Definition tm := TM_from_str "1RB0LD_1RC1RE_1LA0RB_1LE1LE_0LC0LF_0LA---".
-Definition tm' := TM_from_str "1RB1RE_1LC0RA_1RA0LD_1LE1LE_0LB0LF_0LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 5 4.
-Time Qed.
-End TM1031.
 
 
 Module TM1032.
@@ -10465,16 +8075,6 @@ Time Qed.
 End TM1034.
 
 
-Module TM1035.
-Definition tm := TM_from_str "1LB0RF_1RC1RB_0LD0RC_1LE---_0LA1LA_1RD0LF".
-Definition tm' := TM_from_str "1RB0LA_1LC---_0LD1LD_1LE0RA_1RF1RE_0LB0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEFBCA") 4 1.
-Time Qed.
-End TM1035.
-
-
 Module TM1036.
 Definition tm := TM_from_str "1RB1LC_1LC0RE_0LF0LD_1LA1LE_1RB1LA_---0LA".
 Definition tm' := TM_from_str "1RB1LE_1LC0RA_0LF0LD_1LE1LA_1RB1LC_---0LE".
@@ -10493,16 +8093,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDAEFB") 10 1.
 Time Qed.
 End TM1037.
-
-
-Module TM1038.
-Definition tm := TM_from_str "1LB0RA_0RC0LC_0LE0LD_1RE---_0RF0LA_1LE1RF".
-Definition tm' := TM_from_str "1RB---_0RC0LD_1LB1RC_1LE0RD_0RF0LF_0LB0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEFABC") 4 1.
-Time Qed.
-End TM1038.
 
 
 Module TM1039.
@@ -10685,16 +8275,6 @@ Time Qed.
 End TM1056.
 
 
-Module TM1057.
-Definition tm := TM_from_str "1LB1RC_1RC0LE_0RA1RD_0LB1RC_---1LF_0RA1LB".
-Definition tm' := TM_from_str "1RB0LE_0RC1RD_1LA1RB_0LA1RB_---1LF_0RC1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 8 1.
-Time Qed.
-End TM1057.
-
-
 Module TM1058.
 Definition tm := TM_from_str "1RB0LE_1LC1RD_0LC1LA_0RD0RB_1RB0LF_---0LA".
 Definition tm' := TM_from_str "1RB0LF_1LC1RE_0LC1LD_1RB0LA_0RE0RB_---0LD".
@@ -10745,16 +8325,6 @@ Time Qed.
 End TM1062.
 
 
-Module TM1063.
-Definition tm := TM_from_str "1LB0RC_1RA1LD_0LA0RE_1LA1RF_0RF0LA_---0RC".
-Definition tm' := TM_from_str "1RB1LC_1LA0RD_1LB1RF_0LB0RE_0RF0LB_---0RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BADCEF") 4 1.
-Time Qed.
-End TM1063.
-
-
 Module TM1064.
 Definition tm := TM_from_str "1RB1LC_1LA0RE_1LD0LF_0LB0LC_1RB1LE_---1LD".
 Definition tm' := TM_from_str "1RB1LA_1LC0RA_1RB1LD_1LE0LF_0LB0LD_---1LE".
@@ -10765,16 +8335,6 @@ Time Qed.
 End TM1064.
 
 
-Module TM1065.
-Definition tm := TM_from_str "1LB1RA_1RA0LC_1RD1LC_1LA1RE_1RF0RA_---0RD".
-Definition tm' := TM_from_str "1RB1LA_1LC1RE_1LD1RC_1RC0LA_1RF0RC_---0RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDABEF") 2 3.
-Time Qed.
-End TM1065.
-
-
 Module TM1066.
 Definition tm := TM_from_str "1RB1LA_0LC0RE_---1LD_1LA0LF_1RB1RE_1LD0LB".
 Definition tm' := TM_from_str "1RB1RA_0LC0RA_---1LD_1LE0LF_1RB1LE_1LD0LB".
@@ -10783,26 +8343,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
 Time Qed.
 End TM1066.
-
-
-Module TM1067.
-Definition tm := TM_from_str "1RB---_1RC1LB_0LB0RD_1RE1LC_0LD0RF_0RC1RA".
-Definition tm' := TM_from_str "1RB1LA_0LA0RC_1RD1LB_0LC0RE_0RB1RF_1RA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 7 7.
-Time Qed.
-End TM1067.
-
-
-Module TM1068.
-Definition tm := TM_from_str "1RB1RA_1RC1LB_1RD1LA_1LE0RF_0RC0LE_1RB---".
-Definition tm' := TM_from_str "1RB---_1RC1LB_1RD1LF_1LE0RA_0RC0LE_1RB1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM1068.
 
 
 Module TM1069.
@@ -10823,16 +8363,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDEFAB") 5 1.
 Time Qed.
 End TM1070.
-
-
-Module TM1071.
-Definition tm := TM_from_str "1LB1RC_0RC0RB_---0LD_1RE1LF_1LA0RE_1LD1RB".
-Definition tm' := TM_from_str "1RB1LE_1LC0RB_1LF1RD_---0LA_1LA1RF_0RD0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CFDABE") 4 1.
-Time Qed.
-End TM1071.
 
 
 Module TM1072.
@@ -10965,16 +8495,6 @@ Time Qed.
 End TM1084.
 
 
-Module TM1085.
-Definition tm := TM_from_str "1RB0LD_1RC0RC_1LA1RC_0RB0LE_1RA1LF_---1LD".
-Definition tm' := TM_from_str "1RB0RB_1LC1RB_1RA0LD_0RA0LE_1RC1LF_---1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 2 6.
-Time Qed.
-End TM1085.
-
-
 Module TM1086.
 Definition tm := TM_from_str "1RB1RF_1LC0RE_1LD0LC_1RB0LE_1RA0LB_0LE---".
 Definition tm' := TM_from_str "1RB0LD_1LC0RD_1LA0LC_1RE0LB_1RB1RF_0LD---".
@@ -11035,16 +8555,6 @@ Time Qed.
 End TM1091.
 
 
-Module TM1092.
-Definition tm := TM_from_str "1RB---_1RC0LE_1LD0RE_0RC0LD_1RF1LE_1RA1RF".
-Definition tm' := TM_from_str "1RB0LD_1LC0RD_0RB0LC_1RE1LD_1RF1RE_1RA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 9 8.
-Time Qed.
-End TM1092.
-
-
 Module TM1093.
 Definition tm := TM_from_str "1RB---_1LC1RF_1RD0LD_0RB1LE_0LC0RD_0RE0RA".
 Definition tm' := TM_from_str "1RB0LB_0RC1LD_1LA1RE_0LA0RB_0RD0RF_1RC---".
@@ -11053,26 +8563,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FCABDE") 220 164.
 Time Qed.
 End TM1093.
-
-
-Module TM1094.
-Definition tm := TM_from_str "1LB1LA_1RC1LF_0LD0RC_1LE1RD_0LA1LA_0RD---".
-Definition tm' := TM_from_str "1RB1LF_0LC0RB_1LD1RC_0LE1LE_1LA1LE_0RC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 4 3.
-Time Qed.
-End TM1094.
-
-
-Module TM1095.
-Definition tm := TM_from_str "1LB0RC_1RA1LD_0LA0RE_1LA1RA_0RF0LA_---0RC".
-Definition tm' := TM_from_str "1RB1LC_1LA0RD_1LB1RB_0LB0RE_0RF0LB_---0RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BADCEF") 4 1.
-Time Qed.
-End TM1095.
 
 
 Module TM1096.
@@ -11095,16 +8585,6 @@ Time Qed.
 End TM1097.
 
 
-Module TM1098.
-Definition tm := TM_from_str "1RB1RF_1RC---_1LD1LE_1RA0LC_1LC0RC_0RD0RF".
-Definition tm' := TM_from_str "1RB0LD_1RC1RF_1RD---_1LA1LE_1LD0RD_0RA0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 4 7.
-Time Qed.
-End TM1098.
-
-
 Module TM1099.
 Definition tm := TM_from_str "1LB0RC_0LC0LE_0RD0LF_1RE0LB_1LC1RF_0LA---".
 Definition tm' := TM_from_str "1RB0LF_1LC1RD_0RA0LD_0LE---_1LF0RC_0LC0LB".
@@ -11113,16 +8593,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EFCABD") 86 54.
 Time Qed.
 End TM1099.
-
-
-Module TM1100.
-Definition tm := TM_from_str "1LB0LE_1RC---_0LD1LD_1RB0RE_0RF0LC_1LA1RF".
-Definition tm' := TM_from_str "1RB0RD_1RC---_0LA1LA_0RE0LC_1LF1RE_1LB0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCADE") 7 1.
-Time Qed.
-End TM1100.
 
 
 Module TM1101.
@@ -11173,16 +8643,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DBCAEF") 1 1.
 Time Qed.
 End TM1105.
-
-
-Module TM1106.
-Definition tm := TM_from_str "1RB0RF_0RC0LD_1LD1RA_0LE1LC_1RB0LB_0RB---".
-Definition tm' := TM_from_str "1RB0LB_0RC0LD_1LD1RE_0LA1LC_1RB0RF_0RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
-Time Qed.
-End TM1106.
 
 
 Module TM1107.
@@ -11265,16 +8725,6 @@ Time Qed.
 End TM1114.
 
 
-Module TM1115.
-Definition tm := TM_from_str "1LB0LD_1RC1RF_0LA1RB_0RA0LE_---1LA_1LB0RB".
-Definition tm' := TM_from_str "1RB1RF_0LC1RA_1LA0LD_0RC0LE_---1LC_1LA0RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 1 5.
-Time Qed.
-End TM1115.
-
-
 Module TM1116.
 Definition tm := TM_from_str "1RB0LD_1RC1LB_1LA1RE_0RC0LD_1RF0RC_1RB---".
 Definition tm' := TM_from_str "1RB---_1RC1LB_1LD1RF_1RB0LE_0RC0LE_1RA0RC".
@@ -11325,16 +8775,6 @@ Time Qed.
 End TM1120.
 
 
-Module TM1121.
-Definition tm := TM_from_str "1LB0RE_1LC0RD_0LD1LF_1RA0RA_---1RF_0LC0RA".
-Definition tm' := TM_from_str "1RB0RB_1LC0RE_1LD0RA_0LA1LF_---1RF_0LD0RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 1 5.
-Time Qed.
-End TM1121.
-
-
 Module TM1122.
 Definition tm := TM_from_str "1RB---_1RC0RA_0LD1LF_1LF1LE_1RF1LE_1RB0LC".
 Definition tm' := TM_from_str "1RB0LC_1RC0RF_0LD1LA_1LA1LE_1RA1LE_1RB---".
@@ -11373,16 +8813,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
 Time Qed.
 End TM1125.
-
-
-Module TM1126.
-Definition tm := TM_from_str "1LB---_1LC1RB_0RB0LD_1LE1RC_1RC0LF_0LC1LA".
-Definition tm' := TM_from_str "1RB0LE_0RC0LD_1LB1RC_1LA1RB_0LB1LF_1LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FCBDAE") 9 4.
-Time Qed.
-End TM1126.
 
 
 Module TM1127.
@@ -11485,36 +8915,6 @@ Time Qed.
 End TM1136.
 
 
-Module TM1137.
-Definition tm := TM_from_str "1LB1RA_0RA0LC_1LD1RB_1RA0LE_0LB0LF_1RD---".
-Definition tm' := TM_from_str "1RB0LE_1LC1RB_0RB0LD_1LA1RC_0LC0LF_1RA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 3 1.
-Time Qed.
-End TM1137.
-
-
-Module TM1138.
-Definition tm := TM_from_str "1RB0LF_0LC1RD_0RD1LD_1RB1RE_0RA0LA_---1LC".
-Definition tm' := TM_from_str "1RB1RD_0LC1RA_0RA1LA_0RE0LE_1RB0LF_---1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCADF") 1 1.
-Time Qed.
-End TM1138.
-
-
-Module TM1139.
-Definition tm := TM_from_str "1RB1LC_0LC1RE_---0LD_0RE1LA_1RF1RB_1LB0RC".
-Definition tm' := TM_from_str "1RB1RC_1LC0RD_0LD1RA_---0LE_0RA1LF_1RC1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FCDEAB") 5 1.
-Time Qed.
-End TM1139.
-
-
 Module TM1140.
 Definition tm := TM_from_str "1RB0RE_1LC1LD_0RA0LC_1RA0LB_1RF---_1LC1RD".
 Definition tm' := TM_from_str "1RB---_1LC1RF_0RD0LC_1RE0RA_1LC1LF_1RD0LE".
@@ -11605,26 +9005,6 @@ Time Qed.
 End TM1148.
 
 
-Module TM1149.
-Definition tm := TM_from_str "1LB0RE_1RC1LB_0LB0RD_1RA1LC_0RC0RF_1LC---".
-Definition tm' := TM_from_str "1RB1LA_0LA0RC_1RD1LB_1LA0RE_0RB0RF_1LB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 1 3.
-Time Qed.
-End TM1149.
-
-
-Module TM1150.
-Definition tm := TM_from_str "1RB1RF_1RC---_1LD1LE_1RA0LC_1RC1LC_0RD0RF".
-Definition tm' := TM_from_str "1RB---_1LC1LF_1RD0LB_1RA1RE_0RC0RE_1RB1LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCFE") 2 8.
-Time Qed.
-End TM1150.
-
-
 Module TM1151.
 Definition tm := TM_from_str "1LB---_1RC0RF_1LD0RB_0LE0LC_0LF0LA_1RB1RD".
 Definition tm' := TM_from_str "1RB1RD_1RC0RA_1LD0RB_0LE0LC_0LA0LF_1LB---".
@@ -11675,36 +9055,6 @@ Time Qed.
 End TM1155.
 
 
-Module TM1156.
-Definition tm := TM_from_str "1LB0LD_1RC1RF_0LA1RB_0RA0LE_---1LF_0RB0LD".
-Definition tm' := TM_from_str "1RB1RF_0LC1RA_1LA0LD_0RC0LE_---1LF_0RA0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 1 5.
-Time Qed.
-End TM1156.
-
-
-Module TM1157.
-Definition tm := TM_from_str "1RB1RF_0LC1RB_0RA0LD_1RE1LE_1RA1LC_---0RB".
-Definition tm' := TM_from_str "1RB1LB_1RC1LE_1RD1RF_0LE1RD_0RC0LA_---0RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 4 1.
-Time Qed.
-End TM1157.
-
-
-Module TM1158.
-Definition tm := TM_from_str "1LB1RD_1RC0LE_1LD1RC_0RC0LA_0LD0LF_1RD---".
-Definition tm' := TM_from_str "1RB---_0RC0LD_1LB1RC_1LE1RB_1RC0LF_0LB0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DECBFA") 7 4.
-Time Qed.
-End TM1158.
-
-
 Module TM1159.
 Definition tm := TM_from_str "1RB0RE_1LC1RA_1RB1LD_1LC0LC_0RF1RB_---0RE".
 Definition tm' := TM_from_str "1RB1LC_1LA1RD_1LA0LA_1RB0RE_0RF1RB_---0RE".
@@ -11713,16 +9063,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DBACEF") 1 1.
 Time Qed.
 End TM1159.
-
-
-Module TM1160.
-Definition tm := TM_from_str "1LB---_0LC0RD_1RB1LC_1RE1LB_1RB0RF_0RB1RA".
-Definition tm' := TM_from_str "1RB1LC_1RC0RE_0LD0RA_1RC1LD_0RC1RF_1LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FCDABE") 4 9.
-Time Qed.
-End TM1160.
 
 
 Module TM1161.
@@ -11825,36 +9165,6 @@ Time Qed.
 End TM1170.
 
 
-Module TM1171.
-Definition tm := TM_from_str "1RB1RF_0LC1RC_0RA0LD_1RE1LE_1RA1LC_---0LB".
-Definition tm' := TM_from_str "1RB1LB_1RC1LE_1RD1RF_0LE1RE_0RC0LA_---0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 4 1.
-Time Qed.
-End TM1171.
-
-
-Module TM1172.
-Definition tm := TM_from_str "1RB1RC_1LA1RF_---0RD_1LE0RB_1LF---_1RA0LF".
-Definition tm' := TM_from_str "1RB0LA_1RC1RD_1LB1RA_---0RE_1LF0RC_1LA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEFA") 15 1.
-Time Qed.
-End TM1172.
-
-
-Module TM1173.
-Definition tm := TM_from_str "1LB1LF_0RC0RE_1RD1RB_1LD1LA_0LF1RC_0LB---".
-Definition tm' := TM_from_str "1RB1RD_1LB1LC_1LD1LF_0RA0RE_0LF1RA_0LD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDABEF") 22 1.
-Time Qed.
-End TM1173.
-
-
 Module TM1174.
 Definition tm := TM_from_str "1LB1RD_0LC0RC_1RD1LE_0RA0LB_0LD1LF_0RB---".
 Definition tm' := TM_from_str "1RB1LE_0RC0LD_1LD1RB_0LA0RA_0LB1LF_0RD---".
@@ -11935,16 +9245,6 @@ Time Qed.
 End TM1181.
 
 
-Module TM1182.
-Definition tm := TM_from_str "1LB1LE_0RC1LA_1RA0RD_0LE0RF_1RA0LA_---1RC".
-Definition tm' := TM_from_str "1RB0LB_1LC1LA_0RD1LB_1RB0RE_0LA0RF_---1RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEAF") 5 1.
-Time Qed.
-End TM1182.
-
-
 Module TM1183.
 Definition tm := TM_from_str "1RB0LC_1LA0RE_1LD0RA_1LA0LF_1RB0RE_0LA---".
 Definition tm' := TM_from_str "1RB0RA_1LC0RA_1RB0LD_1LE0RC_1LC0LF_0LC---".
@@ -11953,16 +9253,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CBDEAF") 1 1.
 Time Qed.
 End TM1183.
-
-
-Module TM1184.
-Definition tm := TM_from_str "1RB0LA_0RC1LA_1LD1RF_1RE0RB_1RC0LB_0RD---".
-Definition tm' := TM_from_str "1RB0LD_1LC1RF_1RA0RD_0RB1LE_1RD0LE_0RC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EDBCAF") 5 5.
-Time Qed.
-End TM1184.
 
 
 Module TM1185.
@@ -12083,16 +9373,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DBCAEF") 17 1.
 Time Qed.
 End TM1196.
-
-
-Module TM1197.
-Definition tm := TM_from_str "1LB1RA_1RA0LC_---0LD_1RE1LD_1RF0RF_1RA0RA".
-Definition tm' := TM_from_str "1RB0RB_1RC0RC_1LD1RC_1RC0LE_---0LF_1RA1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEFAB") 3 2.
-Time Qed.
-End TM1197.
 
 
 Module TM1198.
@@ -12265,26 +9545,6 @@ Time Qed.
 End TM1214.
 
 
-Module TM1215.
-Definition tm := TM_from_str "1RB1RA_1RC0RC_0LD1RC_---0LE_0RA1LF_1RA1LD".
-Definition tm' := TM_from_str "1RB0RB_0LC1RB_---0LD_0RE1LF_1RA1RE_1RE1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 1 5.
-Time Qed.
-End TM1215.
-
-
-Module TM1216.
-Definition tm := TM_from_str "1RB0LA_0RC1LD_1LA1RE_---0RC_1RC1LF_1LD0LF".
-Definition tm' := TM_from_str "1RB1LF_1LC1RA_1RD0LC_0RB1LE_---0RB_1LE0LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDBEAF") 6 5.
-Time Qed.
-End TM1216.
-
-
 Module TM1217.
 Definition tm := TM_from_str "1LB0LC_1RB1LA_1RD---_0RD0RE_0LF0LE_1RE0LA".
 Definition tm' := TM_from_str "1RB0LC_0LA0LB_1LD0LE_1RD1LC_1RF---_0RF0RB".
@@ -12313,16 +9573,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DBCAEF") 1 4.
 Time Qed.
 End TM1219.
-
-
-Module TM1220.
-Definition tm := TM_from_str "1LB0RC_1RC1LE_1LF1RD_0LB0RD_1RA0LE_---1RC".
-Definition tm' := TM_from_str "1RB1LE_1LC1RD_---1RB_0LA0RD_1RF0LE_1LA0RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABDEC") 2 3.
-Time Qed.
-End TM1220.
 
 
 Module TM1221.
@@ -12355,16 +9605,6 @@ Time Qed.
 End TM1223.
 
 
-Module TM1224.
-Definition tm := TM_from_str "1RB0LB_1LC0RE_1LD0LC_1RB1LB_1RF0RE_---0RA".
-Definition tm' := TM_from_str "1RB1LB_1LC0RD_1LA0LC_1RE0RD_---0RF_1RB0LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCADE") 1 1.
-Time Qed.
-End TM1224.
-
-
 Module TM1225.
 Definition tm := TM_from_str "1RB0RF_1LC0RE_1RB0LD_1LC0LD_1RA0LD_0RB---".
 Definition tm' := TM_from_str "1RB0LC_1LA0RD_1LA0LC_1RE0LC_1RB0RF_0RB---".
@@ -12393,16 +9633,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FCABDE") 69 49.
 Time Qed.
 End TM1227.
-
-
-Module TM1228.
-Definition tm := TM_from_str "1RB1LE_1RC---_1RD1LE_1LD1RA_0LF0RA_0RA0LE".
-Definition tm' := TM_from_str "1RB---_1RC1LE_1LC1RD_1RA1LE_0LF0RD_0RD0LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 15 6.
-Time Qed.
-End TM1228.
 
 
 Module TM1229.
@@ -12545,26 +9775,6 @@ Time Qed.
 End TM1242.
 
 
-Module TM1243.
-Definition tm := TM_from_str "1LB1LC_1RA1LC_1LA1RD_---0RE_0LA0RF_0RD0LA".
-Definition tm' := TM_from_str "1RB1LC_1LA1LC_1LB1RD_---0RE_0LB0RF_0RD0LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BACDEF") 6 1.
-Time Qed.
-End TM1243.
-
-
-Module TM1244.
-Definition tm := TM_from_str "1LB0RA_1LC1LE_1RD0RC_---0LB_1LF1RC_1RA1LE".
-Definition tm' := TM_from_str "1RB1LD_1LC0RB_1LE1LD_1LA1RE_1RF0RE_---0LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCEFDA") 20 14.
-Time Qed.
-End TM1244.
-
-
 Module TM1245.
 Definition tm := TM_from_str "1LB0RD_0RC0LE_1RA0LD_0LB0RC_1LC1LF_0LD---".
 Definition tm' := TM_from_str "1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RA_0LE---".
@@ -12645,16 +9855,6 @@ Time Qed.
 End TM1252.
 
 
-Module TM1253.
-Definition tm := TM_from_str "1LB1RE_1LC---_1LD1RE_1RE1LA_0LD0RF_0RE0LD".
-Definition tm' := TM_from_str "1RB1LC_0LA0RF_1LD1RB_1LE---_1LA1RB_0RB0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 9 28.
-Time Qed.
-End TM1253.
-
-
 Module TM1254.
 Definition tm := TM_from_str "1RB1LD_1LC1LB_0RE1RD_1RC0LA_1LA1RF_---0RE".
 Definition tm' := TM_from_str "1RB0LD_0RC1RA_1LD1RF_1RE1LA_1LB1LE_---0RC".
@@ -12675,16 +9875,6 @@ Time Qed.
 End TM1255.
 
 
-Module TM1256.
-Definition tm := TM_from_str "1LB1LA_0RC---_1RD1RC_1RE0LA_1LF1RB_0RB0LF".
-Definition tm' := TM_from_str "1RB0LF_1LC1RD_0RD0LC_0RE---_1RA1RE_1LD1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDEABC") 1 4.
-Time Qed.
-End TM1256.
-
-
 Module TM1257.
 Definition tm := TM_from_str "1LB0RC_0LC0LB_1RD0RE_0RA---_1LA1RF_1RA0RE".
 Definition tm' := TM_from_str "1RB0RF_1LC0RD_0LD0LC_1RE0RF_0RB---_1LB1RA".
@@ -12693,26 +9883,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCDEFA") 6624 6826.
 Time Qed.
 End TM1257.
-
-
-Module TM1258.
-Definition tm := TM_from_str "1RB---_1LC1LF_1RD0LB_1RA1RE_0RC0RE_1LB0RB".
-Definition tm' := TM_from_str "1RB0LD_1RC1RF_1RD---_1LA1LE_1LD0RD_0RA0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDABFE") 10 7.
-Time Qed.
-End TM1258.
-
-
-Module TM1259.
-Definition tm := TM_from_str "1LB1LF_1RC1RB_1RD0RC_0LE0LF_0RC0LA_---1LE".
-Definition tm' := TM_from_str "1RB0RA_0LC0LF_0RA0LD_1LE1LF_1RA1RE_---1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEABCF") 1 4.
-Time Qed.
-End TM1259.
 
 
 Module TM1260.
@@ -12745,16 +9915,6 @@ Time Qed.
 End TM1262.
 
 
-Module TM1263.
-Definition tm := TM_from_str "1RB0RD_1LC0RA_0RA0LD_1LE1LF_1RA1LB_0LB---".
-Definition tm' := TM_from_str "1RB1LC_1RC0RE_1LD0RB_0RB0LE_1LA1LF_0LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEAF") 13 18.
-Time Qed.
-End TM1263.
-
-
 Module TM1264.
 Definition tm := TM_from_str "1RB---_0RC1RA_1RD0RE_1LE0RF_0LF0LE_1RB0LC".
 Definition tm' := TM_from_str "1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_1RB---".
@@ -12765,16 +9925,6 @@ Time Qed.
 End TM1264.
 
 
-Module TM1265.
-Definition tm := TM_from_str "1RB1LA_0LA0RC_1RD1LB_1RB0RE_0RB0RF_1LB---".
-Definition tm' := TM_from_str "1RB0RE_0LC0RD_1RB1LC_1RA1LB_0RB0RF_1LB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CBDAEF") 1 1.
-Time Qed.
-End TM1265.
-
-
 Module TM1266.
 Definition tm := TM_from_str "1RB0LA_0LC0RD_1RD1LA_1RE---_1LA0RF_0RB1RD".
 Definition tm' := TM_from_str "1RB---_1LC0RF_1RD0LC_0LE0RA_1RA1LC_0RD1RA".
@@ -12783,26 +9933,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDEABF") 34 45.
 Time Qed.
 End TM1266.
-
-
-Module TM1267.
-Definition tm := TM_from_str "1LB1RE_1RC1LA_1LD0RC_0LA0RD_1RF0RA_---0LD".
-Definition tm' := TM_from_str "1RB1LD_1LC0RB_0LD0RC_1LA1RE_1RF0RD_---0LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 1 6.
-Time Qed.
-End TM1267.
-
-
-Module TM1268.
-Definition tm := TM_from_str "1LB---_1RC1RF_1LE0RD_0LC0RD_0LA1LA_1LC0RF".
-Definition tm' := TM_from_str "1RB1RF_1LC0RE_0LD1LD_1LA---_0LB0RE_1LB0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABECF") 4 1.
-Time Qed.
-End TM1268.
 
 
 Module TM1269.
@@ -12895,16 +10025,6 @@ Time Qed.
 End TM1277.
 
 
-Module TM1278.
-Definition tm := TM_from_str "1LB1LD_1RC0RB_---0LD_1RF1LE_0RC1RB_1LA0RF".
-Definition tm' := TM_from_str "1RB1LF_1LC0RB_1LD1LA_1RE0RD_---0LA_0RE1RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEAFB") 7 1.
-Time Qed.
-End TM1278.
-
-
 Module TM1279.
 Definition tm := TM_from_str "1RB1LC_1LA1RD_1LA1LD_1RE0LA_1RB0RF_---0RA".
 Definition tm' := TM_from_str "1RB0RF_1LC1RE_1RB1LD_1LC1LE_1RA0LC_---0RC".
@@ -12915,26 +10035,6 @@ Time Qed.
 End TM1279.
 
 
-Module TM1280.
-Definition tm := TM_from_str "1RB1RA_0LC0RB_1RB1LD_0LE1RE_1LA1LF_---1LE".
-Definition tm' := TM_from_str "1RB1LC_0LA0RB_0LD1RD_1LE1LF_1RB1RE_---1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBACDF") 1 1.
-Time Qed.
-End TM1280.
-
-
-Module TM1281.
-Definition tm := TM_from_str "1RB0LD_1RC1RF_1RD---_1LA1LE_1RD1LD_0RA0RF".
-Definition tm' := TM_from_str "1RB---_1LC1LF_1RD0LB_1RA1RE_0RC0RE_1RB1LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDABFE") 6 13.
-Time Qed.
-End TM1281.
-
-
 Module TM1282.
 Definition tm := TM_from_str "1RB1RD_0LC---_0RD0LC_1RE0RA_1RF0LA_1LC1LF".
 Definition tm' := TM_from_str "1RB0RE_1RC0LE_1LD1LC_0RA0LD_1RF1RA_0LD---".
@@ -12943,26 +10043,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EFDABC") 5 1.
 Time Qed.
 End TM1282.
-
-
-Module TM1283.
-Definition tm := TM_from_str "1RB---_0RC0RB_1LD0RE_0LD1RA_1LE1LF_1RB1LC".
-Definition tm' := TM_from_str "1RB1LC_0RC0RB_1LD0RF_0LD1RE_1RB---_1LF1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDFA") 1 1.
-Time Qed.
-End TM1283.
-
-
-Module TM1284.
-Definition tm := TM_from_str "1RB0LE_1RC0RB_1LD0RA_0LA0LC_0LF---_1RB1LC".
-Definition tm' := TM_from_str "1RB1LC_1RC0RB_1LD0RE_0LE0LC_1RB0LF_0LA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDFA") 1 1.
-Time Qed.
-End TM1284.
 
 
 Module TM1285.
@@ -13015,16 +10095,6 @@ Time Qed.
 End TM1289.
 
 
-Module TM1290.
-Definition tm := TM_from_str "1LB1RC_1RA0LE_0RD0LA_1LC1RD_0LC1LF_1RD---".
-Definition tm' := TM_from_str "1RB---_1LC1RB_0RB0LD_1LE1RC_1RD0LF_0LC1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DECBFA") 6 7.
-Time Qed.
-End TM1290.
-
-
 Module TM1291.
 Definition tm := TM_from_str "1LB0LD_1RC---_1LD1RC_1RF1LE_1LC1LA_1RC0RF".
 Definition tm' := TM_from_str "1RB1LD_1RC0RB_1LA1RC_1LC1LE_1LF0LA_1RC---".
@@ -13053,36 +10123,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDFABE") 13 11.
 Time Qed.
 End TM1293.
-
-
-Module TM1294.
-Definition tm := TM_from_str "1LB1LD_1RC0RF_---0LD_1RF1LE_0RC1RF_1LA0RB".
-Definition tm' := TM_from_str "1RB1LF_1LC0RD_1LD1LA_1RE0RB_---0LA_0RE1RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEAFB") 7 1.
-Time Qed.
-End TM1294.
-
-
-Module TM1295.
-Definition tm := TM_from_str "1LB1LA_0RC---_1RD1RC_1RE1LA_1LF0RB_0RB0LF".
-Definition tm' := TM_from_str "1RB1LF_1LC0RD_0RD0LC_0RE---_1RA1RE_1LD1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDEABC") 1 4.
-Time Qed.
-End TM1295.
-
-
-Module TM1296.
-Definition tm := TM_from_str "1LB---_1RC1RB_1RE1RD_0LE0RD_0LC1LF_1LA1LE".
-Definition tm' := TM_from_str "1RB1RA_1RC1RD_0LB1LE_0LC0RD_1LF1LC_1LA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABDCE") 2 3.
-Time Qed.
-End TM1296.
 
 
 Module TM1297.
@@ -13145,26 +10185,6 @@ Time Qed.
 End TM1302.
 
 
-Module TM1303.
-Definition tm := TM_from_str "1LB1LF_1RC1RB_0LD0RC_0LB1LE_1LA1LD_1RB---".
-Definition tm' := TM_from_str "1RB---_1RC1RB_0LD0RC_0LB1LE_1LF1LD_1LB1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 6 1.
-Time Qed.
-End TM1303.
-
-
-Module TM1304.
-Definition tm := TM_from_str "1LB1RF_0RC0LB_1RD1LC_0RE1LE_1RA1RE_0LC---".
-Definition tm' := TM_from_str "1RB1RA_1LC1RF_0RD0LC_1RE1LD_0RA1LA_0LD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEAF") 3 4.
-Time Qed.
-End TM1304.
-
-
 Module TM1305.
 Definition tm := TM_from_str "1LB1LE_1LC0RB_0LD1LA_0RE1LF_1RB0LC_0LE---".
 Definition tm' := TM_from_str "1RB0LC_1LC0RB_0LE1LD_1LB1LA_0RA1LF_0LA---".
@@ -13195,16 +10215,6 @@ Time Qed.
 End TM1307.
 
 
-Module TM1308.
-Definition tm := TM_from_str "1LB0LB_1RC0LC_1RD1LC_1LC0RE_---0RF_1LA1RF".
-Definition tm' := TM_from_str "1RB1LA_1LA0RC_---0RD_1LE1RD_1LF0LF_1RA0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EFABCD") 3 2.
-Time Qed.
-End TM1308.
-
-
 Module TM1309.
 Definition tm := TM_from_str "1RB0RD_0LC1LE_0RD0LB_1RA0RD_1LF0RD_1LB---".
 Definition tm' := TM_from_str "1RB0RA_1RC0RA_0LD1LE_0RA0LC_1LF0RA_1LC---".
@@ -13213,16 +10223,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCDAEF") 6 1.
 Time Qed.
 End TM1309.
-
-
-Module TM1310.
-Definition tm := TM_from_str "1LB1LA_0RC---_1RD1RC_1RE0LA_1LF1RF_0RB0LF".
-Definition tm' := TM_from_str "1RB0LF_1LC1RC_0RD0LC_0RE---_1RA1RE_1LD1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDEABC") 1 4.
-Time Qed.
-End TM1310.
 
 
 Module TM1311.
@@ -13265,16 +10265,6 @@ Time Qed.
 End TM1314.
 
 
-Module TM1315.
-Definition tm := TM_from_str "1LB1RA_1RA0LC_---0LD_0RE1LF_0RA1RE_1RE1LC".
-Definition tm' := TM_from_str "1RB1LE_0RC1RB_1LD1RC_1RC0LE_---0LF_0RB1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEFBA") 11 4.
-Time Qed.
-End TM1315.
-
-
 Module TM1316.
 Definition tm := TM_from_str "1LB1RD_1LC1LB_1RA1RE_0RC0RA_1RF0LE_1RC---".
 Definition tm' := TM_from_str "1RB1RE_1LC1RD_1LA1LC_0RA0RB_1RF0LE_1RA---".
@@ -13293,16 +10283,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
 Time Qed.
 End TM1317.
-
-
-Module TM1318.
-Definition tm := TM_from_str "1LB---_0LC0RD_1RB1LC_1RE1LB_0LF0RF_0RB1RA".
-Definition tm' := TM_from_str "1RB1LE_0LC0RC_0RE1RD_1LE---_0LF0RA_1RE1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEFABC") 1 6.
-Time Qed.
-End TM1318.
 
 
 Module TM1319.
@@ -13385,16 +10365,6 @@ Time Qed.
 End TM1326.
 
 
-Module TM1327.
-Definition tm := TM_from_str "1RB1LA_0LA0RC_1RD1LB_1LC0RE_0RB1RF_1RA---".
-Definition tm' := TM_from_str "1RB---_1RC1LB_0LB0RD_1RE1LC_1LD0RF_0RC1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEFA") 32 32.
-Time Qed.
-End TM1327.
-
-
 Module TM1328.
 Definition tm := TM_from_str "1RB---_1RC0RB_0LD1LC_0RA1LE_0RF1LF_0LA0LC".
 Definition tm' := TM_from_str "1RB0RA_0LC1LB_0RF1LD_0RE1LE_0LF0LB_1RA---".
@@ -13453,16 +10423,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCFADE") 7 1.
 Time Qed.
 End TM1333.
-
-
-Module TM1334.
-Definition tm := TM_from_str "1RB1LC_0LA0RD_1LA0LC_0LF1RE_1RD0RE_---1RB".
-Definition tm' := TM_from_str "1RB0RA_0LC1RA_---1RD_0LE0RB_1RD1LF_1LE0LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EDFBAC") 1 3.
-Time Qed.
-End TM1334.
 
 
 Module TM1335.
@@ -13525,26 +10485,6 @@ Time Qed.
 End TM1340.
 
 
-Module TM1341.
-Definition tm := TM_from_str "1LB1LA_1RC1LF_1RE1RD_0RB1RC_1RA---_0RD0LF".
-Definition tm' := TM_from_str "1RB---_1LC1LB_1RF1LD_0RE0LD_0RC1RF_1RA1RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCFEAD") 2 5.
-Time Qed.
-End TM1341.
-
-
-Module TM1342.
-Definition tm := TM_from_str "1LB1RC_1RA1RC_1RA1LD_0LF0LE_0RC1RE_---0LD".
-Definition tm' := TM_from_str "1RB1RC_1LA1RC_1RB1LD_0LF0LE_0RC1RE_---0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BACDEF") 2 7.
-Time Qed.
-End TM1342.
-
-
 Module TM1343.
 Definition tm := TM_from_str "1RB0LE_1RC1RA_1LD0RA_0RC0LD_1LA0RF_1RE---".
 Definition tm' := TM_from_str "1RB1RD_1LC0RD_0RB0LC_1RA0LE_1LD0RF_1RE---".
@@ -13565,26 +10505,6 @@ Time Qed.
 End TM1344.
 
 
-Module TM1345.
-Definition tm := TM_from_str "1LB0LD_1RC1RF_0LA1RB_0RA1LE_---1LA_0LA0RB".
-Definition tm' := TM_from_str "1RB1RF_0LC1RA_1LA0LD_0RC1LE_---1LC_0LC0RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 1 5.
-Time Qed.
-End TM1345.
-
-
-Module TM1346.
-Definition tm := TM_from_str "1RB1RA_0LC0RB_1RB1LD_0LE1LE_1LA1RF_---1LC".
-Definition tm' := TM_from_str "1RB1LC_0LA0RB_0LD1LD_1LE1RF_1RB1RE_---1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBACDF") 1 1.
-Time Qed.
-End TM1346.
-
-
 Module TM1347.
 Definition tm := TM_from_str "1LB1RC_0LC0LB_1RD0RA_1RE---_1RF0RA_1RA0LC".
 Definition tm' := TM_from_str "1RB0LD_1LC1RD_0LD0LC_1RE0RB_1RF---_1RA0RB".
@@ -13593,26 +10513,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCDEFA") 5 9.
 Time Qed.
 End TM1347.
-
-
-Module TM1348.
-Definition tm := TM_from_str "1LB0LD_1RC1RF_0LA1RB_0RA0LE_---1LA_0RB0RB".
-Definition tm' := TM_from_str "1RB1RF_0LC1RA_1LA0LD_0RC0LE_---1LC_0RA0RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 1 5.
-Time Qed.
-End TM1348.
-
-
-Module TM1349.
-Definition tm := TM_from_str "1RB0RE_1RC0LE_1RD---_0LB1RF_0RD1LD_1RA1LB".
-Definition tm' := TM_from_str "1RB---_0LC1RE_1RA0LD_0RB1LB_1RF1LC_1RC0RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FCABDE") 10 10.
-Time Qed.
-End TM1349.
 
 
 Module TM1350.
@@ -13655,26 +10555,6 @@ Time Qed.
 End TM1353.
 
 
-Module TM1354.
-Definition tm := TM_from_str "1RB1LB_1LC1LA_1RD0LB_1RF1RE_0RC0RE_1RB---".
-Definition tm' := TM_from_str "1RB---_1LC1LF_1RD0LB_1RA1RE_0RC0RE_1RB1LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM1354.
-
-
-Module TM1355.
-Definition tm := TM_from_str "1LB1LE_1RC0LD_0LA0RD_1RB0RD_0LD1LF_0LC---".
-Definition tm' := TM_from_str "1RB0RA_1RC0LA_0LD0RA_1LB1LE_0LA1LF_0LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DBCAEF") 17 1.
-Time Qed.
-End TM1355.
-
-
 Module TM1356.
 Definition tm := TM_from_str "1RB---_1RC0RC_1LD0LE_1RF1LC_1LC0LA_1RB0RF".
 Definition tm' := TM_from_str "1RB0RA_1RC0RC_1LD0LE_1RA1LC_1LC0LF_1RB---".
@@ -13693,56 +10573,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EFABCD") 4 1.
 Time Qed.
 End TM1357.
-
-
-Module TM1358.
-Definition tm := TM_from_str "1LB1RA_0LC1LC_1LD0LA_1RE1RD_---0RF_1RB0RF".
-Definition tm' := TM_from_str "1RB0RA_0LC1LC_1LE0LD_1LB1RD_1RF1RE_---0RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DBCEFA") 1 4.
-Time Qed.
-End TM1358.
-
-
-Module TM1359.
-Definition tm := TM_from_str "1RB1RF_0LC0LE_1RA1LD_0LE1LA_0RF1LC_0RB---".
-Definition tm' := TM_from_str "1RB1LD_1RC1RF_0LA0LE_0LE1LB_0RF1LA_0RC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCADEF") 11 1.
-Time Qed.
-End TM1359.
-
-
-Module TM1360.
-Definition tm := TM_from_str "1LB1LC_0RC1LA_0LA0RD_0LE0RF_1RD1RA_---1RC".
-Definition tm' := TM_from_str "1RB1RC_0LA0RF_1LD1LE_0RE1LC_0LC0RB_---1RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEBAF") 5 1.
-Time Qed.
-End TM1360.
-
-
-Module TM1361.
-Definition tm := TM_from_str "1RB1RE_1RC0RF_1LD1LE_1RB0LC_1RA0RD_1RE---".
-Definition tm' := TM_from_str "1RB0LC_1RC0RF_1LA1LD_1RE0RA_1RB1RD_1RD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCADF") 1 1.
-Time Qed.
-End TM1361.
-
-
-Module TM1362.
-Definition tm := TM_from_str "1RB0RC_0LC1RE_---0LD_0RE1LF_1RA0LD_1RB1LC".
-Definition tm' := TM_from_str "1RB1LC_0LC1RE_---0LD_0RE1LA_1RF0LD_1RB0RC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM1362.
 
 
 Module TM1363.
@@ -13775,16 +10605,6 @@ Time Qed.
 End TM1365.
 
 
-Module TM1366.
-Definition tm := TM_from_str "1RB1LA_1LC1LB_0RD0LC_1RE---_0RF1RF_1RA1RF".
-Definition tm' := TM_from_str "1RB---_0RC1RC_1RD1RC_1RE1LD_1LF1LE_0RA0LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEFABC") 65 35.
-Time Qed.
-End TM1366.
-
-
 Module TM1367.
 Definition tm := TM_from_str "1LB0RA_1RC0LC_1RD1LC_0LB1RE_1RF0RB_0RA---".
 Definition tm' := TM_from_str "1RB0RD_0RC---_1LD0RC_1RE0LE_1RF1LE_0LD1RA".
@@ -13793,16 +10613,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDEFAB") 2 14.
 Time Qed.
 End TM1367.
-
-
-Module TM1368.
-Definition tm := TM_from_str "1RB0RD_1LC0RF_0RA1LB_---1RE_1LF1RA_1RB0LE".
-Definition tm' := TM_from_str "1RB0LF_1LC0RA_0RD1LB_1RB0RE_---1RF_1LA1RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DBCEFA") 1 1.
-Time Qed.
-End TM1368.
 
 
 Module TM1369.
@@ -13853,16 +10663,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
 Time Qed.
 End TM1373.
-
-
-Module TM1374.
-Definition tm := TM_from_str "1LB1LE_1RC---_0RD1RD_1RE0RA_1LF0LA_0RB0LF".
-Definition tm' := TM_from_str "1RB0RF_1LC0LF_0RD0LC_1RE---_0RA1RA_1LD1LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDEABC") 1 4.
-Time Qed.
-End TM1374.
 
 
 Module TM1375.
@@ -13945,16 +10745,6 @@ Time Qed.
 End TM1382.
 
 
-Module TM1383.
-Definition tm := TM_from_str "1LB0RC_1RC0LB_0RD1LB_0LF1RE_0RA1RF_1LB---".
-Definition tm' := TM_from_str "1RB0LA_0RC1LA_0LD1RE_1LA---_0RF1RD_1LA0RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCED") 3 4.
-Time Qed.
-End TM1383.
-
-
 Module TM1384.
 Definition tm := TM_from_str "1LB0RD_1LC1LE_1RA1RE_1RC1RC_1RD0RF_---0LA".
 Definition tm' := TM_from_str "1RB1RB_1RC1RE_1LD0RA_1LB1LE_1RA0RF_---0LC".
@@ -13975,16 +10765,6 @@ Time Qed.
 End TM1385.
 
 
-Module TM1386.
-Definition tm := TM_from_str "1RB1RA_1RC0LF_1LD0RD_0RE0LD_0RF---_1RA1LF".
-Definition tm' := TM_from_str "1RB0LE_1LC0RC_0RD0LC_0RE---_1RF1LE_1RA1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 7 6.
-Time Qed.
-End TM1386.
-
-
 Module TM1387.
 Definition tm := TM_from_str "1LB1LA_1RC1LE_1LF0RD_0RE1RF_1RA0LA_---1RC".
 Definition tm' := TM_from_str "1RB1LE_1LC0RD_---1RB_0RE1RC_1RF0LF_1LA1LF".
@@ -13993,26 +10773,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FABDEC") 2 3.
 Time Qed.
 End TM1387.
-
-
-Module TM1388.
-Definition tm := TM_from_str "1RB0LF_1RC---_1RD1RE_0LE0LF_0RC0LA_---1LE".
-Definition tm' := TM_from_str "1RB1RC_0LC0LF_0RA0LD_1RE0LF_1RA---_---1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEABCF") 1 4.
-Time Qed.
-End TM1388.
-
-
-Module TM1389.
-Definition tm := TM_from_str "1RB1LE_1RC0RF_1LD0RC_0LA1LE_0RB0LE_---0LD".
-Definition tm' := TM_from_str "1RB0RE_1LC0RB_0LF1LD_0RA0LD_---0LC_1RA1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 1 8.
-Time Qed.
-End TM1389.
 
 
 Module TM1390.
@@ -14075,26 +10835,6 @@ Time Qed.
 End TM1395.
 
 
-Module TM1396.
-Definition tm := TM_from_str "1RB1LA_0LA0RC_1RD1LB_1LC0RE_0RB1RF_1LB---".
-Definition tm' := TM_from_str "1RB1LC_1LA0RE_0LD0RA_1RC1LD_0RC1RF_1LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DCABEF") 9 6.
-Time Qed.
-End TM1396.
-
-
-Module TM1397.
-Definition tm := TM_from_str "1LB0RE_0LC0RD_1RB1LC_1RA1LB_0RB1RF_1LB---".
-Definition tm' := TM_from_str "1RB1LC_1LC0RE_0LD0RA_1RC1LD_0RC1RF_1LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 1 4.
-Time Qed.
-End TM1397.
-
-
 Module TM1398.
 Definition tm := TM_from_str "1RB---_1LC0RD_0LD0LC_1RE0LF_0RF1RA_1RB0RC".
 Definition tm' := TM_from_str "1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA1RF_1RB---".
@@ -14113,16 +10853,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FECDBA") 40 25.
 Time Qed.
 End TM1399.
-
-
-Module TM1400.
-Definition tm := TM_from_str "1RB0LE_1RC0RC_1RD1RA_1LD1LA_---0LF_1LB1LA".
-Definition tm' := TM_from_str "1RB1RC_1LB1LC_1RD0LE_1RA0RA_---0LF_1LD1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDABEF") 31 5.
-Time Qed.
-End TM1400.
 
 
 Module TM1401.
@@ -14205,26 +10935,6 @@ Time Qed.
 End TM1408.
 
 
-Module TM1409.
-Definition tm := TM_from_str "1LB0RC_1RC1RA_0LD1RB_0RB0LE_0RA0LF_---1LD".
-Definition tm' := TM_from_str "1RB1RE_0LC1RA_0RA0LD_0RE0LF_1LA0RB_---1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 1 5.
-Time Qed.
-End TM1409.
-
-
-Module TM1410.
-Definition tm := TM_from_str "1RB1RD_0LC0LE_0RD1LB_1RA0RB_1RB0LF_---1LC".
-Definition tm' := TM_from_str "1RB0RC_1RC1RA_0LD0LE_0RA1LC_1RC0LF_---1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 28 1.
-Time Qed.
-End TM1410.
-
-
 Module TM1411.
 Definition tm := TM_from_str "1RB1RF_1LC1LE_0LE1LD_1RE0RE_1RA0LB_1RD---".
 Definition tm' := TM_from_str "1RB0LC_1RC1RF_1LD1LA_0LA1LE_1RA0RA_1RE---".
@@ -14233,16 +10943,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCDEAF") 313 284.
 Time Qed.
 End TM1411.
-
-
-Module TM1412.
-Definition tm := TM_from_str "1LB1RC_0RA0LF_1RD1LB_1RE---_1RA1LA_0LB0RA".
-Definition tm' := TM_from_str "1RB1LE_1RC---_1RD1LD_1LE1RA_0RD0LF_0LE0RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEABCF") 30 9.
-Time Qed.
-End TM1412.
 
 
 Module TM1413.
@@ -14325,16 +11025,6 @@ Time Qed.
 End TM1420.
 
 
-Module TM1421.
-Definition tm := TM_from_str "1LB1LC_0RA0LF_1RD1RE_0LA1RC_0RC0LB_---1LE".
-Definition tm' := TM_from_str "1RB1RD_0LC1RA_1LE1LA_0RA0LE_0RC0LF_---1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CEABDF") 2 2.
-Time Qed.
-End TM1421.
-
-
 Module TM1422.
 Definition tm := TM_from_str "1LB1LE_1RC0LC_0LA0RD_1RB1RF_0LC1LF_0LC---".
 Definition tm' := TM_from_str "1RB1RF_1RC0LC_0LD0RA_1LB1LE_0LC1LF_0LC---".
@@ -14345,16 +11035,6 @@ Time Qed.
 End TM1422.
 
 
-Module TM1423.
-Definition tm := TM_from_str "1RB0LF_1RC0RE_1RD1RE_0LE1LB_0RC0LA_---1LE".
-Definition tm' := TM_from_str "1RB1RC_0LC1LE_0RA0LD_1RE0LF_1RA0RC_---1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEABCF") 1 4.
-Time Qed.
-End TM1423.
-
-
 Module TM1424.
 Definition tm := TM_from_str "1LB1LE_1RC1RB_1RD0RC_0LD0LA_0RC0LF_---1LA".
 Definition tm' := TM_from_str "1RB0RA_0LB0LC_1LD1LE_1RA1RD_0RA0LF_---1LC".
@@ -14363,16 +11043,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDABEF") 1 4.
 Time Qed.
 End TM1424.
-
-
-Module TM1425.
-Definition tm := TM_from_str "1RB1RF_0LC0RF_1LE0LD_1RC---_0LA1LA_1LC0RB".
-Definition tm' := TM_from_str "1RB---_1LC0LA_0LD1LD_1RE1RF_0LB0RF_1LB0RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEBACF") 4 1.
-Time Qed.
-End TM1425.
 
 
 Module TM1426.
@@ -14445,16 +11115,6 @@ Time Qed.
 End TM1432.
 
 
-Module TM1433.
-Definition tm := TM_from_str "1RB1LF_1RC0RC_1RD1RB_0LE1RD_0RC0LA_---1LE".
-Definition tm' := TM_from_str "1RB1RE_0LC1RB_0RA0LD_1RE1LF_1RA0RA_---1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEABCF") 1 4.
-Time Qed.
-End TM1433.
-
-
 Module TM1434.
 Definition tm := TM_from_str "1RB1LD_0RC0RE_1LC1RA_1RB0LD_---0RF_0LF1RC".
 Definition tm' := TM_from_str "1RB0LA_0RC0RE_1LC1RD_1RB1LA_---0RF_0LF1RC".
@@ -14525,16 +11185,6 @@ Time Qed.
 End TM1440.
 
 
-Module TM1441.
-Definition tm := TM_from_str "1LB0RD_1LC1RA_0RB0LC_1LB1RE_1RD0LF_---1LE".
-Definition tm' := TM_from_str "1RB0LF_1LC1RA_1LE1RD_1LC0RB_0RC0LE_---1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DCEBAF") 3 2.
-Time Qed.
-End TM1441.
-
-
 Module TM1442.
 Definition tm := TM_from_str "1LB---_1RC0LF_1LD1LC_0RE0LD_1RB0RF_1RA1RE".
 Definition tm' := TM_from_str "1RB0RE_1RC0LE_1LD1LC_0RA0LD_1RF1RA_1LB---".
@@ -14595,16 +11245,6 @@ Time Qed.
 End TM1447.
 
 
-Module TM1448.
-Definition tm := TM_from_str "1RB---_1LC0RF_0RE0LD_1LE1RC_1RB0LF_0LC1LA".
-Definition tm' := TM_from_str "1RB0LE_1LC0RE_0RA0LD_1LA1RC_0LC1LF_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDAE") 1 1.
-Time Qed.
-End TM1448.
-
-
 Module TM1449.
 Definition tm := TM_from_str "1RB0RA_1LC0RA_0RD0LB_1RF1LE_0LC---_1LA1RD".
 Definition tm' := TM_from_str "1RB1LF_1LC1RA_1RD0RC_1LE0RC_0RA0LD_0LE---".
@@ -14613,16 +11253,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDEAFB") 1 5.
 Time Qed.
 End TM1449.
-
-
-Module TM1450.
-Definition tm := TM_from_str "1RB0RE_0LC1LD_1RA1LB_0RA1LB_---1RF_0LD1RA".
-Definition tm' := TM_from_str "1RB1LC_1RC0RE_0LA1LD_0RB1LC_---1RF_0LD1RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCADEF") 3 10.
-Time Qed.
-End TM1450.
 
 
 Module TM1451.
@@ -14685,16 +11315,6 @@ Time Qed.
 End TM1456.
 
 
-Module TM1457.
-Definition tm := TM_from_str "1LB---_1RC1RB_1RD1RD_0LE0RD_0LC1LF_1LA1LE".
-Definition tm' := TM_from_str "1RB1RA_1RC1RC_0LD0RC_0LB1LE_1LF1LD_1LA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 3 2.
-Time Qed.
-End TM1457.
-
-
 Module TM1458.
 Definition tm := TM_from_str "1RB---_1RC0RA_0RD0LE_1RE0LF_1LC1LD_1RA1RB".
 Definition tm' := TM_from_str "1RB1RC_1RC---_1RD0RB_0RE0LF_1RF0LA_1LD1LE".
@@ -14725,16 +11345,6 @@ Time Qed.
 End TM1460.
 
 
-Module TM1461.
-Definition tm := TM_from_str "1RB1RA_1RC1LF_1LD1RD_0RE0LD_0RF---_1RA1LF".
-Definition tm' := TM_from_str "1RB1LE_1LC1RC_0RD0LC_0RE---_1RF1LE_1RA1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 7 6.
-Time Qed.
-End TM1461.
-
-
 Module TM1462.
 Definition tm := TM_from_str "1LB0RB_0LC1LF_1RD1LE_0RA0LB_0LD1LB_0RA---".
 Definition tm' := TM_from_str "1RB1LE_0RC0LD_1LD0RD_0LA1LF_0LB1LD_0RC---".
@@ -14743,16 +11353,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDABEF") 22 34.
 Time Qed.
 End TM1462.
-
-
-Module TM1463.
-Definition tm := TM_from_str "1LB1RD_1RC---_1LC1LA_0RF0RE_0LC1LF_0LA0RD".
-Definition tm' := TM_from_str "1RB---_1LB1LC_1LA1RD_0RF0RE_0LB1LF_0LC0RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 6 1.
-Time Qed.
-End TM1463.
 
 
 Module TM1464.
@@ -14765,36 +11365,6 @@ Time Qed.
 End TM1464.
 
 
-Module TM1465.
-Definition tm := TM_from_str "1LB1LB_0LC1LC_1LD1RF_1RE1RD_0LA0RE_---1LA".
-Definition tm' := TM_from_str "1RB1RA_0LC0RB_1LD1LD_0LE1LE_1LA1RF_---1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 1 3.
-Time Qed.
-End TM1465.
-
-
-Module TM1466.
-Definition tm := TM_from_str "1LB---_0LC1LC_1LD0LA_1RE1RF_1RB0RE_1LA0RF".
-Definition tm' := TM_from_str "1RB0RA_0LC1LC_1LE0LD_1LB---_1RA1RF_1LD0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DBCEAF") 1 4.
-Time Qed.
-End TM1466.
-
-
-Module TM1467.
-Definition tm := TM_from_str "1LB0LA_0RB0RC_1RD1RF_1LD1LE_1LA---_0LA1RB".
-Definition tm' := TM_from_str "1RB1RF_1LB1LC_1LD---_1LE0LD_0RE0RA_0LD1RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEABCF") 4 1.
-Time Qed.
-End TM1467.
-
-
 Module TM1468.
 Definition tm := TM_from_str "1RB1RF_0RC0LD_1RD0RA_1LB0LE_1LD1RA_0RB---".
 Definition tm' := TM_from_str "1RB0RD_1LC0LE_0RA0LB_1RC1RF_1LB1RD_0RC---".
@@ -14805,16 +11375,6 @@ Time Qed.
 End TM1468.
 
 
-Module TM1469.
-Definition tm := TM_from_str "1RB---_1LB1RC_1RA1LD_0LE0RC_1RE0LF_0RA0LD".
-Definition tm' := TM_from_str "1RB1LD_1RC---_1LC1RA_0LE0RA_1RE0LF_0RB0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCADEF") 13 1.
-Time Qed.
-End TM1469.
-
-
 Module TM1470.
 Definition tm := TM_from_str "1LB0RE_1RC0LA_0RF0RD_1RE1LA_0LB1LC_---0RC".
 Definition tm' := TM_from_str "1RB1LD_0LC1LE_1RE0LD_1LC0RB_0RF0RA_---0RE".
@@ -14823,16 +11383,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DCEABF") 1 4.
 Time Qed.
 End TM1470.
-
-
-Module TM1471.
-Definition tm := TM_from_str "1RB0RA_0LC1RB_1LF0LD_1RE1LC_1RA0RF_---1RE".
-Definition tm' := TM_from_str "1RB1LE_1RC0RF_1RD0RC_0LE1RD_1LF0LA_---1RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 4 1.
-Time Qed.
-End TM1471.
 
 
 Module TM1472.
@@ -14885,16 +11435,6 @@ Time Qed.
 End TM1476.
 
 
-Module TM1477.
-Definition tm := TM_from_str "1RB0RE_0LC1RA_1RE0LD_0RE0LF_1RA---_1RC1LC".
-Definition tm' := TM_from_str "1RB1LB_1RC0LF_1RD---_1RE0RC_0LB1RD_0RC0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEBFCA") 10 1.
-Time Qed.
-End TM1477.
-
-
 Module TM1478.
 Definition tm := TM_from_str "1LB1RE_0LC---_1RD0LD_0RA1RB_0RF1RC_0LC0RD".
 Definition tm' := TM_from_str "1RB0LB_0RC1RD_1LD1RE_0LA---_0RF1RA_0LA0RB".
@@ -14903,16 +11443,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDABEF") 86 230.
 Time Qed.
 End TM1478.
-
-
-Module TM1479.
-Definition tm := TM_from_str "1LB---_0LC0RD_1RB1LC_1RE1LB_0LF0RF_0RB0RA".
-Definition tm' := TM_from_str "1RB1LE_0LC0RC_0RE0RD_1LE---_0LF0RA_1RE1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEFABC") 1 4.
-Time Qed.
-End TM1479.
 
 
 Module TM1480.
@@ -15005,16 +11535,6 @@ Time Qed.
 End TM1488.
 
 
-Module TM1489.
-Definition tm := TM_from_str "1RB1LD_1LC0RC_0LD1RC_1RF0LE_0RA1LA_1RB---".
-Definition tm' := TM_from_str "1RB---_1LC0RC_0LD1RC_1RA0LE_0RF1LF_1RB1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM1489.
-
-
 Module TM1490.
 Definition tm := TM_from_str "1LB0LE_1RC0RE_1LA1RD_1RB0RC_0RF0LE_1LA---".
 Definition tm' := TM_from_str "1RB0RD_1LC1RF_1LA0LD_0RE0LD_1LC---_1RA0RB".
@@ -15085,16 +11605,6 @@ Time Qed.
 End TM1496.
 
 
-Module TM1497.
-Definition tm := TM_from_str "1RB1LB_1RC0LF_1RD---_1RE0RC_0LB0LA_0RC0LA".
-Definition tm' := TM_from_str "1RB---_1RC0RA_0LD0LF_1RA0LE_0RA0LF_1RD1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDABCE") 1 6.
-Time Qed.
-End TM1497.
-
-
 Module TM1498.
 Definition tm := TM_from_str "1RB0LE_0RC0RE_1LD1RF_0LA0RD_1LD1LA_1RC---".
 Definition tm' := TM_from_str "1RB---_1LC1RA_0LD0RC_1RE0LF_0RB0RF_1LC1LD".
@@ -15115,26 +11625,6 @@ Time Qed.
 End TM1499.
 
 
-Module TM1500.
-Definition tm := TM_from_str "1LB1LF_0LC1RB_1RA0LD_---1LE_0RF1LC_0RB1RF".
-Definition tm' := TM_from_str "1RB0LD_1LC1LF_0LA1RC_---1LE_0RF1LA_0RC1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCADEF") 6 14.
-Time Qed.
-End TM1500.
-
-
-Module TM1501.
-Definition tm := TM_from_str "1RB1LD_1LB1RC_1RF1LD_0RF0LE_0LD0RF_1RA---".
-Definition tm' := TM_from_str "1RB---_1RC1LE_1LC1RD_1RA1LE_0RA0LF_0LE0RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEFA") 4 9.
-Time Qed.
-End TM1501.
-
-
 Module TM1502.
 Definition tm := TM_from_str "1RB1LD_1RC0RA_1LA1RE_0LA0LB_0RF1RD_---0RA".
 Definition tm' := TM_from_str "1RB0RC_1LC1RE_1RA1LD_0LC0LA_0RF1RD_---0RC".
@@ -15143,16 +11633,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CABDEF") 139 179.
 Time Qed.
 End TM1502.
-
-
-Module TM1503.
-Definition tm := TM_from_str "1RB1LB_1RC1LE_1RD1RF_0LE1RE_0RC0LA_---0RD".
-Definition tm' := TM_from_str "1RB1RF_0LC1RC_0RA0LD_1RE1LE_1RA1LC_---0RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEABCF") 1 4.
-Time Qed.
-End TM1503.
 
 
 Module TM1504.
@@ -15195,16 +11675,6 @@ Time Qed.
 End TM1507.
 
 
-Module TM1508.
-Definition tm := TM_from_str "1LB0LB_1RC0LF_1RE0LD_0RE0LB_0RA1RD_---1LD".
-Definition tm' := TM_from_str "1RB0LF_1RC0LE_0RD1RE_1LA0LA_0RC0LA_---1LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABECF") 5 1.
-Time Qed.
-End TM1508.
-
-
 Module TM1509.
 Definition tm := TM_from_str "1LB1LF_0RC0LB_1RA0RD_1RE---_1LB1RF_1RC0LA".
 Definition tm' := TM_from_str "1RB---_1LC1RF_0RD0LC_1RE0RA_1LC1LF_1RD0LE".
@@ -15233,16 +11703,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FABCDE") 27 65.
 Time Qed.
 End TM1511.
-
-
-Module TM1512.
-Definition tm := TM_from_str "1RB1RE_0LC1RC_0RA0LD_1RE1LF_1RA0RB_---1LC".
-Definition tm' := TM_from_str "1RB1LF_1RC0RD_1RD1RB_0LE1RE_0RC0LA_---1LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 4 1.
-Time Qed.
-End TM1512.
 
 
 Module TM1513.
@@ -15315,16 +11775,6 @@ Time Qed.
 End TM1519.
 
 
-Module TM1520.
-Definition tm := TM_from_str "1LB0LE_0RC0LB_0LD1RC_1LF0RE_1RB---_0RF1LA".
-Definition tm' := TM_from_str "1RB---_0RC0LB_0LD1RC_1LE0RA_0RE1LF_1LB0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDAE") 6 1.
-Time Qed.
-End TM1520.
-
-
 Module TM1521.
 Definition tm := TM_from_str "1LB1RE_0LC---_1RD0LD_0RA1RF_0RF0RB_0LC0RD".
 Definition tm' := TM_from_str "1RB0LB_0RC1RF_1LD1RE_0LA---_0RF0RD_0LA0RB".
@@ -15333,16 +11783,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDABEF") 35 21.
 Time Qed.
 End TM1521.
-
-
-Module TM1522.
-Definition tm := TM_from_str "1RB---_1LC1LB_0RE0LD_0RB0LD_1RB1RF_0RA1RE".
-Definition tm' := TM_from_str "1RB1RE_1LC1LB_0RA0LD_0RB0LD_0RF1RA_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDAE") 1 1.
-Time Qed.
-End TM1522.
 
 
 Module TM1523.
@@ -15375,16 +11815,6 @@ Time Qed.
 End TM1525.
 
 
-Module TM1526.
-Definition tm := TM_from_str "1LB---_1LC0LB_0RD0LC_0RB1RE_1RF1LB_0RA1RD".
-Definition tm' := TM_from_str "1RB1LD_0RC1RF_1LD---_1LE0LD_0RF0LE_0RD1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEFAB") 5 7.
-Time Qed.
-End TM1526.
-
-
 Module TM1527.
 Definition tm := TM_from_str "1RB0RC_1LC1RE_1RA1LD_0LC0LA_0RF1RA_---0RC".
 Definition tm' := TM_from_str "1RB1LD_1RC0RA_1LA1RE_0LA0LB_0RF1RB_---0RA".
@@ -15395,26 +11825,6 @@ Time Qed.
 End TM1527.
 
 
-Module TM1528.
-Definition tm := TM_from_str "1RB0RE_0LC0LF_1RE0LD_0RE0LF_1RA---_1RC1LC".
-Definition tm' := TM_from_str "1RB---_1RC0RA_0LD0LF_1RA0LE_0RA0LF_1RD1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEAF") 5 1.
-Time Qed.
-End TM1528.
-
-
-Module TM1529.
-Definition tm := TM_from_str "1RB1RE_1LC0RA_1RE0LD_1LE---_0LB0LF_0LC1RC".
-Definition tm' := TM_from_str "1RB0LE_0LC0LF_1LA0RD_1RC1RB_1LB---_0LA1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DCAEBF") 1 4.
-Time Qed.
-End TM1529.
-
-
 Module TM1530.
 Definition tm := TM_from_str "1RB1LE_0RC0LD_1LD1RE_0LA1LB_1RC0LF_---1RB".
 Definition tm' := TM_from_str "1RB0LE_1LC1RA_0LF1LD_0RB0LC_---1RD_1RD1LA".
@@ -15423,46 +11833,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FDBCAE") 1 7.
 Time Qed.
 End TM1530.
-
-
-Module TM1531.
-Definition tm := TM_from_str "1RB0RF_0RC0LD_1LD1RA_0LE0RF_1RB0LB_0RB---".
-Definition tm' := TM_from_str "1RB0LB_0RC0LD_1LD1RE_0LA0RF_1RB0RF_0RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
-Time Qed.
-End TM1531.
-
-
-Module TM1532.
-Definition tm := TM_from_str "1LB0RC_1RA1LB_0LB0RD_1LE1RD_---0LF_1RC0LB".
-Definition tm' := TM_from_str "1RB0LC_0LC0RE_1RD1LC_1LC0RB_1LF1RE_---0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DCBEFA") 1 3.
-Time Qed.
-End TM1532.
-
-
-Module TM1533.
-Definition tm := TM_from_str "1RB0LF_1RC---_1RD0RD_1LE1RA_---1LA_0RB0LA".
-Definition tm' := TM_from_str "1RB---_1RC0RC_1LD1RE_---1LE_1RA0LF_0RA0LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 18 1.
-Time Qed.
-End TM1533.
-
-
-Module TM1534.
-Definition tm := TM_from_str "1LB0LC_0RC---_0RF0LD_0LE1LE_1RB0RC_1LA1RF".
-Definition tm' := TM_from_str "1RB0RC_0RC---_0RD0LF_1LE1RD_1LB0LC_0LA1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCFAD") 5 1.
-Time Qed.
-End TM1534.
 
 
 Module TM1535.
@@ -15525,16 +11895,6 @@ Time Qed.
 End TM1540.
 
 
-Module TM1541.
-Definition tm := TM_from_str "1LB0RE_0LC0RD_1RB1LC_1RA1LB_0RB0RF_0LD---".
-Definition tm' := TM_from_str "1RB1LC_1LC0RE_0LD0RA_1RC1LD_0RC0RF_0LA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 1 4.
-Time Qed.
-End TM1541.
-
-
 Module TM1542.
 Definition tm := TM_from_str "1RB1RF_1LC1RF_0LE1LD_0RE0RE_0RA0LB_1RD---".
 Definition tm' := TM_from_str "1RB---_0RC0RC_0RD0LE_1RE1RA_1LF1RA_0LC1LB".
@@ -15543,16 +11903,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DEFBCA") 30 24.
 Time Qed.
 End TM1542.
-
-
-Module TM1543.
-Definition tm := TM_from_str "1RB0RD_1LC0RA_1RB1LC_1LE1RD_0LA0LF_---0LC".
-Definition tm' := TM_from_str "1RB1LA_1LA0RC_1RB0RD_1LE1RD_0LC0LF_---0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CBADEF") 1 1.
-Time Qed.
-End TM1543.
 
 
 Module TM1544.
@@ -15583,16 +11933,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCDEAF") 118 58.
 Time Qed.
 End TM1546.
-
-
-Module TM1547.
-Definition tm := TM_from_str "1RB0LD_1RC0RC_1RD1RA_1LE0LF_---1LA_1LB1LA".
-Definition tm' := TM_from_str "1RB1RD_1LC0LF_---1LD_1RE0LB_1RA0RA_1LE1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEABCF") 31 5.
-Time Qed.
-End TM1547.
 
 
 Module TM1548.
@@ -15685,26 +12025,6 @@ Time Qed.
 End TM1556.
 
 
-Module TM1557.
-Definition tm := TM_from_str "1LB1RF_1RC0LC_0LD0RC_0LE---_1LA1LE_1RD1RF".
-Definition tm' := TM_from_str "1RB1RA_0LC---_1LD1LC_1LE1RA_1RF0LF_0LB0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEFBCA") 4 1.
-Time Qed.
-End TM1557.
-
-
-Module TM1558.
-Definition tm := TM_from_str "1LB0RB_1RC1RA_0LD1RB_1LB0LE_0RD0LF_---1LD".
-Definition tm' := TM_from_str "1RB1RF_0LC1RA_1LA0LD_0RC0LE_---1LC_1LA0RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 1 5.
-Time Qed.
-End TM1558.
-
-
 Module TM1559.
 Definition tm := TM_from_str "1LB---_1LC0LF_1LD0RF_1RE1RD_0LB0RE_1LA1LB".
 Definition tm' := TM_from_str "1RB1RA_0LC0RB_1LF0LD_1LE1LC_1LC---_1LA0RD".
@@ -15713,16 +12033,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "ECFABD") 1436 2289.
 Time Qed.
 End TM1559.
-
-
-Module TM1560.
-Definition tm := TM_from_str "1RB1LE_1RC0RB_1RD1RF_1LA0LE_1RB0LD_---0RA".
-Definition tm' := TM_from_str "1RB0LD_1RC0RB_1RD1RF_1LE0LA_1RB1LA_---0RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
-Time Qed.
-End TM1560.
 
 
 Module TM1561.
@@ -15745,26 +12055,6 @@ Time Qed.
 End TM1562.
 
 
-Module TM1563.
-Definition tm := TM_from_str "1RB0RB_0LC0LF_0RA1LD_1LE0LF_1RA---_1RE1LC".
-Definition tm' := TM_from_str "1RB1LE_1RC---_1RD0RD_0LE0LA_0RC1LF_1LB0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEFBA") 1 19.
-Time Qed.
-End TM1563.
-
-
-Module TM1564.
-Definition tm := TM_from_str "1RB0RE_0LC0RA_1LD1LC_1RB0LD_0RB1RF_0LD---".
-Definition tm' := TM_from_str "1RB0LA_0LC0RD_1LA1LC_1RB0RE_0RB1RF_0LA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DBCAEF") 1 1.
-Time Qed.
-End TM1564.
-
-
 Module TM1565.
 Definition tm := TM_from_str "1RB0LC_1RC1RA_1LD1LF_0RE0LD_1RF---_0RB1LC".
 Definition tm' := TM_from_str "1RB---_0RC1LD_1RD1RF_1LE1LB_0RA0LE_1RC0LD".
@@ -15773,16 +12063,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FCDEAB") 8 14.
 Time Qed.
 End TM1565.
-
-
-Module TM1566.
-Definition tm := TM_from_str "1RB---_1LC1LB_0RE0LD_0RB0LC_1RB1RF_0RA1RE".
-Definition tm' := TM_from_str "1RB1RE_1LC1LB_0RA0LD_0RB0LC_0RF1RA_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDAE") 1 1.
-Time Qed.
-End TM1566.
 
 
 Module TM1567.
@@ -15805,16 +12085,6 @@ Time Qed.
 End TM1568.
 
 
-Module TM1569.
-Definition tm := TM_from_str "1LB0RE_0LC0RD_1RB1LC_1RA1LB_0RB1RF_1LC---".
-Definition tm' := TM_from_str "1RB1LC_1LC0RE_0LD0RA_1RC1LD_0RC1RF_1LD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 1 4.
-Time Qed.
-End TM1569.
-
-
 Module TM1570.
 Definition tm := TM_from_str "1RB0LB_0LC0RF_1LA1LD_0RD0LE_1RC---_1RA0RF".
 Definition tm' := TM_from_str "1RB---_1LC1LF_1RD0LD_0LB0RE_1RC0RE_0RF0LA".
@@ -15823,16 +12093,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDBFAE") 6 1.
 Time Qed.
 End TM1570.
-
-
-Module TM1571.
-Definition tm := TM_from_str "1RB0RE_0RC1RB_1LD0RD_1LA0RF_1RB0LC_---0LE".
-Definition tm' := TM_from_str "1RB0LC_0RC1RB_1LD0RD_1LE0RF_1RB0RA_---0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
-Time Qed.
-End TM1571.
 
 
 Module TM1572.
@@ -15885,16 +12145,6 @@ Time Qed.
 End TM1576.
 
 
-Module TM1577.
-Definition tm := TM_from_str "1RB0LE_0LC0LF_1LA0RD_1RC0RF_1LB---_0LA1RA".
-Definition tm' := TM_from_str "1RB0RF_1LC0RA_1RE0LD_1LE---_0LB0LF_0LC1RC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CEBADF") 4 1.
-Time Qed.
-End TM1577.
-
-
 Module TM1578.
 Definition tm := TM_from_str "1LB1RD_1RC0LB_0LE0LA_0RE0RF_1RA1LB_1RE---".
 Definition tm' := TM_from_str "1RB0LA_0LC0LD_1RD1LA_1LA1RE_0RC0RF_1RC---".
@@ -15933,26 +12183,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
 Time Qed.
 End TM1581.
-
-
-Module TM1582.
-Definition tm := TM_from_str "1LB1RE_0LC0RE_1RC0LD_0RE0LB_1RF1LB_1RA---".
-Definition tm' := TM_from_str "1RB---_1LC1RD_0LE0RD_1RA1LC_1RE0LF_0RD0LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCEFDA") 1 4.
-Time Qed.
-End TM1582.
-
-
-Module TM1583.
-Definition tm := TM_from_str "1RB0RB_0LC1RB_1RF0LD_0RE1LE_1RA1LC_1RA---".
-Definition tm' := TM_from_str "1RB1LD_1RC0RC_0LD1RC_1RF0LE_0RA1LA_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEAF") 5 1.
-Time Qed.
-End TM1583.
 
 
 Module TM1584.
@@ -16015,16 +12245,6 @@ Time Qed.
 End TM1589.
 
 
-Module TM1590.
-Definition tm := TM_from_str "1RB0LE_0LC0LF_1LA0RD_1RC0RD_1LB---_0LA1RA".
-Definition tm' := TM_from_str "1RB0RA_1LC0RA_1RE0LD_1LE---_0LB0LF_0LC1RC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CEBADF") 4 1.
-Time Qed.
-End TM1590.
-
-
 Module TM1591.
 Definition tm := TM_from_str "1LB0LE_1RC0LD_1RD0RB_0LA0RC_1LD0LF_1RA---".
 Definition tm' := TM_from_str "1RB0RE_0LC0RA_1LE0LD_1LB0LF_1RA0LB_1RC---".
@@ -16055,16 +12275,6 @@ Time Qed.
 End TM1593.
 
 
-Module TM1594.
-Definition tm := TM_from_str "1LB1LF_1LC---_1RD1RC_1RE1RE_0LF0RE_0LD1LA".
-Definition tm' := TM_from_str "1RB1RA_1RC1RC_0LD0RC_0LB1LE_1LF1LD_1LA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EFABCD") 8 2.
-Time Qed.
-End TM1594.
-
-
 Module TM1595.
 Definition tm := TM_from_str "1LB1RA_0RC1RD_1LE0RD_1RC0LB_0LF0LA_---0LE".
 Definition tm' := TM_from_str "1RB0LE_1LC0RA_0LF0LD_1LE1RD_0RB1RA_---0LC".
@@ -16073,16 +12283,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DEBACF") 4 1.
 Time Qed.
 End TM1595.
-
-
-Module TM1596.
-Definition tm := TM_from_str "1LB1RC_0RA0LB_1LA0RD_1LA1RE_1RD0LF_---1LE".
-Definition tm' := TM_from_str "1RB0LF_1LC1RA_1LE1RD_1LC0RB_0RC0LE_---1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CEDBAF") 4 2.
-Time Qed.
-End TM1596.
 
 
 Module TM1597.
@@ -16133,16 +12333,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EFBCAD") 6 1.
 Time Qed.
 End TM1601.
-
-
-Module TM1602.
-Definition tm := TM_from_str "1LB1LA_1LC0LB_0RD0RE_---0RE_1RA1RF_0LB1RC".
-Definition tm' := TM_from_str "1RB1RF_1LC1LB_1LD0LC_0RE0RA_---0RA_0LC1RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEAF") 11 1.
-Time Qed.
-End TM1602.
 
 
 Module TM1603.
@@ -16203,26 +12393,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCEADF") 4 1.
 Time Qed.
 End TM1608.
-
-
-Module TM1609.
-Definition tm := TM_from_str "1LB---_0LC0RD_1RB1LC_1RE1LB_1LB0RF_0RB1RA".
-Definition tm' := TM_from_str "1RB1LC_1LC0RE_0LD0RA_1RC1LD_0RC1RF_1LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FCDABE") 1 4.
-Time Qed.
-End TM1609.
-
-
-Module TM1610.
-Definition tm := TM_from_str "1LB0RA_0LC1RA_0RD1LE_1RA---_0LF0LD_1RA0LB".
-Definition tm' := TM_from_str "1RB0LC_1LC0RB_0LD1RB_0RF1LE_0LA0LF_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDFEA") 4 3.
-Time Qed.
-End TM1610.
 
 
 Module TM1611.
@@ -16295,16 +12465,6 @@ Time Qed.
 End TM1617.
 
 
-Module TM1618.
-Definition tm := TM_from_str "1RB0LE_0RC1RF_0RD---_1RE1LE_1LA1LD_0RA0RF".
-Definition tm' := TM_from_str "1RB1LB_1LC1LA_1RD0LB_0RF1RE_0RC0RE_0RA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDFABE") 14 13.
-Time Qed.
-End TM1618.
-
-
 Module TM1619.
 Definition tm := TM_from_str "1LB1LA_0RC0LB_1RF0RD_1RE1RC_1RB---_1RA0LD".
 Definition tm' := TM_from_str "1RB0RE_1RC0LE_1LD1LC_0RA0LD_1RF1RA_1RD---".
@@ -16315,26 +12475,6 @@ Time Qed.
 End TM1619.
 
 
-Module TM1620.
-Definition tm := TM_from_str "1RB1RE_1RC0LF_1LD1LC_---0RA_1LB1RA_0LA0LA".
-Definition tm' := TM_from_str "1RB0LF_1LC1LB_---0RD_1RA1RE_1LA1RD_0LD0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 51 33.
-Time Qed.
-End TM1620.
-
-
-Module TM1621.
-Definition tm := TM_from_str "1LB1LA_0RC---_1RD1RC_1RE0LA_1LF0RC_0RE0LF".
-Definition tm' := TM_from_str "1RB0LE_1LC0RD_0RB0LC_1RA1RD_1LF1LE_0RD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EFDABC") 2 7.
-Time Qed.
-End TM1621.
-
-
 Module TM1622.
 Definition tm := TM_from_str "1RB1LD_1RC---_1LA1RC_1LE0LA_1RF0LB_1RA0RF".
 Definition tm' := TM_from_str "1RB0LD_1RC0RB_1RD1LF_1RE---_1LC1RE_1LA0LC".
@@ -16343,16 +12483,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDEFAB") 9 4.
 Time Qed.
 End TM1622.
-
-
-Module TM1623.
-Definition tm := TM_from_str "1RB1LC_1LA0RE_0LD0RA_1RC1LD_0RC0RF_1LC---".
-Definition tm' := TM_from_str "1RB1LA_0LA0RC_1RD1LB_1LC0RE_0RB0RF_1LB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDBAEF") 6 9.
-Time Qed.
-End TM1623.
 
 
 Module TM1624.
@@ -16375,16 +12505,6 @@ Time Qed.
 End TM1625.
 
 
-Module TM1626.
-Definition tm := TM_from_str "1RB1RC_0LC1LE_0RA0LD_1RE0LF_1RA1RD_---1LC".
-Definition tm' := TM_from_str "1RB0LF_1RC1RA_1RD1RE_0LE1LB_0RC0LA_---1LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 4 1.
-Time Qed.
-End TM1626.
-
-
 Module TM1627.
 Definition tm := TM_from_str "1RB---_1RC0RF_0LD1LF_0LF1LE_1RF0LA_1RB0LC".
 Definition tm' := TM_from_str "1RB0LC_1RC0RA_0LD1LA_0LA1LE_1RA0LF_1RB---".
@@ -16405,16 +12525,6 @@ Time Qed.
 End TM1628.
 
 
-Module TM1629.
-Definition tm := TM_from_str "1LB1RC_1RC0LE_0RD0LA_1LC1RD_0LC1LF_1LD---".
-Definition tm' := TM_from_str "1RB0LE_0RC0LD_1LB1RC_1LA1RB_0LB1LF_1LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 4 1.
-Time Qed.
-End TM1629.
-
-
 Module TM1630.
 Definition tm := TM_from_str "1RB1RB_1LC1RD_1LD0LC_1RE0RA_1RB0RF_1LE---".
 Definition tm' := TM_from_str "1RB0RE_1LC1RD_1LD0LC_1RA0RF_1LA---_1RB1RB".
@@ -16433,26 +12543,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DFABCE") 20 16.
 Time Qed.
 End TM1631.
-
-
-Module TM1632.
-Definition tm := TM_from_str "1RB0RE_0LC1RA_1RA1LD_1LC0LD_---1RF_1RB0RF".
-Definition tm' := TM_from_str "1RB0RA_0LC1RE_1RE1LD_1LC0LD_1RB0RF_---1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDFA") 1 1.
-Time Qed.
-End TM1632.
-
-
-Module TM1633.
-Definition tm := TM_from_str "1LB1RF_1LC---_0LD0RE_1RE1LD_0RA1LC_0RC0RB".
-Definition tm' := TM_from_str "1RB1LA_0RC1LE_1LD1RF_1LE---_0LA0RB_0RE0RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 2 6.
-Time Qed.
-End TM1633.
 
 
 Module TM1634.
@@ -16625,16 +12715,6 @@ Time Qed.
 End TM1650.
 
 
-Module TM1651.
-Definition tm := TM_from_str "1RB0RA_0LB0LC_1LD1LF_1RE---_1RA1RE_0RA1LB".
-Definition tm' := TM_from_str "1RB1RA_1RC0RB_0LC0LD_1LF1LE_0RB1LC_1RA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDFAE") 1 8.
-Time Qed.
-End TM1651.
-
-
 Module TM1652.
 Definition tm := TM_from_str "1LB1RA_1RC0LA_0LB1RD_1RE1RF_0RB0RD_---0LE".
 Definition tm' := TM_from_str "1RB0LC_0LA1RD_1LA1RC_1RE1RF_0RA0RD_---0LE".
@@ -16715,16 +12795,6 @@ Time Qed.
 End TM1659.
 
 
-Module TM1660.
-Definition tm := TM_from_str "1LB0RD_1LC1RD_1RD0LB_0RA0RE_0RF0LD_---0LD".
-Definition tm' := TM_from_str "1RB0LD_0RC0RE_1LD0RB_1LA1RB_0RF0LB_---0LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDABEF") 5 1.
-Time Qed.
-End TM1660.
-
-
 Module TM1661.
 Definition tm := TM_from_str "1RB---_1LC1LF_1RD0LD_0LB0RE_1RC0RE_0LD0LA".
 Definition tm' := TM_from_str "1RB0LB_0LC0RE_1LA1LD_0LB0LF_1RA0RE_1RC---".
@@ -16773,26 +12843,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EABDCF") 1 3.
 Time Qed.
 End TM1665.
-
-
-Module TM1666.
-Definition tm := TM_from_str "1RB0LF_1RC1LC_1RD1RE_0LB0RD_0RC0LA_---1LE".
-Definition tm' := TM_from_str "1RB1RD_0LC0RB_1RA1LA_0RA0LE_1RC0LF_---1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "ECABDF") 1 6.
-Time Qed.
-End TM1666.
-
-
-Module TM1667.
-Definition tm := TM_from_str "1RB0LE_1LC1RF_1RD1LD_0RA0RD_0LB0RC_0LA---".
-Definition tm' := TM_from_str "1RB1LB_0RC0RB_1RD0LE_1LA1RF_0LD0RA_0LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDABEF") 61 302.
-Time Qed.
-End TM1667.
 
 
 Module TM1668.
@@ -16895,16 +12945,6 @@ Time Qed.
 End TM1677.
 
 
-Module TM1678.
-Definition tm := TM_from_str "1LB0LC_0RC0RF_---0LD_1RE1LD_1LD0RB_1LA1RF".
-Definition tm' := TM_from_str "1RB1LA_1LA0RC_0RF0RD_1LE1RD_1LC0LF_---0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "ECFABD") 4 1.
-Time Qed.
-End TM1678.
-
-
 Module TM1679.
 Definition tm := TM_from_str "1RB---_0RC0LD_1LD1RF_0LE0RB_1RB0LB_0RD0RA".
 Definition tm' := TM_from_str "1RB0LB_0RC0LD_1LD1RE_0LA0RB_0RD0RF_1RB---".
@@ -16935,16 +12975,6 @@ Time Qed.
 End TM1681.
 
 
-Module TM1682.
-Definition tm := TM_from_str "1LB0RA_0LC1LD_1LD1RE_1RA1LC_1RF0RE_---0LB".
-Definition tm' := TM_from_str "1RB1LD_1LC0RB_0LD1LA_1LA1RE_1RF0RE_---0LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 11 9.
-Time Qed.
-End TM1682.
-
-
 Module TM1683.
 Definition tm := TM_from_str "1RB0RF_0LC0RA_1LE1LD_1LC0RE_1RB0LC_---1RE".
 Definition tm' := TM_from_str "1RB0LC_0LC0RE_1LA1LD_1LC0RA_1RB0RF_---1RA".
@@ -16953,16 +12983,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
 Time Qed.
 End TM1683.
-
-
-Module TM1684.
-Definition tm := TM_from_str "1LB1LD_0RC1LA_0LA1RA_0LB0RE_1RC1RF_---0LD".
-Definition tm' := TM_from_str "1RB1RF_0LC1RC_1LE1LD_0LE0RA_0RB1LC_---0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CEBDAF") 14 1.
-Time Qed.
-End TM1684.
 
 
 Module TM1685.
@@ -17005,16 +13025,6 @@ Time Qed.
 End TM1688.
 
 
-Module TM1689.
-Definition tm := TM_from_str "1RB0LB_1LC1RD_---1LD_0RE0LA_1RA1RF_1RB1LF".
-Definition tm' := TM_from_str "1RB1LA_1LC1RD_---1LD_0RE0LF_1RF1RA_1RB0LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM1689.
-
-
 Module TM1690.
 Definition tm := TM_from_str "1RB0RA_0LB1LC_0LD0RC_1LE0LF_1RA1LD_1LD---".
 Definition tm' := TM_from_str "1RB1LE_1RC0RB_0LC1LD_0LE0RD_1LA0LF_1LE---".
@@ -17043,16 +13053,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCDAEF") 4 3.
 Time Qed.
 End TM1692.
-
-
-Module TM1693.
-Definition tm := TM_from_str "1LB1RA_0RA0LC_1LD1RB_1RB0LE_0LB1LF_1RA---".
-Definition tm' := TM_from_str "1RB---_1LC1RB_0RB0LD_1LE1RC_1RC0LF_0LC1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEFA") 3 1.
-Time Qed.
-End TM1693.
 
 
 Module TM1694.
@@ -17085,26 +13085,6 @@ Time Qed.
 End TM1696.
 
 
-Module TM1697.
-Definition tm := TM_from_str "1RB1LC_0LA0RB_0LD1RC_1LE1LD_1RB1RF_---1RE".
-Definition tm' := TM_from_str "1RB1RF_0LC0RB_1RB1LD_0LE1RD_1LA1LE_---1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CBDEAF") 1 1.
-Time Qed.
-End TM1697.
-
-
-Module TM1698.
-Definition tm := TM_from_str "1LB1RA_1RC0LD_1RA0RB_0RC0LE_1RB1LF_---1LD".
-Definition tm' := TM_from_str "1RB0RC_1LC1RB_1RA0LD_0RA0LE_1RC1LF_---1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCADEF") 11 35.
-Time Qed.
-End TM1698.
-
-
 Module TM1699.
 Definition tm := TM_from_str "1RB0LA_0RC0RA_1LD1RE_1LA---_---1RF_1RB0RB".
 Definition tm' := TM_from_str "1RB0RB_0RC0RE_1LD1RF_1LE---_1RB0LE_---1RA".
@@ -17123,16 +13103,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EBCDFA") 1 1.
 Time Qed.
 End TM1700.
-
-
-Module TM1701.
-Definition tm := TM_from_str "1RB1LA_0RC1RC_1RD1RB_1RE0LA_1LF---_0RB0LF".
-Definition tm' := TM_from_str "1RB0LF_1LC---_0RD0LC_0RE1RE_1RA1RD_1RD1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDEABC") 1 6.
-Time Qed.
-End TM1701.
 
 
 Module TM1702.
@@ -17163,16 +13133,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDEFBA") 1 5.
 Time Qed.
 End TM1704.
-
-
-Module TM1705.
-Definition tm := TM_from_str "1LB0RC_1RC1LE_0LF1RD_0LB0RD_1RA0LE_---0RA".
-Definition tm' := TM_from_str "1RB1LF_0LC1RE_---0RD_1LA0RB_0LA0RE_1RD0LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABEFC") 1 4.
-Time Qed.
-End TM1705.
 
 
 Module TM1706.
@@ -17285,16 +13245,6 @@ Time Qed.
 End TM1716.
 
 
-Module TM1717.
-Definition tm := TM_from_str "1RB---_1RC1LB_0LB0RD_1RE1LC_0RC0RF_0RC1RA".
-Definition tm' := TM_from_str "1RB1LC_0RC0RE_0LD0RA_1RC1LD_0RC1RF_1RD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDCABE") 1 3.
-Time Qed.
-End TM1717.
-
-
 Module TM1718.
 Definition tm := TM_from_str "1RB0RE_1LC1RD_1LD0LC_1RA0RF_1RD---_0RE0LA".
 Definition tm' := TM_from_str "1RB0RF_1RC0RE_1LD1RA_1LA0LD_1RA---_0RE0LB".
@@ -17325,16 +13275,6 @@ Time Qed.
 End TM1720.
 
 
-Module TM1721.
-Definition tm := TM_from_str "1LB1RF_1RC0LB_1RD0LD_1LE0LC_---0RA_1RA1LC".
-Definition tm' := TM_from_str "1RB0LB_1LC0LA_---0RD_1LF1RE_1RD1LA_1RA0LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DFABCE") 5 1.
-Time Qed.
-End TM1721.
-
-
 Module TM1722.
 Definition tm := TM_from_str "1LB1RF_1RC0LE_0LD0RD_1RC1LE_0LA1LA_0RC---".
 Definition tm' := TM_from_str "1RB0LD_0LC0RC_1RB1LD_0LE1LE_1LA1RF_0RB---".
@@ -17355,16 +13295,6 @@ Time Qed.
 End TM1723.
 
 
-Module TM1724.
-Definition tm := TM_from_str "1RB1LF_1RC0RC_0LD1RC_1RA0LE_0RA1LA_---0LE".
-Definition tm' := TM_from_str "1RB0RB_0LC1RB_1RE0LD_0RE1LE_1RA1LF_---0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 1 5.
-Time Qed.
-End TM1724.
-
-
 Module TM1725.
 Definition tm := TM_from_str "1LB0RA_1RC0LB_1RE0RD_1LA---_1LF0RE_1RA0LF".
 Definition tm' := TM_from_str "1RB0RF_1LC0RB_1RD0LC_1LE0RD_1RA0LE_1LD---".
@@ -17373,16 +13303,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DEAFBC") 5 5.
 Time Qed.
 End TM1725.
-
-
-Module TM1726.
-Definition tm := TM_from_str "1RB1LD_1LC0RE_1RD1LC_0LC0RA_0RD1RF_1RC---".
-Definition tm' := TM_from_str "1RB---_1RC1LB_0LB0RD_1RE1LC_1LB0RF_0RC1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEBCFA") 2 4.
-Time Qed.
-End TM1726.
 
 
 Module TM1727.
@@ -17403,16 +13323,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDBEAF") 21 27.
 Time Qed.
 End TM1728.
-
-
-Module TM1729.
-Definition tm := TM_from_str "1RB1RE_1LC0RA_1RB0LD_1LE1LC_1RA0RF_---0LD".
-Definition tm' := TM_from_str "1RB0LC_1LA0RE_1LD1LA_1RE0RF_1RB1RD_---0LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBACDF") 1 1.
-Time Qed.
-End TM1729.
 
 
 Module TM1730.
@@ -17535,16 +13445,6 @@ Time Qed.
 End TM1741.
 
 
-Module TM1742.
-Definition tm := TM_from_str "1RB1RA_1RC1RF_1LD0RE_0RC0LD_1RA1LE_1LE---".
-Definition tm' := TM_from_str "1RB1RF_1LC0RD_0RB0LC_1RE1LD_1RA1RE_1LD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 9 8.
-Time Qed.
-End TM1742.
-
-
 Module TM1743.
 Definition tm := TM_from_str "1LB0RD_0LC0LA_1LD1RA_0RE---_0LA1RF_1RE0RC".
 Definition tm' := TM_from_str "1RB0RF_0LC1RA_1LE0RD_0RB---_0LF0LC_1LD1RC".
@@ -17573,16 +13473,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DFBACE") 2 4.
 Time Qed.
 End TM1745.
-
-
-Module TM1746.
-Definition tm := TM_from_str "1RB1LB_1RC0LF_1RD---_1RE0RD_0LB0LA_0RC0LA".
-Definition tm' := TM_from_str "1RB---_1RC0RB_0LD0LF_1RA0LE_0RA0LF_1RD1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDABCE") 1 6.
-Time Qed.
-End TM1746.
 
 
 Module TM1747.
@@ -17625,16 +13515,6 @@ Time Qed.
 End TM1750.
 
 
-Module TM1751.
-Definition tm := TM_from_str "1LB0LF_0RC0RE_1LF0LD_1RE---_0RB0LC_1LA0LD".
-Definition tm' := TM_from_str "1RB---_0RC0LD_0RD0RB_1LE0LA_1LF0LA_1LC0LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FCDABE") 4 1.
-Time Qed.
-End TM1751.
-
-
 Module TM1752.
 Definition tm := TM_from_str "1RB1RE_1RC1RB_1LD1LC_0LE0LD_0RF0RA_0RA---".
 Definition tm' := TM_from_str "1RB1RA_1LC1LB_0LD0LC_0RE0RF_0RF---_1RA1RD".
@@ -17675,16 +13555,6 @@ Time Qed.
 End TM1755.
 
 
-Module TM1756.
-Definition tm := TM_from_str "1LB1LA_0RC1RC_1RD1RB_1RE0LA_1LF---_0RB0LF".
-Definition tm' := TM_from_str "1RB0LF_1LC---_0RD0LC_0RE1RE_1RA1RD_1LD1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDEABC") 1 4.
-Time Qed.
-End TM1756.
-
-
 Module TM1757.
 Definition tm := TM_from_str "1LB---_1LC0RB_1LD1RC_0LE1LF_1RB0LD_0LA1LE".
 Definition tm' := TM_from_str "1RB0LD_1LC0RB_1LD1RC_0LA1LE_0LF1LA_1LB---".
@@ -17715,16 +13585,6 @@ Time Qed.
 End TM1759.
 
 
-Module TM1760.
-Definition tm := TM_from_str "1RB1RF_0LC0RB_1RB1LD_0LE1LE_1LA1LE_---1RA".
-Definition tm' := TM_from_str "1RB1LC_0LA0RB_0LD1LD_1LE1LD_1RB1RF_---1RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBACDF") 1 1.
-Time Qed.
-End TM1760.
-
-
 Module TM1761.
 Definition tm := TM_from_str "1LB1LE_1RC0LE_1RD0RC_1RA1RF_0LC0LA_1RB---".
 Definition tm' := TM_from_str "1RB0RA_1RC1RF_1LD1LE_1RA0LE_0LA0LC_1RD---".
@@ -17743,16 +13603,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
 Time Qed.
 End TM1762.
-
-
-Module TM1763.
-Definition tm := TM_from_str "1LB1RC_1RA1RD_1RB0LC_---0RE_1LF0RA_1LC---".
-Definition tm' := TM_from_str "1RB0LA_1RC1RD_1LB1RA_---0RE_1LF0RC_1LA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CBADEF") 32 20.
-Time Qed.
-End TM1763.
 
 
 Module TM1764.
@@ -17845,26 +13695,6 @@ Time Qed.
 End TM1772.
 
 
-Module TM1773.
-Definition tm := TM_from_str "1RB0RB_1LC0RA_---0LD_1LE1LD_1RB1RF_0LC1RF".
-Definition tm' := TM_from_str "1RB1RF_1LC0RE_---0LD_1LA1LD_1RB0RB_0LC1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
-Time Qed.
-End TM1773.
-
-
-Module TM1774.
-Definition tm := TM_from_str "1LB---_1RC1RF_1LE0RD_0LC0RC_0LA1LA_1LC0RF".
-Definition tm' := TM_from_str "1RB1RF_1LC0RE_0LD1LD_1LA---_0LB0RB_1LB0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABECF") 4 1.
-Time Qed.
-End TM1774.
-
-
 Module TM1775.
 Definition tm := TM_from_str "1LB0LA_1RC0LA_1RE0LD_1LF0RE_1RD0RC_---0LB".
 Definition tm' := TM_from_str "1RB0RE_1LC0RA_---0LD_1RE0LF_1RA0LB_1LD0LF".
@@ -17925,16 +13755,6 @@ Time Qed.
 End TM1780.
 
 
-Module TM1781.
-Definition tm := TM_from_str "1RB---_1RC0LD_1LD0RC_0LE1RC_0RB1LF_0LB1LA".
-Definition tm' := TM_from_str "1RB0LC_1LC0RB_0LD1RB_0RA1LE_0LA1LF_1RA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 13 10.
-Time Qed.
-End TM1781.
-
-
 Module TM1782.
 Definition tm := TM_from_str "1RB0LD_1LC0RF_1LE1LD_0LC---_1LA0LB_1RB0RF".
 Definition tm' := TM_from_str "1RB0RA_1LC0RA_1LE1LD_0LC---_1LF0LB_1RB0LD".
@@ -17943,16 +13763,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
 Time Qed.
 End TM1782.
-
-
-Module TM1783.
-Definition tm := TM_from_str "1RB1LC_1RC0RE_1LD0RB_1RA0LE_1LA1LF_0LC---".
-Definition tm' := TM_from_str "1RB0RD_1LC0RA_1RE0LD_1LE1LF_1RA1LB_0LB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 20 13.
-Time Qed.
-End TM1783.
 
 
 Module TM1784.
@@ -18005,16 +13815,6 @@ Time Qed.
 End TM1788.
 
 
-Module TM1789.
-Definition tm := TM_from_str "1RB0LC_1LC0RB_0LF0RD_0LA1LE_1RB---_0RA1LD".
-Definition tm' := TM_from_str "1RB---_1LC0RB_0LE0RD_0LF1LA_0RF1LD_1RB0LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDAE") 1 1.
-Time Qed.
-End TM1789.
-
-
 Module TM1790.
 Definition tm := TM_from_str "1LB---_1RC0LF_0LE0RD_1RE1RA_1LB0RF_0RC0LE".
 Definition tm' := TM_from_str "1RB0LD_0LC0RE_1LA0RD_0RB0LC_1RC1RF_1LA---".
@@ -18025,16 +13825,6 @@ Time Qed.
 End TM1790.
 
 
-Module TM1791.
-Definition tm := TM_from_str "1LB1RC_1RC0LE_0RA1RD_0LB1RC_---1LF_0RD1LB".
-Definition tm' := TM_from_str "1RB0LE_0RC1RD_1LA1RB_0LA1RB_---1LF_0RD1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 8 1.
-Time Qed.
-End TM1791.
-
-
 Module TM1792.
 Definition tm := TM_from_str "1LB---_1RC1LD_1RA0RB_1RC0LE_1RF0LF_0LB0LE".
 Definition tm' := TM_from_str "1RB0LB_0LC0LA_1RE1LD_1RE0LA_1RF0RC_1LC---".
@@ -18043,26 +13833,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FCEDAB") 2 4.
 Time Qed.
 End TM1792.
-
-
-Module TM1793.
-Definition tm := TM_from_str "1LB---_0LC0RD_1RB1LC_1RE1LB_1RB0RF_0RB0RA".
-Definition tm' := TM_from_str "1RB1LC_1RC0RE_0LD0RA_1RC1LD_0RC0RF_1LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FCDABE") 4 9.
-Time Qed.
-End TM1793.
-
-
-Module TM1794.
-Definition tm := TM_from_str "1RB---_0LC0LA_1RF1RD_1LE0RD_1LB1LC_0LE0RF".
-Definition tm' := TM_from_str "1RB1RF_0LC0RB_1LD1LA_0LA0LE_1RD---_1LC0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EDAFCB") 11 10.
-Time Qed.
-End TM1794.
 
 
 Module TM1795.
@@ -18135,16 +13905,6 @@ Time Qed.
 End TM1801.
 
 
-Module TM1802.
-Definition tm := TM_from_str "1LB1RC_0RA0LB_0RD0LD_1RA0LE_1RD0LF_1LD---".
-Definition tm' := TM_from_str "1RB0LE_1LC1RD_0RB0LC_0RA0LA_1RA0LF_1LA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 12 19.
-Time Qed.
-End TM1802.
-
-
 Module TM1803.
 Definition tm := TM_from_str "1RB0LE_1LC1RF_0LD0LC_1RD0RA_1LB---_1RA0RA".
 Definition tm' := TM_from_str "1RB0RB_1RC0LF_1LD1RA_0LE0LD_1RE0RB_1LC---".
@@ -18153,26 +13913,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCDEFA") 37 49.
 Time Qed.
 End TM1803.
-
-
-Module TM1804.
-Definition tm := TM_from_str "1RB1RE_0LC1RC_0RA0LD_1RE1LF_1RA0LB_---1LC".
-Definition tm' := TM_from_str "1RB1LF_1RC0LD_1RD1RB_0LE1RE_0RC0LA_---1LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 4 1.
-Time Qed.
-End TM1804.
-
-
-Module TM1805.
-Definition tm := TM_from_str "1LB0RB_1RC0LE_1RD1RD_0LB1RB_1LF1LA_---1RA".
-Definition tm' := TM_from_str "1RB0LD_1RC1RC_0LA1RA_1LF1LE_1LA0RA_---1RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 3 2.
-Time Qed.
-End TM1805.
 
 
 Module TM1806.
@@ -18193,26 +13933,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DBACEF") 1 1.
 Time Qed.
 End TM1807.
-
-
-Module TM1808.
-Definition tm := TM_from_str "1LB---_0LC1LC_1LD0LA_1RE1RF_1LA0RF_1RB0RE".
-Definition tm' := TM_from_str "1RB0RF_0LC1LC_1LE0LD_1LB---_1RF1RA_1LD0RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DBCEFA") 1 4.
-Time Qed.
-End TM1808.
-
-
-Module TM1809.
-Definition tm := TM_from_str "1LB0RE_1RC1LB_0LB0RD_1RA1LC_0RC0RF_0LD---".
-Definition tm' := TM_from_str "1RB1LA_0LA0RC_1RD1LB_1LA0RE_0RB0RF_0LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 1 3.
-Time Qed.
-End TM1809.
 
 
 Module TM1810.
@@ -18245,26 +13965,6 @@ Time Qed.
 End TM1812.
 
 
-Module TM1813.
-Definition tm := TM_from_str "1LB1RE_1RC0LB_0RE1LD_---0RB_1RA1LF_0LC0LF".
-Definition tm' := TM_from_str "1RB0LA_0RC1LF_1RD1LE_1LA1RC_0LB0LE_---0RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABFCE") 6 1.
-Time Qed.
-End TM1813.
-
-
-Module TM1814.
-Definition tm := TM_from_str "1RB1RF_1LC0RE_1RE0LD_0RA1LC_1RA1RC_1LD---".
-Definition tm' := TM_from_str "1RB1RD_1RC1RF_1LD0RA_1RA0LE_0RB1LD_1LE---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEAF") 205 89.
-Time Qed.
-End TM1814.
-
-
 Module TM1815.
 Definition tm := TM_from_str "1RB0LC_1RC0RD_1RD0LC_1LE1RF_---1LA_1RB0RF".
 Definition tm' := TM_from_str "1RB0RA_1RC0RD_1RD0LC_1LE1RA_---1LF_1RB0LC".
@@ -18273,16 +13973,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
 Time Qed.
 End TM1815.
-
-
-Module TM1816.
-Definition tm := TM_from_str "1LB1LC_1RC0LD_1RE0LB_0RC0LB_0RF1RF_1RA---".
-Definition tm' := TM_from_str "1RB0LE_0RC1RC_1RD---_1LE1LA_1RA0LF_0RA0LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEAFBC") 6 1.
-Time Qed.
-End TM1816.
 
 
 Module TM1817.
@@ -18325,26 +14015,6 @@ Time Qed.
 End TM1820.
 
 
-Module TM1821.
-Definition tm := TM_from_str "1RB0RE_1LC1LB_1LD0LC_1RA0LA_0RF---_1RB1RF".
-Definition tm' := TM_from_str "1RB0LB_1RC0RE_1LD1LC_1LA0LD_0RF---_1RC1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 67 26.
-Time Qed.
-End TM1821.
-
-
-Module TM1822.
-Definition tm := TM_from_str "1RB0LF_1RC0LA_1LD1RE_0RC0LD_0RB0LB_1LB---".
-Definition tm' := TM_from_str "1RB0LE_1LC1RD_0RB0LC_0RA0LA_1RA0LF_1LA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 1 10.
-Time Qed.
-End TM1822.
-
-
 Module TM1823.
 Definition tm := TM_from_str "1LB1LE_1RC1RE_1LA0RD_1RB1RB_1RD0RF_---0LC".
 Definition tm' := TM_from_str "1RB1RB_1RC1RE_1LD0RA_1LB1LE_1RA0RF_---0LC".
@@ -18353,16 +14023,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DBCAEF") 394 358.
 Time Qed.
 End TM1823.
-
-
-Module TM1824.
-Definition tm := TM_from_str "1RB1RF_0LC0RB_1RB1LD_0LE1LE_1LA1RC_---1RA".
-Definition tm' := TM_from_str "1RB1LC_0LA0RB_0LD1LD_1LE1RA_1RB1RF_---1RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBACDF") 1 1.
-Time Qed.
-End TM1824.
 
 
 Module TM1825.
@@ -18375,26 +14035,6 @@ Time Qed.
 End TM1825.
 
 
-Module TM1826.
-Definition tm := TM_from_str "1RB1RA_1RC0LA_1LD1LC_0RE0LD_1RF---_0RB1RB".
-Definition tm' := TM_from_str "1RB0LF_1LC1LB_0RD0LC_1RE---_0RA1RA_1RA1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 10 6.
-Time Qed.
-End TM1826.
-
-
-Module TM1827.
-Definition tm := TM_from_str "1RB1LA_0LA0RC_1RD1LB_1RB0RE_0RB1RF_1LB---".
-Definition tm' := TM_from_str "1RB0RE_0LC0RD_1RB1LC_1RA1LB_0RB1RF_1LB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CBDAEF") 1 1.
-Time Qed.
-End TM1827.
-
-
 Module TM1828.
 Definition tm := TM_from_str "1LB0RF_1LC0LA_0RD0LC_1RE0RD_1RB1RD_1RA---".
 Definition tm' := TM_from_str "1RB---_1LC0RA_1LD0LB_0RE0LD_1RF0RE_1RC1RE".
@@ -18403,26 +14043,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCDEFA") 94 88.
 Time Qed.
 End TM1828.
-
-
-Module TM1829.
-Definition tm := TM_from_str "1RB0LF_0LC0RB_1LA1LD_1LE1LD_1LC1RE_1RB---".
-Definition tm' := TM_from_str "1RB---_0LC0RB_1LF1LD_1LE1LD_1LC1RE_1RB0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM1829.
-
-
-Module TM1830.
-Definition tm := TM_from_str "1LB0RE_0LC0RD_1RB1LC_1RA1LB_0RB0RF_1LB---".
-Definition tm' := TM_from_str "1RB1LC_1LC0RE_0LD0RA_1RC1LD_0RC0RF_1LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 1 4.
-Time Qed.
-End TM1830.
 
 
 Module TM1831.
@@ -18475,16 +14095,6 @@ Time Qed.
 End TM1835.
 
 
-Module TM1836.
-Definition tm := TM_from_str "1LB1LB_0LC1LC_1LD1LF_1RE1RD_0LA0RE_---1RA".
-Definition tm' := TM_from_str "1RB1RA_0LC0RB_1LD1LD_0LE1LE_1LA1LF_---1RC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 1 3.
-Time Qed.
-End TM1836.
-
-
 Module TM1837.
 Definition tm := TM_from_str "1LB0RD_0RC0LE_1RA0LD_0LB1RF_1LC1RA_0LA---".
 Definition tm' := TM_from_str "1RB0LE_1LC0RE_0RA0LD_1LA1RB_0LC1RF_0LB---".
@@ -18493,56 +14103,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCAEDF") 6 1.
 Time Qed.
 End TM1837.
-
-
-Module TM1838.
-Definition tm := TM_from_str "1RB1LC_1LA0RD_0LB0LF_1RB0RE_1RD1RA_0LC---".
-Definition tm' := TM_from_str "1RB0RE_1LC0RA_1RB1LD_0LB0LF_1RA1RC_0LD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CBDAEF") 1 1.
-Time Qed.
-End TM1838.
-
-
-Module TM1839.
-Definition tm := TM_from_str "1LB1RE_1RC1LA_1LD0RC_0LA0RE_0RF0RD_---0LA".
-Definition tm' := TM_from_str "1RB1LE_1LC0RB_0LE0RD_0RF0RC_1LA1RD_---0LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 1 6.
-Time Qed.
-End TM1839.
-
-
-Module TM1840.
-Definition tm := TM_from_str "1RB0LE_0RC1LD_0LD1RD_1RE0LF_1RC1RA_---1LB".
-Definition tm' := TM_from_str "1RB0LD_1RC1RF_0LA1RA_---1LE_0RC1LA_1RE0LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FECABD") 3 7.
-Time Qed.
-End TM1840.
-
-
-Module TM1841.
-Definition tm := TM_from_str "1RB1LA_1RC1RB_1RD0LA_1LE1RE_0RF0LE_0RB---".
-Definition tm' := TM_from_str "1RB0LF_1LC1RC_0RD0LC_0RE---_1RA1RE_1RE1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FEABCD") 1 6.
-Time Qed.
-End TM1841.
-
-
-Module TM1842.
-Definition tm := TM_from_str "1RB0RD_0LC0LD_---1LA_0LB0RE_1RF1LD_1LC1RE".
-Definition tm' := TM_from_str "1RB1LF_1LC1RA_---1LD_1RE0RF_0LC0LF_0LE0RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DECFAB") 7 1.
-Time Qed.
-End TM1842.
 
 
 Module TM1843.
@@ -18665,16 +14225,6 @@ Time Qed.
 End TM1854.
 
 
-Module TM1855.
-Definition tm := TM_from_str "1RB1RF_0LC0RB_1LE1LD_1LA1LD_0LA---_1RD1RA".
-Definition tm' := TM_from_str "1RB1RC_1LC1LB_1RD1RA_0LE0RD_1LF1LB_0LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEBFA") 14 8.
-Time Qed.
-End TM1855.
-
-
 Module TM1856.
 Definition tm := TM_from_str "1LB1RF_0RC0LB_1RE0RD_1RA---_1LB1LF_1RC0LE".
 Definition tm' := TM_from_str "1RB---_1LC1RF_0RD0LC_1RE0RA_1LC1LF_1RD0LE".
@@ -18695,16 +14245,6 @@ Time Qed.
 End TM1857.
 
 
-Module TM1858.
-Definition tm := TM_from_str "1LB1RA_0RA0LC_1LD1RB_0LB0LE_0LB1LF_1RA---".
-Definition tm' := TM_from_str "1RB---_1LC1RB_0RB0LD_1LE1RC_0LC0LF_0LC1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEFA") 3 1.
-Time Qed.
-End TM1858.
-
-
 Module TM1859.
 Definition tm := TM_from_str "1LB1RF_0RC0LD_---1RD_1LE0RA_1LA0LD_1RA0RB".
 Definition tm' := TM_from_str "1RB0RC_1LC1RA_0RF0LD_1LE0RB_1LB0LD_---1RD".
@@ -18723,26 +14263,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CBDEAF") 1 1.
 Time Qed.
 End TM1860.
-
-
-Module TM1861.
-Definition tm := TM_from_str "1LB---_1RC0LB_0RE0LD_0RF1RA_0LA1RD_1LB0RC".
-Definition tm' := TM_from_str "1RB0LA_0RC0LE_0LD1RE_1LA---_0RF1RD_1LA0RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABECF") 4 3.
-Time Qed.
-End TM1861.
-
-
-Module TM1862.
-Definition tm := TM_from_str "1LB0RE_1RC1LB_0LB0RD_1RA1LC_0RC1RF_1RB---".
-Definition tm' := TM_from_str "1RB1LA_0LA0RC_1RD1LB_1LA0RE_0RB1RF_1RA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 1 3.
-Time Qed.
-End TM1862.
 
 
 Module TM1863.
@@ -18805,16 +14325,6 @@ Time Qed.
 End TM1868.
 
 
-Module TM1869.
-Definition tm := TM_from_str "1RB1RF_0LC0RB_0RD1LC_1RA0LE_1LB---_1RB0RE".
-Definition tm' := TM_from_str "1RB0RE_0LC0RB_0RD1LC_1RF0LE_1LB---_1RB1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM1869.
-
-
 Module TM1870.
 Definition tm := TM_from_str "1LB1LE_1RC0LD_1RD0RB_0LA1LB_1RB0LF_0RD---".
 Definition tm' := TM_from_str "1RB0RE_0LC1LE_1LE1LD_1RE0LF_1RA0LB_0RB---".
@@ -18843,16 +14353,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DEBCAF") 2 3.
 Time Qed.
 End TM1872.
-
-
-Module TM1873.
-Definition tm := TM_from_str "1LB1RF_0RC1LB_1RA0LD_1LE---_0LB0RE_1RE0RD".
-Definition tm' := TM_from_str "1RB0RE_0LC0RB_0RD1LC_1RF0LE_1LB---_1LC1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FCDEBA") 1 3.
-Time Qed.
-End TM1873.
 
 
 Module TM1874.
@@ -18885,36 +14385,6 @@ Time Qed.
 End TM1876.
 
 
-Module TM1877.
-Definition tm := TM_from_str "1RB0LF_1RC1RF_1RD---_1LE0RF_0RB0LE_1RB1LA".
-Definition tm' := TM_from_str "1RB1LF_1RC1RA_1RD---_1LE0RA_0RB0LE_1RB0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM1877.
-
-
-Module TM1878.
-Definition tm := TM_from_str "1LB1LF_1RC0LA_0LB0RD_1RE1RC_1LA0LC_1LA---".
-Definition tm' := TM_from_str "1RB0LC_0LA0RD_1LA1LF_1RE1RB_1LC0LB_1LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 1 4.
-Time Qed.
-End TM1878.
-
-
-Module TM1879.
-Definition tm := TM_from_str "1RB0LE_1RC0LD_1RD0LB_0LA0RC_1RB1LF_---1LA".
-Definition tm' := TM_from_str "1RB1LF_1RC0LD_1RD0LB_0LE0RC_1RB0LA_---1LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
-Time Qed.
-End TM1879.
-
-
 Module TM1880.
 Definition tm := TM_from_str "1LB1RC_1LC0LB_1RD0RF_1RA1RE_1LC0RD_---1LE".
 Definition tm' := TM_from_str "1RB0RF_1RC1RE_1LD1RA_1LA0LD_1LA0RB_---1LE".
@@ -18945,16 +14415,6 @@ Time Qed.
 End TM1882.
 
 
-Module TM1883.
-Definition tm := TM_from_str "1LB1LE_1LC1LF_1RD1RC_0LE0RD_0LC1LA_1RC---".
-Definition tm' := TM_from_str "1RB---_1RC1RB_0LD0RC_0LB1LE_1LF1LD_1LB1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EFBCDA") 7 1.
-Time Qed.
-End TM1883.
-
-
 Module TM1884.
 Definition tm := TM_from_str "1RB0LD_1LC1RA_1RE0RD_---1LB_1LA1RF_1RC0RE".
 Definition tm' := TM_from_str "1RB0RC_1RC0RE_1LD1RA_1RF0LE_---1LF_1LB1RD".
@@ -18975,16 +14435,6 @@ Time Qed.
 End TM1885.
 
 
-Module TM1886.
-Definition tm := TM_from_str "1RB0LF_0LC0RB_1LA1LD_1LE1LC_1LC1RE_1RB---".
-Definition tm' := TM_from_str "1RB---_0LC0RB_1LF1LD_1LE1LC_1LC1RE_1RB0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM1886.
-
-
 Module TM1887.
 Definition tm := TM_from_str "1RB1RF_1RC1LC_1LD0RD_1RA0LE_0RA0LB_---1RD".
 Definition tm' := TM_from_str "1RB1LB_1LC0RC_1RE0LD_0RE0LA_1RA1RF_---1RC".
@@ -18993,16 +14443,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EABCDF") 1 10.
 Time Qed.
 End TM1887.
-
-
-Module TM1888.
-Definition tm := TM_from_str "1RB1RC_1RC0RD_0LD1RA_---0LE_0RA1LF_1RC1LD".
-Definition tm' := TM_from_str "1RB0RC_0LC1RE_---0LD_0RE1LF_1RA1RB_1RB1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 1 5.
-Time Qed.
-End TM1888.
 
 
 Module TM1889.
@@ -19055,16 +14495,6 @@ Time Qed.
 End TM1893.
 
 
-Module TM1894.
-Definition tm := TM_from_str "1LB1RF_1RC0LD_1RD1RA_1LE0LB_---0RA_1RA0LC".
-Definition tm' := TM_from_str "1RB1RD_1LC0LF_---0RD_1LF1RE_1RD0LA_1RA0LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DFABCE") 3 5.
-Time Qed.
-End TM1894.
-
-
 Module TM1895.
 Definition tm := TM_from_str "1RB1LC_1LA0RD_1LA0LA_1RB1LE_1RF0LB_---1RE".
 Definition tm' := TM_from_str "1RB1LE_1LC0RA_1RB1LD_1LC0LC_1RF0LB_---1RE".
@@ -19115,26 +14545,6 @@ Time Qed.
 End TM1899.
 
 
-Module TM1900.
-Definition tm := TM_from_str "1RB---_0LC1RE_---0LD_1RE1LD_1RA0RF_1LB1RF".
-Definition tm' := TM_from_str "1RB1LA_1RC0RF_1RD---_0LE1RB_---0LA_1LD1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 4 1.
-Time Qed.
-End TM1900.
-
-
-Module TM1901.
-Definition tm := TM_from_str "1RB---_1LC1RE_1LD0LC_1LA0LE_1RB0RF_1RE0RC".
-Definition tm' := TM_from_str "1RB0RF_1LC1RA_1LD0LC_1LE0LA_1RB---_1RA0RC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
-Time Qed.
-End TM1901.
-
-
 Module TM1902.
 Definition tm := TM_from_str "1RB1LA_1LB0RC_1LD1RC_1LF1LE_1RA0LA_---0LC".
 Definition tm' := TM_from_str "1RB0LB_1RC1LB_1LC0RD_1LE1RD_1LF1LA_---0LD".
@@ -19143,16 +14553,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCDEAF") 21 15.
 Time Qed.
 End TM1902.
-
-
-Module TM1903.
-Definition tm := TM_from_str "1LB0RC_1RC0LB_0RF0LD_0RA1RE_1LB---_0LE1RD".
-Definition tm' := TM_from_str "1RB0LA_0RC0LE_0LD1RE_1LA---_0RF1RD_1LA0RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABEDC") 4 3.
-Time Qed.
-End TM1903.
 
 
 Module TM1904.
@@ -19165,16 +14565,6 @@ Time Qed.
 End TM1904.
 
 
-Module TM1905.
-Definition tm := TM_from_str "1LB1RD_1RC0LE_1LD1RC_0RC0LA_0LD0LF_1RB---".
-Definition tm' := TM_from_str "1RB---_1RC0LF_1LD1RC_0RC0LE_1LB1RD_0LD0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDFA") 3 2.
-Time Qed.
-End TM1905.
-
-
 Module TM1906.
 Definition tm := TM_from_str "1LB0LE_0RC1RE_0RE1RD_1LE0RF_1LA0RB_1RE---".
 Definition tm' := TM_from_str "1RB---_1LC0RD_1LD0LB_0RE1RB_0RB1RF_1LB0RA".
@@ -19185,16 +14575,6 @@ Time Qed.
 End TM1906.
 
 
-Module TM1907.
-Definition tm := TM_from_str "1RB1RE_0LC1RB_0RA0LD_1RE1LF_1RA0RB_---1LC".
-Definition tm' := TM_from_str "1RB1LF_1RC0RD_1RD1RB_0LE1RD_0RC0LA_---1LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 4 1.
-Time Qed.
-End TM1907.
-
-
 Module TM1908.
 Definition tm := TM_from_str "1RB0LD_1RC0RF_1LD0RA_0RE0LD_0LC1LB_0RC---".
 Definition tm' := TM_from_str "1RB0RF_1LC0RE_0RD0LC_0LB1LA_1RA0LC_0RB---".
@@ -19203,16 +14583,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EABCDF") 86 180.
 Time Qed.
 End TM1908.
-
-
-Module TM1909.
-Definition tm := TM_from_str "1RB1LD_1RC0RC_1LA1RD_1RF0LE_0RA0LD_1RB---".
-Definition tm' := TM_from_str "1RB0LF_1RC---_1RD0RD_1LE1RA_1RC1LA_0RE0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "ECDAFB") 1 18.
-Time Qed.
-End TM1909.
 
 
 Module TM1910.
@@ -19255,16 +14625,6 @@ Time Qed.
 End TM1913.
 
 
-Module TM1914.
-Definition tm := TM_from_str "1LB1RA_1RA0LC_1RA0LD_1RE1LD_1RC0RF_---0RA".
-Definition tm' := TM_from_str "1RB0RF_1RC0LE_1LD1RC_1RC0LB_1RA1LE_---0RC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDBEAF") 3 2.
-Time Qed.
-End TM1914.
-
-
 Module TM1915.
 Definition tm := TM_from_str "1LB---_0LC0LD_0RD1LA_1RE1LE_1LC0RF_1RB0RF".
 Definition tm' := TM_from_str "1RB1LB_1LC0RF_0RA1LD_1LE---_0LC0LA_1RE0RF".
@@ -19283,16 +14643,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDFBAE") 9 11.
 Time Qed.
 End TM1916.
-
-
-Module TM1917.
-Definition tm := TM_from_str "1LB0RB_1RC1RA_0LD1RB_0RB0LE_0RA0LF_---1LD".
-Definition tm' := TM_from_str "1RB1RE_0LC1RA_0RA0LD_0RE0LF_1LA0RA_---1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 1 5.
-Time Qed.
-End TM1917.
 
 
 Module TM1918.
@@ -19415,16 +14765,6 @@ Time Qed.
 End TM1929.
 
 
-Module TM1930.
-Definition tm := TM_from_str "1RB0RF_0LC1RC_1RA0LD_0RC1LE_1RB1LF_---0LD".
-Definition tm' := TM_from_str "1RB1LF_0LC1RC_1RE0LD_0RC1LA_1RB0RF_---0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
-Time Qed.
-End TM1930.
-
-
 Module TM1931.
 Definition tm := TM_from_str "1RB0LB_0LC0RF_---1LD_1RE0LA_1RB1LE_1RB1RF".
 Definition tm' := TM_from_str "1RB1LA_0LC0RE_---1LD_1RA0LF_1RB1RE_1RB0LB".
@@ -19445,16 +14785,6 @@ Time Qed.
 End TM1932.
 
 
-Module TM1933.
-Definition tm := TM_from_str "1LB1LD_0RC1LA_1RA1RA_0LA0RE_0LC0RF_---1RD".
-Definition tm' := TM_from_str "1RB1RB_1LC1LD_0RA1LB_0LB0RE_0LA0RF_---1RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCADEF") 3 1.
-Time Qed.
-End TM1933.
-
-
 Module TM1934.
 Definition tm := TM_from_str "1LB1RF_0LC0LE_1RD0RA_1RB0RC_1LC1LB_0RD---".
 Definition tm' := TM_from_str "1RB0RC_0LC0LE_1RA0RD_1LB1RF_1LC1LB_0RA---".
@@ -19465,16 +14795,6 @@ Time Qed.
 End TM1934.
 
 
-Module TM1935.
-Definition tm := TM_from_str "1RB0LA_0RC1LA_0LD1RE_1LA0RB_0RD1RF_1RC---".
-Definition tm' := TM_from_str "1RB---_0LC1RF_1LE0RD_0RB1LE_1RD0LE_0RC1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EDBCFA") 4 8.
-Time Qed.
-End TM1935.
-
-
 Module TM1936.
 Definition tm := TM_from_str "1RB0LF_0LC0RD_0LE1LA_0RB1RA_1LC---_1RB0RE".
 Definition tm' := TM_from_str "1RB0RF_0LC0RE_0LF1LD_1RB0LA_0RB1RD_1LC---".
@@ -19483,16 +14803,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DBCEFA") 1 1.
 Time Qed.
 End TM1936.
-
-
-Module TM1937.
-Definition tm := TM_from_str "1RB0LE_1RC0LF_1LD0RA_0RB0LD_0LB---_1RA1LE".
-Definition tm' := TM_from_str "1RB1LF_1RC0LF_1RD0LA_1LE0RB_0RC0LE_0LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEFA") 16 1.
-Time Qed.
-End TM1937.
 
 
 Module TM1938.
@@ -19605,26 +14915,6 @@ Time Qed.
 End TM1948.
 
 
-Module TM1949.
-Definition tm := TM_from_str "1LB---_1LC1LD_1RD1RC_1LE1LB_1RF0LA_0LD0RF".
-Definition tm' := TM_from_str "1RB0LF_0LC0RB_1LA1LD_1LE1LC_1RC1RE_1LD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDECAB") 1 3.
-Time Qed.
-End TM1949.
-
-
-Module TM1950.
-Definition tm := TM_from_str "1LB0RE_0LC1LD_1RA0LF_0RA1LB_---1RF_0LD1RA".
-Definition tm' := TM_from_str "1RB0LF_1LC0RE_0LA1LD_0RB1LC_---1RF_0LD1RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCADEF") 1 8.
-Time Qed.
-End TM1950.
-
-
 Module TM1951.
 Definition tm := TM_from_str "1LB1RD_0RC0LE_1RD0LB_0RE---_1RF0LC_1RA1RE".
 Definition tm' := TM_from_str "1RB0LF_0RC---_1RD0LA_1RE1RC_1LF1RB_0RA0LC".
@@ -19653,16 +14943,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
 Time Qed.
 End TM1953.
-
-
-Module TM1954.
-Definition tm := TM_from_str "1RB1RA_1LC1LF_0RD0LC_1RE---_0RF1RA_1RB1LB".
-Definition tm' := TM_from_str "1RB1LB_1LC1LA_0RD0LC_1RE---_0RA1RF_1RB1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM1954.
 
 
 Module TM1955.
@@ -19725,16 +15005,6 @@ Time Qed.
 End TM1960.
 
 
-Module TM1961.
-Definition tm := TM_from_str "1RB0LD_1RC---_0LA1RE_0RC1LC_1RF1LA_1RA0RD".
-Definition tm' := TM_from_str "1RB---_0LC1RE_1RA0LD_0RB1LB_1RF1LC_1RC0RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 1 6.
-Time Qed.
-End TM1961.
-
-
 Module TM1962.
 Definition tm := TM_from_str "1RB1RB_1RC0RB_1LD0LA_1RB1LE_1LF0LD_1LC---".
 Definition tm' := TM_from_str "1RB1LD_1RC0RB_1LA0LE_1LF0LA_1RB1RB_1LC---".
@@ -19755,26 +15025,6 @@ Time Qed.
 End TM1963.
 
 
-Module TM1964.
-Definition tm := TM_from_str "1LB1LD_0RC0RE_0LD1RB_1LA0LD_1RD0RF_---1RC".
-Definition tm' := TM_from_str "1RB0RF_1LC0LB_1LD1LB_0RE0RA_0LB1RD_---1RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEBAF") 5 1.
-Time Qed.
-End TM1964.
-
-
-Module TM1965.
-Definition tm := TM_from_str "1RB0LA_0RC0LA_1LB1RD_1RC1LE_1LF0LE_---0RC".
-Definition tm' := TM_from_str "1RB1LE_1LC1RA_0RB0LD_1RC0LD_1LF0LE_---0RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DCBAEF") 4 5.
-Time Qed.
-End TM1965.
-
-
 Module TM1966.
 Definition tm := TM_from_str "1LB---_1LC1LD_1RD0RE_0RF0RC_0LB0LA_1RA1LA".
 Definition tm' := TM_from_str "1RB0RF_0RC0RA_1RD1LD_1LE---_1LA1LB_0LE0LD".
@@ -19783,16 +15033,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DEABFC") 47 49.
 Time Qed.
 End TM1966.
-
-
-Module TM1967.
-Definition tm := TM_from_str "1LB1RF_1RC0LD_1RD0LD_1LE0LB_---0RA_1RA1LC".
-Definition tm' := TM_from_str "1RB0LC_1RC0LC_1LD0LA_---0RE_1LA1RF_1RE1LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 5 1.
-Time Qed.
-End TM1967.
 
 
 Module TM1968.
@@ -19853,16 +15093,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DBCEAF") 1 1.
 Time Qed.
 End TM1973.
-
-
-Module TM1974.
-Definition tm := TM_from_str "1RB1LA_1LC1LB_0RD0LC_1RE---_0RF1LF_1RA1RF".
-Definition tm' := TM_from_str "1RB---_0RC1LC_1RD1RC_1RE1LD_1LF1LE_0RA0LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEFABC") 71 37.
-Time Qed.
-End TM1974.
 
 
 Module TM1975.
@@ -19935,16 +15165,6 @@ Time Qed.
 End TM1981.
 
 
-Module TM1982.
-Definition tm := TM_from_str "1RB0LF_0LC0LA_0RD1LB_1RE0RB_1RB1RD_---1LC".
-Definition tm' := TM_from_str "1RB0RC_1RC1RA_0LD0LE_0RA1LC_1RC0LF_---1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "ECDABF") 28 1.
-Time Qed.
-End TM1982.
-
-
 Module TM1983.
 Definition tm := TM_from_str "1RB1RF_1LC1RE_1LD0LC_1RB1LD_1RA0RB_0RE---".
 Definition tm' := TM_from_str "1RB1LA_1LC1RD_1LA0LC_1RE0RB_1RB1RF_0RD---".
@@ -19963,16 +15183,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
 Time Qed.
 End TM1984.
-
-
-Module TM1985.
-Definition tm := TM_from_str "1LB---_1LC0RD_1RD0LE_1RF1RC_0RF1LC_1RB0RA".
-Definition tm' := TM_from_str "1RB0RF_1LC0RE_1RE0LD_0RA1LC_1RA1RC_1LB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCEDA") 6 2.
-Time Qed.
-End TM1985.
 
 
 Module TM1986.
@@ -20015,16 +15225,6 @@ Time Qed.
 End TM1989.
 
 
-Module TM1990.
-Definition tm := TM_from_str "1LB---_1RC1RF_0LD0RC_1LE1LB_0LB1LA_1LD0RF".
-Definition tm' := TM_from_str "1RB1RF_0LC0RB_1LD1LA_0LA1LE_1LA---_1LC0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 1 3.
-Time Qed.
-End TM1990.
-
-
 Module TM1991.
 Definition tm := TM_from_str "1LB1LA_0RC0LB_1RF0RD_1RE1RC_1RA---_1RA1RF".
 Definition tm' := TM_from_str "1RB1RE_1RC---_1LD1LC_0RE0LD_1RF0RA_1RC1RF".
@@ -20065,16 +15265,6 @@ Time Qed.
 End TM1994.
 
 
-Module TM1995.
-Definition tm := TM_from_str "1LB1LE_1RC1RB_1RD0RC_0LD0LA_0RC1LF_---0LA".
-Definition tm' := TM_from_str "1RB1RA_1RC0RB_0LC0LD_1LA1LE_0RB1LF_---0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 1 11.
-Time Qed.
-End TM1995.
-
-
 Module TM1996.
 Definition tm := TM_from_str "1LB0RA_1LC1LA_1LD1LF_1RE---_0RA0RF_0LB1RE".
 Definition tm' := TM_from_str "1RB---_0RC0RF_1LD0RC_1LE1LC_1LA1LF_0LD1RB".
@@ -20103,26 +15293,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FCEDBA") 3 2.
 Time Qed.
 End TM1998.
-
-
-Module TM1999.
-Definition tm := TM_from_str "1LB0RD_1RC0LF_1RA1RD_0RE---_0LA1RB_0LA1LE".
-Definition tm' := TM_from_str "1RB0LD_1RC1RF_1LA0RF_0LC1LE_0LC1RA_0RE---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABFED") 5 2.
-Time Qed.
-End TM1999.
-
-
-Module TM2000.
-Definition tm := TM_from_str "1RB0LD_1RC0RA_0LA1RA_0RA1LE_1RC1LF_---0LD".
-Definition tm' := TM_from_str "1RB1LF_0LC1RC_1RE0LD_0RC1LA_1RB0RC_---0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CEBDAF") 1 5.
-Time Qed.
-End TM2000.
 
 
 Module TM2001.
@@ -20195,16 +15365,6 @@ Time Qed.
 End TM2007.
 
 
-Module TM2008.
-Definition tm := TM_from_str "1LB0RD_0RC1LE_1RA0LD_0LB1LC_1RC1LF_1LD---".
-Definition tm' := TM_from_str "1RB0LE_1LC0RE_0RA1LD_1RA1LF_0LC1LA_1LE---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCAEDF") 6 1.
-Time Qed.
-End TM2008.
-
-
 Module TM2009.
 Definition tm := TM_from_str "1LB1LF_1RC0LD_1LE0RD_0LE0RD_0RB0LA_1RD---".
 Definition tm' := TM_from_str "1RB---_0LC0RB_0RE0LD_1LE1LA_1RF0LB_1LC0RB".
@@ -20213,26 +15373,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DEFBCA") 1 4.
 Time Qed.
 End TM2009.
-
-
-Module TM2010.
-Definition tm := TM_from_str "1RB---_1LC0LC_0RE0LD_0LB0RB_1RE1RF_1RA1LC".
-Definition tm' := TM_from_str "1RB1LD_1RC---_1LD0LD_0RF0LE_0LC0RC_1RF1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEFA") 2 9.
-Time Qed.
-End TM2010.
-
-
-Module TM2011.
-Definition tm := TM_from_str "1RB1LC_1LA0RE_0LD0RA_1RC1LD_0RC1RF_1RD---".
-Definition tm' := TM_from_str "1RB---_1RC1LB_0LB0RD_1RE1LC_1LD0RF_0RC1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DECBFA") 29 32.
-Time Qed.
-End TM2011.
 
 
 Module TM2012.
@@ -20315,16 +15455,6 @@ Time Qed.
 End TM2019.
 
 
-Module TM2020.
-Definition tm := TM_from_str "1RB1LE_1RC1LD_0LB0RC_0LA0LA_1LA0RF_---1RE".
-Definition tm' := TM_from_str "1RB1LC_0LA0RB_0LD0LD_1RA1LE_1LD0RF_---1RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 5 4.
-Time Qed.
-End TM2020.
-
-
 Module TM2021.
 Definition tm := TM_from_str "1RB---_1RC0RA_0LD1LF_1RE1LD_1RE0LC_1RB0LC".
 Definition tm' := TM_from_str "1RB0LC_1RC0RF_0LD1LA_1RE1LD_1RE0LC_1RB---".
@@ -20363,16 +15493,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EFBCDA") 43 35.
 Time Qed.
 End TM2024.
-
-
-Module TM2025.
-Definition tm := TM_from_str "1LB---_0LC0RD_1RB1LC_1RE1LB_1LC0RF_0RB1RA".
-Definition tm' := TM_from_str "1RB1LD_1LC0RE_1RD1LC_0LC0RA_0RD1RF_1LD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDCABE") 4 7.
-Time Qed.
-End TM2025.
 
 
 Module TM2026.
@@ -20415,16 +15535,6 @@ Time Qed.
 End TM2029.
 
 
-Module TM2030.
-Definition tm := TM_from_str "1RB1RA_1RC0LF_1LD0RE_0RE0LD_0RF---_1RA1LF".
-Definition tm' := TM_from_str "1RB0LE_1LC0RD_0RD0LC_0RE---_1RF1LE_1RA1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 7 6.
-Time Qed.
-End TM2030.
-
-
 Module TM2031.
 Definition tm := TM_from_str "1LB1RA_1RC0LC_0LA0RD_1RE---_0RF0RF_0RB1LD".
 Definition tm' := TM_from_str "1RB0LB_0LC0RD_1LA1RC_1RE---_0RF0RF_0RA1LD".
@@ -20433,16 +15543,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CABDEF") 103 106.
 Time Qed.
 End TM2031.
-
-
-Module TM2032.
-Definition tm := TM_from_str "1RB1RD_0RC0LD_1LD1RA_0LE0RF_1RB0LB_0RB---".
-Definition tm' := TM_from_str "1RB0LB_0RC0LD_1LD1RE_0LA0RF_1RB1RD_0RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
-Time Qed.
-End TM2032.
 
 
 Module TM2033.
@@ -20463,16 +15563,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
 Time Qed.
 End TM2034.
-
-
-Module TM2035.
-Definition tm := TM_from_str "1RB0RF_1LC1LB_0RD0LC_0RB1RE_1RA1RD_1LA---".
-Definition tm' := TM_from_str "1RB1RE_1RC0RF_1LD1LC_0RE0LD_0RC1RA_1LB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEAF") 6 7.
-Time Qed.
-End TM2035.
 
 
 Module TM2036.
@@ -20505,16 +15595,6 @@ Time Qed.
 End TM2038.
 
 
-Module TM2039.
-Definition tm := TM_from_str "1RB1LC_1RC1RA_1LD0LA_0RE0LD_1RF---_0RB0LB".
-Definition tm' := TM_from_str "1RB---_0RC0LC_1RD1RF_1LE0LF_0RA0LE_1RC1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FCDEAB") 8 8.
-Time Qed.
-End TM2039.
-
-
 Module TM2040.
 Definition tm := TM_from_str "1RB1LA_0LB1LC_1RD0LD_0LA0RE_1RC0RF_1RC---".
 Definition tm' := TM_from_str "1RB---_1RC0LC_0LD0RF_1RE1LD_0LE1LB_1RB0RA".
@@ -20523,16 +15603,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DEBCFA") 21 1.
 Time Qed.
 End TM2040.
-
-
-Module TM2041.
-Definition tm := TM_from_str "1LB1RA_1RA0LC_---0LD_1RE1LD_1RB0RF_---0RA".
-Definition tm' := TM_from_str "1RB0RF_1RC0LD_1LB1RC_---0LE_1RA1LE_---0RC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CBDEAF") 3 2.
-Time Qed.
-End TM2041.
 
 
 Module TM2042.
@@ -20555,16 +15625,6 @@ Time Qed.
 End TM2043.
 
 
-Module TM2044.
-Definition tm := TM_from_str "1LB0RE_1RC1LC_0RA1LD_0LC1LC_---1RF_0LC1RA".
-Definition tm' := TM_from_str "1RB1LB_0RC1LD_1LA0RE_0LB1LB_---1RF_0LB1RC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 21 6.
-Time Qed.
-End TM2044.
-
-
 Module TM2045.
 Definition tm := TM_from_str "1RB---_1RC0RB_1LD1RC_1LD1LE_1RB1LF_0LA0LD".
 Definition tm' := TM_from_str "1RB1LE_1RC0RB_1LD1RC_1LD1LA_0LF0LD_1RB---".
@@ -20585,16 +15645,6 @@ Time Qed.
 End TM2046.
 
 
-Module TM2047.
-Definition tm := TM_from_str "1LB1LF_1RC---_1RD1RC_1RE0RD_0LE0LA_0RD1LE".
-Definition tm' := TM_from_str "1RB1RA_1RC0RB_0LC0LD_1LF1LE_0RB1LC_1RA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DFABCE") 1 11.
-Time Qed.
-End TM2047.
-
-
 Module TM2048.
 Definition tm := TM_from_str "1RB1RA_1LC0RD_1RD0LC_0RE0RF_0LB1RA_1RD---".
 Definition tm' := TM_from_str "1RB0LA_0RC0RF_0LD1RE_1LA0RB_1RD1RE_1RB---".
@@ -20603,16 +15653,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EDABCF") 1 3.
 Time Qed.
 End TM2048.
-
-
-Module TM2049.
-Definition tm := TM_from_str "1LB1LE_1RC0RB_1RD0LC_1LA0RD_1LF---_1LC1RB".
-Definition tm' := TM_from_str "1RB0LA_1LC0RB_1LF1LD_1LE---_1LA1RF_1RA0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CFABDE") 5 1.
-Time Qed.
-End TM2049.
 
 
 Module TM2050.
@@ -20635,16 +15675,6 @@ Time Qed.
 End TM2051.
 
 
-Module TM2052.
-Definition tm := TM_from_str "1RB0LE_0RC---_0LD0RD_1RE0LA_0RF0LC_1LC1RA".
-Definition tm' := TM_from_str "1RB0LE_0RC0LD_1LD1RE_0LA0RA_1RF0LB_0RD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EFDABC") 79 113.
-Time Qed.
-End TM2052.
-
-
 Module TM2053.
 Definition tm := TM_from_str "1RB0RD_0LC1LE_0RD0LB_1RA0RD_1LF0RA_1LB---".
 Definition tm' := TM_from_str "1RB0RA_1RC0RA_0LD1LE_0RA0LC_1LF0RB_1LC---".
@@ -20653,16 +15683,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCDAEF") 6 1.
 Time Qed.
 End TM2053.
-
-
-Module TM2054.
-Definition tm := TM_from_str "1RB1LD_1LC0RD_0RB0LC_1LE1LD_0RF---_1RA1RF".
-Definition tm' := TM_from_str "1RB1RA_1RC1LE_1LD0RE_0RC0LD_1LF1LE_0RA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEFA") 8 9.
-Time Qed.
-End TM2054.
 
 
 Module TM2055.
@@ -20725,26 +15745,6 @@ Time Qed.
 End TM2060.
 
 
-Module TM2061.
-Definition tm := TM_from_str "1RB---_1RC1LC_1LD1RF_0RA0LE_0LD0RE_1RA1LD".
-Definition tm' := TM_from_str "1RB1LB_1LC1RF_0RE0LD_0LC0RD_1RA---_1RE1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 11 2.
-Time Qed.
-End TM2061.
-
-
-Module TM2062.
-Definition tm := TM_from_str "1RB1LD_1RC0RB_1LA0RD_1RA0RE_1LA0LF_1LE---".
-Definition tm' := TM_from_str "1RB0RA_1LC0RD_1RA1LD_1RC0RE_1LC0LF_1LE---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 4 5.
-Time Qed.
-End TM2062.
-
-
 Module TM2063.
 Definition tm := TM_from_str "1LB1RA_1RC1LE_1RD1LC_1LA0RA_1LF0LC_---0LB".
 Definition tm' := TM_from_str "1RB1LA_1LC0RC_1LD1RC_1RA1LE_1LF0LA_---0LD".
@@ -20763,26 +15763,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CABDEF") 86 109.
 Time Qed.
 End TM2064.
-
-
-Module TM2065.
-Definition tm := TM_from_str "1RB---_1LC0RD_1RD0LC_0RE0RC_0LB1RF_1RB1RA".
-Definition tm' := TM_from_str "1RB0LA_0RC0RA_0LD1RE_1LA0RB_1RD1RF_1RD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDABCE") 1 3.
-Time Qed.
-End TM2065.
-
-
-Module TM2066.
-Definition tm := TM_from_str "1RB0RA_0LC0LF_1RE0LD_0RE0LF_1RA---_1RC1LC".
-Definition tm' := TM_from_str "1RB---_1RC0RB_0LD0LF_1RA0LE_0RA0LF_1RD1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEAF") 5 1.
-Time Qed.
-End TM2066.
 
 
 Module TM2067.
@@ -20805,16 +15785,6 @@ Time Qed.
 End TM2068.
 
 
-Module TM2069.
-Definition tm := TM_from_str "1RB1LA_1RC1RB_1RD---_1RE1LA_1LF0RB_0RE0LF".
-Definition tm' := TM_from_str "1RB1LF_1LC0RD_0RB0LC_1RE1RD_1RA---_1RD1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDEABC") 1 8.
-Time Qed.
-End TM2069.
-
-
 Module TM2070.
 Definition tm := TM_from_str "1LB1LA_0LC0RD_1RD0LF_0RE0RC_1RB1RD_1LA---".
 Definition tm' := TM_from_str "1RB0LE_0RC0RA_1RD1RB_0LA0RB_1LF---_1LD1LF".
@@ -20823,16 +15793,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FDABCE") 8 13.
 Time Qed.
 End TM2070.
-
-
-Module TM2071.
-Definition tm := TM_from_str "1RB0RB_1LC0RA_0RF0LD_1LE1LD_0LC1RE_1RB---".
-Definition tm' := TM_from_str "1RB---_1LC0RF_0RA0LD_1LE1LD_0LC1RE_1RB0RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM2071.
 
 
 Module TM2072.
@@ -20875,16 +15835,6 @@ Time Qed.
 End TM2075.
 
 
-Module TM2076.
-Definition tm := TM_from_str "1RB0LE_0RC0LD_1LD1RE_0LA0RF_1RF0LB_0RD---".
-Definition tm' := TM_from_str "1RB0LE_0RC---_0LD0RB_1RE0LA_0RF0LC_1LC1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEFCAB") 117 83.
-Time Qed.
-End TM2076.
-
-
 Module TM2077.
 Definition tm := TM_from_str "1RB1LF_0LC1LC_0LD1RC_1LA0RE_1RD0RE_0LB---".
 Definition tm' := TM_from_str "1RB0RA_1LC0RA_1RE1LD_0LE---_0LF1LF_0LB1RF".
@@ -20903,26 +15853,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DBCAEF") 1 1.
 Time Qed.
 End TM2078.
-
-
-Module TM2079.
-Definition tm := TM_from_str "1RB---_1RC0RC_1LD1RE_1RB1LE_1RA0LF_0RD0LE".
-Definition tm' := TM_from_str "1RB0LF_1RC---_1RD0RD_1LE1RA_1RC1LA_0RE0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEAF") 1 18.
-Time Qed.
-End TM2079.
-
-
-Module TM2080.
-Definition tm := TM_from_str "1LB1LC_0RC0LB_1RD1LC_0RE1LD_1RA1RF_---1RE".
-Definition tm' := TM_from_str "1RB1RF_1LC1LD_0RD0LC_1RE1LD_0RA1LE_---1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEAF") 3 4.
-Time Qed.
-End TM2080.
 
 
 Module TM2081.
@@ -20955,16 +15885,6 @@ Time Qed.
 End TM2083.
 
 
-Module TM2084.
-Definition tm := TM_from_str "1RB0LD_1RC0RF_0LA1RA_0RA1LE_1RC1LF_---0LD".
-Definition tm' := TM_from_str "1RB1LF_0LC1RC_1RE0LD_0RC1LA_1RB0RF_---0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CEBDAF") 1 5.
-Time Qed.
-End TM2084.
-
-
 Module TM2085.
 Definition tm := TM_from_str "1LB0RC_1RC0LB_0RD1LB_0LA1RE_0RA1RF_0LD---".
 Definition tm' := TM_from_str "1RB0LA_0RC1LA_0LD1RE_1LA0RB_0RD1RF_0LC---".
@@ -20985,16 +15905,6 @@ Time Qed.
 End TM2086.
 
 
-Module TM2087.
-Definition tm := TM_from_str "1LB0RD_0RC0LB_1LB1RA_1LC1RE_1RD0LF_---1LE".
-Definition tm' := TM_from_str "1RB0LF_1LC1RA_1LE1RD_1LE0RB_0RC0LE_---1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DECBAF") 8 2.
-Time Qed.
-End TM2087.
-
-
 Module TM2088.
 Definition tm := TM_from_str "1LB1RC_1LC0LE_1RD0RE_0LE1RA_0RA0RF_0LA---".
 Definition tm' := TM_from_str "1RB0RC_0LC1RE_0RE0RD_0LE---_1LF1RA_1LA0LC".
@@ -21005,16 +15915,6 @@ Time Qed.
 End TM2088.
 
 
-Module TM2089.
-Definition tm := TM_from_str "1LB0RF_1RC0LC_0LD0RC_0LE---_1LA1LE_1RD1RF".
-Definition tm' := TM_from_str "1RB1RA_0LC---_1LD1LC_1LE0RA_1RF0LF_0LB0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEFBCA") 4 1.
-Time Qed.
-End TM2089.
-
-
 Module TM2090.
 Definition tm := TM_from_str "1LB1RC_0LC0LB_1RD0RA_1RE---_1RF0RA_1RA0LE".
 Definition tm' := TM_from_str "1RB0LF_1LC1RD_0LD0LC_1RE0RB_1RF---_1RA0RB".
@@ -21023,16 +15923,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCDEFA") 4 8.
 Time Qed.
 End TM2090.
-
-
-Module TM2091.
-Definition tm := TM_from_str "1LB1RE_1RC1LA_1LD0RC_0LA1RE_0RF0RD_---0LA".
-Definition tm' := TM_from_str "1RB1LE_1LC0RB_0LE1RD_0RF0RC_1LA1RD_---0LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 8 5.
-Time Qed.
-End TM2091.
 
 
 Module TM2092.
@@ -21075,16 +15965,6 @@ Time Qed.
 End TM2095.
 
 
-Module TM2096.
-Definition tm := TM_from_str "1RB1RD_1RC0RA_1LD0RB_1RC1LE_0LC0LF_0LE---".
-Definition tm' := TM_from_str "1RB0RE_1LC0RA_1RB1LD_0LB0LF_1RA1RC_0LD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 127 99.
-Time Qed.
-End TM2096.
-
-
 Module TM2097.
 Definition tm := TM_from_str "1LB1RE_0RC0LE_1RA0LD_0LB0LA_0LF---_1LD0RB".
 Definition tm' := TM_from_str "1RB0LF_1LC1RD_0RA0LD_0LE---_1LF0RC_0LC0LB".
@@ -21105,16 +15985,6 @@ Time Qed.
 End TM2098.
 
 
-Module TM2099.
-Definition tm := TM_from_str "1LB1LF_1RC1RB_1RD0RC_0LE0LA_---0LA_0RC1LE".
-Definition tm' := TM_from_str "1RB1RA_1RC0RB_0LD0LE_---0LE_1LA1LF_0RB1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 1 11.
-Time Qed.
-End TM2099.
-
-
 Module TM2100.
 Definition tm := TM_from_str "1LB0RE_1LC0LA_1LD1LE_1RB0LC_1RA1LF_0RA---".
 Definition tm' := TM_from_str "1RB0LC_1LC0LE_1LA1LD_1RE1LF_1LB0RD_0RE---".
@@ -21133,16 +16003,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EBACDF") 1 1.
 Time Qed.
 End TM2101.
-
-
-Module TM2102.
-Definition tm := TM_from_str "1LB1LA_1RC1LF_0LD0RC_1LE1RD_0LA1RE_0RD---".
-Definition tm' := TM_from_str "1RB1LF_0LC0RB_1LD1RC_0LE1RD_1LA1LE_0RC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 4 3.
-Time Qed.
-End TM2102.
 
 
 Module TM2103.
@@ -21185,26 +16045,6 @@ Time Qed.
 End TM2106.
 
 
-Module TM2107.
-Definition tm := TM_from_str "1RB0RD_1RC1RA_1LD0RB_1RF0LE_1LA1LD_---1RB".
-Definition tm' := TM_from_str "1RB1RE_1LC0RA_1RF0LD_1LE1LC_1RA0RC_---1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 30 16.
-Time Qed.
-End TM2107.
-
-
-Module TM2108.
-Definition tm := TM_from_str "1RB---_1RC0RA_0LD1RB_1RA0LE_0RA0LF_1RD1LD".
-Definition tm' := TM_from_str "1RB1LB_1RC0LF_1RD---_1RE0RC_0LB1RD_0RC0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEBFA") 6 1.
-Time Qed.
-End TM2108.
-
-
 Module TM2109.
 Definition tm := TM_from_str "1RB1RE_1RC0RD_1LB0RA_0RC1LE_0LF---_1LB0LC".
 Definition tm' := TM_from_str "1RB0RC_1LA0RF_0RB1LD_0LE---_1LA0LB_1RA1RD".
@@ -21245,26 +16085,6 @@ Time Qed.
 End TM2112.
 
 
-Module TM2113.
-Definition tm := TM_from_str "1LB1RA_0RA0LC_1LD1RB_1RA0LE_0LB1LF_1RA---".
-Definition tm' := TM_from_str "1RB0LE_1LC1RB_0RB0LD_1LA1RC_0LC1LF_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 3 1.
-Time Qed.
-End TM2113.
-
-
-Module TM2114.
-Definition tm := TM_from_str "1RB1RF_0LC0RB_1RA0LD_1RC0LE_---1LF_0RA0LD".
-Definition tm' := TM_from_str "1RB0LE_1RC0LA_1RD1RF_0LB0RD_---1LF_0RC0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDBAEF") 4 1.
-Time Qed.
-End TM2114.
-
-
 Module TM2115.
 Definition tm := TM_from_str "1LB1RD_0LC1LB_1LD0RF_1RA0RE_---1LB_1RC0RB".
 Definition tm' := TM_from_str "1RB0RE_1LC0RA_1RF0RD_---1LE_0LB1LE_1LE1RC".
@@ -21283,16 +16103,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCDAE") 1 1.
 Time Qed.
 End TM2116.
-
-
-Module TM2117.
-Definition tm := TM_from_str "1RB0LE_1RC0LD_1RD0LB_0LA0RC_0RD1LF_---1LA".
-Definition tm' := TM_from_str "1RB0LE_0LC0RA_1RE0LD_0RB1LF_1RA0LB_---1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CEABDF") 1 6.
-Time Qed.
-End TM2117.
 
 
 Module TM2118.
@@ -21345,16 +16155,6 @@ Time Qed.
 End TM2122.
 
 
-Module TM2123.
-Definition tm := TM_from_str "1RB---_1LC1RE_0RC0LD_0RA0LF_1RA1LC_0LC0RB".
-Definition tm' := TM_from_str "1RB1LD_1RC---_1LD1RA_0RD0LE_0RB0LF_0LD0RC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEAF") 1 13.
-Time Qed.
-End TM2123.
-
-
 Module TM2124.
 Definition tm := TM_from_str "1RB1RF_1LC---_1RD1RC_1LE1LD_0RF0LE_1RC0RA".
 Definition tm' := TM_from_str "1RB1RA_1LC1LB_0RD0LC_1RA0RE_1RF1RD_1LA---".
@@ -21373,26 +16173,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CABEDF") 20 21.
 Time Qed.
 End TM2125.
-
-
-Module TM2126.
-Definition tm := TM_from_str "1LB0RE_0RC0LB_1RA0LD_1RE1LF_1RC0LF_0LC---".
-Definition tm' := TM_from_str "1RB1LF_1RC0LF_1RD0LA_1LE0RB_0RC0LE_0LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DECABF") 4 1.
-Time Qed.
-End TM2126.
-
-
-Module TM2127.
-Definition tm := TM_from_str "1RB1RC_0LC0LE_0RA0LD_1RE0LF_1RA1LC_---1LC".
-Definition tm' := TM_from_str "1RB0LF_1RC1LE_1RD1RE_0LE0LB_0RC0LA_---1LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 4 1.
-Time Qed.
-End TM2127.
 
 
 Module TM2128.
@@ -21445,16 +16225,6 @@ Time Qed.
 End TM2132.
 
 
-Module TM2133.
-Definition tm := TM_from_str "1RB1RD_1LC1LB_0RD0LC_1RE1RA_0RF1RA_1RB---".
-Definition tm' := TM_from_str "1RB---_1LC1LB_0RD0LC_1RE1RF_0RA1RF_1RB1RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM2133.
-
-
 Module TM2134.
 Definition tm := TM_from_str "1LB0RF_1LC0LA_1RD0LB_0RE0RC_0RA1RE_1RB---".
 Definition tm' := TM_from_str "1RB---_1LC0LF_1RD0LB_0RE0RC_0RF1RE_1LB0RA".
@@ -21473,16 +16243,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EABCFD") 15 30.
 Time Qed.
 End TM2135.
-
-
-Module TM2136.
-Definition tm := TM_from_str "1LB1LB_0LC1LC_1LD1RA_1RE1RF_0LA0RE_---1RD".
-Definition tm' := TM_from_str "1RB1RF_0LC0RB_1LD1LD_0LE1LE_1LA1RC_---1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 1 3.
-Time Qed.
-End TM2136.
 
 
 Module TM2137.
@@ -21565,16 +16325,6 @@ Time Qed.
 End TM2144.
 
 
-Module TM2145.
-Definition tm := TM_from_str "1RB1LD_1RC---_1LD1RA_0RC0LE_0LF0RC_1RF0LD".
-Definition tm' := TM_from_str "1RB---_1LC1RF_0RB0LD_0LE0RB_1RE0LC_1RA1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 9 2.
-Time Qed.
-End TM2145.
-
-
 Module TM2146.
 Definition tm := TM_from_str "1RB0LA_0RC0LD_1LD1RD_1LA1RE_1RB0RF_---0RA".
 Definition tm' := TM_from_str "1RB0RF_0RC0LD_1LD1RD_1LE1RA_1RB0LE_---0RE".
@@ -21615,16 +16365,6 @@ Time Qed.
 End TM2149.
 
 
-Module TM2150.
-Definition tm := TM_from_str "1RB1LA_1LA0RC_---0RD_1LE1RD_0LF0LF_1RB0LA".
-Definition tm' := TM_from_str "1RB0LC_1LC0RD_1RB1LC_---0RE_1LF1RE_0LA0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CBDEFA") 1 1.
-Time Qed.
-End TM2150.
-
-
 Module TM2151.
 Definition tm := TM_from_str "1LB0LD_1LC0LA_1RD0RF_0LF0RE_1RD1RE_---1LB".
 Definition tm' := TM_from_str "1RB0RC_0LC0RE_---1LD_1LA0LF_1RB1RE_1LD0LB".
@@ -21655,16 +16395,6 @@ Time Qed.
 End TM2153.
 
 
-Module TM2154.
-Definition tm := TM_from_str "1LB1RE_1RC1LA_1LD0RC_0LA1RE_0RF0RD_---0LC".
-Definition tm' := TM_from_str "1RB1LE_1LC0RB_0LE1RD_0RF0RC_1LA1RD_---0LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 8 1.
-Time Qed.
-End TM2154.
-
-
 Module TM2155.
 Definition tm := TM_from_str "1LB0LA_1RC1LF_0LD0RD_0RB1LE_0LA---_1RC0LD".
 Definition tm' := TM_from_str "1RB0LC_0LC0RC_0RF1LD_0LE---_1LF0LE_1RB1LA".
@@ -21693,16 +16423,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DBCAEF") 1 4.
 Time Qed.
 End TM2157.
-
-
-Module TM2158.
-Definition tm := TM_from_str "1LB0RB_0LC1RB_1RD0LE_1RA---_0RF1LF_1RA1LC".
-Definition tm' := TM_from_str "1RB---_1LC0RC_0LD1RC_1RA0LE_0RF1LF_1RB1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 4 35.
-Time Qed.
-End TM2158.
 
 
 Module TM2159.
@@ -21743,16 +16463,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FCDABE") 8 1.
 Time Qed.
 End TM2162.
-
-
-Module TM2163.
-Definition tm := TM_from_str "1RB1RE_1RC0LF_1LD1LC_---0RA_1LB1RA_1RF0LA".
-Definition tm' := TM_from_str "1RB0LF_1LC1LB_---0RD_1RA1RE_1LA1RD_1RF0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 74 56.
-Time Qed.
-End TM2163.
 
 
 Module TM2164.
@@ -21835,16 +16545,6 @@ Time Qed.
 End TM2171.
 
 
-Module TM2172.
-Definition tm := TM_from_str "1RB1RA_1RC0RB_1LD1RD_---0LE_0LF0LF_1LA1LF".
-Definition tm' := TM_from_str "1RB0RA_1LC1RC_---0LD_0LE0LE_1LF1LE_1RA1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 5 4.
-Time Qed.
-End TM2172.
-
-
 Module TM2173.
 Definition tm := TM_from_str "1LB1LA_1RC0LA_1LE1RD_1RE0RD_1LF0RB_---1LE".
 Definition tm' := TM_from_str "1RB0LD_1LC1RE_1LF0RA_1LA1LD_1RC0RE_---1LC".
@@ -21853,16 +16553,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DABECF") 1 5.
 Time Qed.
 End TM2173.
-
-
-Module TM2174.
-Definition tm := TM_from_str "1RB1LC_0LA0RB_0LD1RD_1LE1LD_1RB1RF_---1RE".
-Definition tm' := TM_from_str "1RB1RF_0LC0RB_1RB1LD_0LE1RE_1LA1LE_---1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CBDEAF") 1 1.
-Time Qed.
-End TM2174.
 
 
 Module TM2175.
@@ -21883,16 +16573,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CABEDF") 1 6.
 Time Qed.
 End TM2176.
-
-
-Module TM2177.
-Definition tm := TM_from_str "1RB0RC_1LC0RA_1RB0RD_0LB1LE_0LF---_1LD0LF".
-Definition tm' := TM_from_str "1RB0RC_1LA0RF_0LB1LD_0LE---_1LC0LE_1RB0RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBACDE") 1 1.
-Time Qed.
-End TM2177.
 
 
 Module TM2178.
@@ -21985,16 +16665,6 @@ Time Qed.
 End TM2186.
 
 
-Module TM2187.
-Definition tm := TM_from_str "1RB0LC_1LC1LB_---1LD_0RE1RA_1RB1RF_0RA1RE".
-Definition tm' := TM_from_str "1RB1RE_1LC1LB_---1LD_0RA1RF_0RF1RA_1RB0LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDAE") 1 1.
-Time Qed.
-End TM2187.
-
-
 Module TM2188.
 Definition tm := TM_from_str "1LB1RA_0LC0LA_0RD0RF_1RE0RB_0LA1RC_1RD---".
 Definition tm' := TM_from_str "1RB---_1RC0RE_0LD1RF_1LE1RD_0LF0LD_0RB0RA".
@@ -22003,16 +16673,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DEFBCA") 3039 2988.
 Time Qed.
 End TM2188.
-
-
-Module TM2189.
-Definition tm := TM_from_str "1RB1LF_1LC0RD_0RD0LC_0RE---_1RA1RE_1RE1LF".
-Definition tm' := TM_from_str "1RB1LA_1RC1RB_1RD1LA_1LE0RF_0RF0LE_0RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEFBA") 6 1.
-Time Qed.
-End TM2189.
 
 
 Module TM2190.
@@ -22105,26 +16765,6 @@ Time Qed.
 End TM2198.
 
 
-Module TM2199.
-Definition tm := TM_from_str "1LB1RE_0RB0LC_0RD0LF_1RA---_1RD1LB_0LB0RD".
-Definition tm' := TM_from_str "1RB1LD_1RC---_1LD1RA_0RD0LE_0RB0LF_0LD0RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEBAF") 1 9.
-Time Qed.
-End TM2199.
-
-
-Module TM2200.
-Definition tm := TM_from_str "1LB1RF_1RC0LE_0LD0RC_0LE---_1LA1LE_1RD1RF".
-Definition tm' := TM_from_str "1RB1RA_0LC---_1LD1LC_1LE1RA_1RF0LC_0LB0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEFBCA") 4 1.
-Time Qed.
-End TM2200.
-
-
 Module TM2201.
 Definition tm := TM_from_str "1RB0RC_0LC0LA_1RF1LD_1RE0LD_1RB1RD_0RA---".
 Definition tm' := TM_from_str "1RB1RD_0LC0LE_1RF1LD_1RA0LD_1RB0RC_0RE---".
@@ -22215,16 +16855,6 @@ Time Qed.
 End TM2209.
 
 
-Module TM2210.
-Definition tm := TM_from_str "1RB0RB_1LC1RB_---0LD_1RE0LF_1RB0RA_1RE1LF".
-Definition tm' := TM_from_str "1RB0RF_1LC1RB_---0LD_1RA0LE_1RA1LE_1RB0RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDAE") 1 1.
-Time Qed.
-End TM2210.
-
-
 Module TM2211.
 Definition tm := TM_from_str "1RB1RD_0LC0RA_0LD1LC_1LA0LE_1RB0RF_0RE---".
 Definition tm' := TM_from_str "1RB0RF_0LC0RE_0LD1LC_1LE0LA_1RB1RD_0RA---".
@@ -22233,26 +16863,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
 Time Qed.
 End TM2211.
-
-
-Module TM2212.
-Definition tm := TM_from_str "1LB1RE_1RC0LD_1LE0RD_0LE0LF_0RB0LA_1RE---".
-Definition tm' := TM_from_str "1RB---_0RC0LE_1RD0LF_1LB0RF_1LC1RB_0LB0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "ECDFBA") 4 1.
-Time Qed.
-End TM2212.
-
-
-Module TM2213.
-Definition tm := TM_from_str "1LB0LA_1LC1LA_0RD0RE_0LA1RC_1RC0RF_---1RD".
-Definition tm' := TM_from_str "1RB0RF_0RC0RA_0LD1RB_1LE0LD_1LB1LD_---1RC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEBCAF") 1 22.
-Time Qed.
-End TM2213.
 
 
 Module TM2214.
@@ -22295,16 +16905,6 @@ Time Qed.
 End TM2217.
 
 
-Module TM2218.
-Definition tm := TM_from_str "1LB0RD_0RC0LE_1RA0LD_0LB1LF_1LC1RB_1RB---".
-Definition tm' := TM_from_str "1RB0LE_1LC0RE_0RA0LD_1LA1RC_0LC1LF_1RC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCAEDF") 6 1.
-Time Qed.
-End TM2218.
-
-
 Module TM2219.
 Definition tm := TM_from_str "1RB---_1LC0RD_1LD0LB_0RE1RB_1RB1RF_0LF0RA".
 Definition tm' := TM_from_str "1RB1RE_1LC0RD_1LD0LB_0RA1RB_0LE0RF_1RB---".
@@ -22325,16 +16925,6 @@ Time Qed.
 End TM2220.
 
 
-Module TM2221.
-Definition tm := TM_from_str "1LB0RC_1RC0LB_0RD1LB_0LF1RE_0RA0RF_0LE---".
-Definition tm' := TM_from_str "1RB0LA_0RC1LA_0LD1RE_0LE---_0RF0RD_1LA0RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCED") 1 8.
-Time Qed.
-End TM2221.
-
-
 Module TM2222.
 Definition tm := TM_from_str "1RB0LD_1RC---_1RD1RF_1LE0RB_1RF0LA_1LE0RE".
 Definition tm' := TM_from_str "1RB---_1RC1RF_1LD0RA_1RF0LE_1RA0LC_1LD0RD".
@@ -22343,16 +16933,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EABCDF") 907 1198.
 Time Qed.
 End TM2222.
-
-
-Module TM2223.
-Definition tm := TM_from_str "1RB1LE_1LC1RB_0LA1RD_0RB0LC_0LD0LF_1RD---".
-Definition tm' := TM_from_str "1RB---_0RC0LD_1LD1RC_0LE1RB_1RC1LF_0LB0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "ECDBFA") 5 1.
-Time Qed.
-End TM2223.
 
 
 Module TM2224.
@@ -22383,16 +16963,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DEFABC") 1 8.
 Time Qed.
 End TM2226.
-
-
-Module TM2227.
-Definition tm := TM_from_str "1RB1LC_1LB1LA_0RD0LE_1RA1RD_0LF0RD_---0LC".
-Definition tm' := TM_from_str "1RB1RA_1RC1LD_1LC1LB_0RA0LE_0LF0RA_---0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 5 4.
-Time Qed.
-End TM2227.
 
 
 Module TM2228.
@@ -22435,26 +17005,6 @@ Time Qed.
 End TM2231.
 
 
-Module TM2232.
-Definition tm := TM_from_str "1RB---_1LC1RB_0LE1RD_0RB0LC_1RB1LF_0LD0LA".
-Definition tm' := TM_from_str "1RB1LE_1LC1RB_0LA1RD_0RB0LC_0LD0LF_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDAE") 1 1.
-Time Qed.
-End TM2232.
-
-
-Module TM2233.
-Definition tm := TM_from_str "1RB0RA_0LC0LD_---0LD_1LE1LF_1RA1RE_0RA1LC".
-Definition tm' := TM_from_str "1RB1RA_1RC0RB_0LD0LE_---0LE_1LA1LF_0RB1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEAF") 1 8.
-Time Qed.
-End TM2233.
-
-
 Module TM2234.
 Definition tm := TM_from_str "1RB1LC_0RC0RB_0LD0LA_1RE---_1LF1RA_1RB1LE".
 Definition tm' := TM_from_str "1RB1LE_0RC0RB_0LD0LF_1RE---_1LA1RF_1RB1LC".
@@ -22465,26 +17015,6 @@ Time Qed.
 End TM2234.
 
 
-Module TM2235.
-Definition tm := TM_from_str "1LB1LC_0RA---_1RD1LF_0RE0RD_1LE0LC_0RD0LA".
-Definition tm' := TM_from_str "1RB1LD_0RC0RB_1LC0LA_0RB0LE_1LF1LA_0RE---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EFABCD") 26 20.
-Time Qed.
-End TM2235.
-
-
-Module TM2236.
-Definition tm := TM_from_str "1RB1LC_0LC1RE_---0LD_0RE1LA_1RF1RB_1RB0RE".
-Definition tm' := TM_from_str "1RB0RE_0LC1RE_---0LD_0RE1LF_1RA1RB_1RB1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM2236.
-
-
 Module TM2237.
 Definition tm := TM_from_str "1RB0LE_1LC0RD_0LB1LA_0RB1LA_1RB0LF_---0LA".
 Definition tm' := TM_from_str "1RB0LF_1LC0RE_0LB1LD_1RB0LA_0RB1LD_---0LD".
@@ -22493,16 +17023,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DBCEAF") 1 1.
 Time Qed.
 End TM2237.
-
-
-Module TM2238.
-Definition tm := TM_from_str "1LB1RF_1RC0LD_1RD1RA_1LE0LB_---0RA_0LE0LC".
-Definition tm' := TM_from_str "1RB1RD_1LC0LF_---0RD_1LF1RE_0LC0LA_1RA0LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DFABCE") 1 7.
-Time Qed.
-End TM2238.
 
 
 Module TM2239.
@@ -22565,16 +17085,6 @@ Time Qed.
 End TM2244.
 
 
-Module TM2245.
-Definition tm := TM_from_str "1RB0RF_1LC0RA_1RB1LD_0LE---_0LB0RF_1LB1RE".
-Definition tm' := TM_from_str "1RB1LC_1LA0RE_0LD---_0LB0RF_1RB0RF_1LB1RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBACDF") 1 1.
-Time Qed.
-End TM2245.
-
-
 Module TM2246.
 Definition tm := TM_from_str "1RB1RE_1LC1RE_1RF1LD_0LE---_0LF1LF_0LB0RA".
 Definition tm' := TM_from_str "1RB1LF_0LC0RE_1LA1RD_0LB1LB_1RC1RD_0LD---".
@@ -22603,26 +17113,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDBEAF") 4 1.
 Time Qed.
 End TM2248.
-
-
-Module TM2249.
-Definition tm := TM_from_str "1LB1RD_0LC0LB_1RC0RA_1RE0RA_1RF---_1RA0LB".
-Definition tm' := TM_from_str "1RB---_1RC0LD_1LD1RF_0LE0LD_1RE0RC_1RA0RC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEFAB") 164 108.
-Time Qed.
-End TM2249.
-
-
-Module TM2250.
-Definition tm := TM_from_str "1RB0RA_1RC1RA_0LD0LE_0RA1LC_1RC0LF_---1LD".
-Definition tm' := TM_from_str "1RB0LF_0LC0LA_0RD1LB_1RE0RD_1RB1RD_---1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEBCAF") 1 24.
-Time Qed.
-End TM2250.
 
 
 Module TM2251.
@@ -22655,26 +17145,6 @@ Time Qed.
 End TM2253.
 
 
-Module TM2254.
-Definition tm := TM_from_str "1LB0RE_1RC0LE_0LA0RD_1RA0LD_0RC0RF_1LC---".
-Definition tm' := TM_from_str "1RB0LD_0LC0RE_1LA0RD_0RB0RF_1RC0LE_1LB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABEDF") 1 6.
-Time Qed.
-End TM2254.
-
-
-Module TM2255.
-Definition tm := TM_from_str "1LB1RF_0LC1RB_1RA0LD_---1LE_0RA1LC_0RB1RF".
-Definition tm' := TM_from_str "1RB0LD_1LC1RF_0LA1RC_---1LE_0RB1LA_0RC1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCADEF") 6 14.
-Time Qed.
-End TM2255.
-
-
 Module TM2256.
 Definition tm := TM_from_str "1LB1LF_0RC1LE_1RD1RC_0LE1RB_---0LA_1RA0LB".
 Definition tm' := TM_from_str "1RB1RA_0LC1RE_---0LD_1LE1LF_0RA1LC_1RD0LE".
@@ -22685,16 +17155,6 @@ Time Qed.
 End TM2256.
 
 
-Module TM2257.
-Definition tm := TM_from_str "1LB1LD_1RC1RB_1LC1RA_---0LE_0RB0LF_0LD0RB".
-Definition tm' := TM_from_str "1RB1RA_1LB1RC_1LA1LD_---0LE_0RA0LF_0LD0RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 1 6.
-Time Qed.
-End TM2257.
-
-
 Module TM2258.
 Definition tm := TM_from_str "1RB0LB_0RC0RA_1RD0RF_1LE---_1RB1LF_0LE0LD".
 Definition tm' := TM_from_str "1RB1LE_0RC0RF_1RD0RE_1LA---_0LA0LD_1RB0LB".
@@ -22703,16 +17163,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCDAE") 1 1.
 Time Qed.
 End TM2258.
-
-
-Module TM2259.
-Definition tm := TM_from_str "1LB1RD_1RC0LC_0RD1LC_1LF0RE_0LF1RA_1LB---".
-Definition tm' := TM_from_str "1RB0LB_0RC1LB_1LD0RE_1LA---_0LD1RF_1LA1RC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCED") 35 4.
-Time Qed.
-End TM2259.
 
 
 Module TM2260.
@@ -22735,36 +17185,6 @@ Time Qed.
 End TM2261.
 
 
-Module TM2262.
-Definition tm := TM_from_str "1RB1RE_0LC1RC_0RA0LD_1RE1LF_1RA0RA_---1LC".
-Definition tm' := TM_from_str "1RB1LF_1RC0RC_1RD1RB_0LE1RE_0RC0LA_---1LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 4 1.
-Time Qed.
-End TM2262.
-
-
-Module TM2263.
-Definition tm := TM_from_str "1LB1RC_0RA0LB_1LB0RD_1LA1RE_1RD0LF_---1LE".
-Definition tm' := TM_from_str "1RB0LF_1LC1RA_1LE1RD_1LE0RB_0RC0LE_---1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CEDBAF") 8 2.
-Time Qed.
-End TM2263.
-
-
-Module TM2264.
-Definition tm := TM_from_str "1RB0RF_0LC1LE_1RA1RD_0LE1RA_0RA1LB_---1RD".
-Definition tm' := TM_from_str "1RB1RD_1RC0RF_0LA1LE_0LE1RB_0RB1LC_---1RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCADEF") 3 10.
-Time Qed.
-End TM2264.
-
-
 Module TM2265.
 Definition tm := TM_from_str "1RB0LE_1RC0RC_1LD1RC_1LF1LA_1RB1LE_---1LD".
 Definition tm' := TM_from_str "1RB1LA_1RC0RC_1LD1RC_1LF1LE_1RB0LA_---1LD".
@@ -22783,16 +17203,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCADE") 5 1.
 Time Qed.
 End TM2266.
-
-
-Module TM2267.
-Definition tm := TM_from_str "1LB0RB_1LC0RA_0LD1LD_1LE---_1RF1RB_0LB0RF".
-Definition tm' := TM_from_str "1RB1RC_0LC0RB_1LE0RD_1LC0RC_0LF1LF_1LA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DCEFAB") 1 4.
-Time Qed.
-End TM2267.
 
 
 Module TM2268.
@@ -22823,16 +17233,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCADE") 1 1.
 Time Qed.
 End TM2270.
-
-
-Module TM2271.
-Definition tm := TM_from_str "1LB0RD_0RC0LE_1RA0LD_0LB0LF_1LC0RE_0RE---".
-Definition tm' := TM_from_str "1RB0LE_1LC0RE_0RA0LD_1LA0RD_0LC0LF_0RD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCAEDF") 6 1.
-Time Qed.
-End TM2271.
 
 
 Module TM2272.
@@ -22885,16 +17285,6 @@ Time Qed.
 End TM2276.
 
 
-Module TM2277.
-Definition tm := TM_from_str "1LB1LE_1RC0LD_0LA0RC_1LE---_1LF1LA_1RA1RF".
-Definition tm' := TM_from_str "1RB1RA_1LC1LE_1RF0LD_1LE---_1LA1LB_0LB0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCFDEA") 4 1.
-Time Qed.
-End TM2277.
-
-
 Module TM2278.
 Definition tm := TM_from_str "1LB1LE_1RC1LF_1LD1RC_---1LE_1LA1RF_0LD0RE".
 Definition tm' := TM_from_str "1RB1LF_1LC1RB_---1LD_1LE1RF_1LA1LD_0LC0RD".
@@ -22933,16 +17323,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DCABEF") 4 4.
 Time Qed.
 End TM2281.
-
-
-Module TM2282.
-Definition tm := TM_from_str "1LB1RE_0RC0LC_0LE0LD_1RB---_0RF0LA_1LE1RF".
-Definition tm' := TM_from_str "1RB---_0RC0LC_0LD0LA_0RE0LF_1LD1RE_1LB1RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCADE") 4 1.
-Time Qed.
-End TM2282.
 
 
 Module TM2283.
@@ -23005,16 +17385,6 @@ Time Qed.
 End TM2288.
 
 
-Module TM2289.
-Definition tm := TM_from_str "1RB1LE_0RC0LD_1LD1RC_0LA1RB_0LB0LF_1RB---".
-Definition tm' := TM_from_str "1RB---_0RC0LD_1LD1RC_0LE1RB_1RB1LF_0LB0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDFA") 1 1.
-Time Qed.
-End TM2289.
-
-
 Module TM2290.
 Definition tm := TM_from_str "1RB1RA_0LC1RD_0LD1LC_1RE0RB_1RF---_1RA1RD".
 Definition tm' := TM_from_str "1RB0RE_1RC---_1RD1RA_1RE1RD_0LF1RA_0LA1LF".
@@ -23025,16 +17395,6 @@ Time Qed.
 End TM2290.
 
 
-Module TM2291.
-Definition tm := TM_from_str "1LB---_1RC0LB_0RD1LB_0LA1RE_0RF1RA_1LB0RC".
-Definition tm' := TM_from_str "1RB0LA_0RC1LA_0LD1RE_1LA---_0RF1RD_1LA0RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 3 4.
-Time Qed.
-End TM2291.
-
-
 Module TM2292.
 Definition tm := TM_from_str "1RB0LC_1RC0RF_0LD1LA_1RE1LD_0LC0LC_1RB---".
 Definition tm' := TM_from_str "1RB---_1RC0RA_0LD1LF_1RE1LD_0LC0LC_1RB0LC".
@@ -23043,16 +17403,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
 Time Qed.
 End TM2292.
-
-
-Module TM2293.
-Definition tm := TM_from_str "1RB1RD_0LC0LE_0RD1LB_1RA0RB_1LB0LF_---1LC".
-Definition tm' := TM_from_str "1RB0RC_1RC1RA_0LD0LE_0RA1LC_1LC0LF_---1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 28 1.
-Time Qed.
-End TM2293.
 
 
 Module TM2294.
@@ -23135,16 +17485,6 @@ Time Qed.
 End TM2301.
 
 
-Module TM2302.
-Definition tm := TM_from_str "1LB1RE_1RC0LB_0RE1LD_---0RB_1RA1LF_0LC0LE".
-Definition tm' := TM_from_str "1RB0LA_0RC1LF_1RD1LE_1LA1RC_0LB0LC_---0RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABFCE") 6 1.
-Time Qed.
-End TM2302.
-
-
 Module TM2303.
 Definition tm := TM_from_str "1RB0RA_1LC0RD_1LD0LC_1RA0LE_1LC0LF_1RB---".
 Definition tm' := TM_from_str "1RB---_1LC0RD_1LD0LC_1RE0LF_1RB0RE_1LC0LA".
@@ -23173,26 +17513,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
 Time Qed.
 End TM2305.
-
-
-Module TM2306.
-Definition tm := TM_from_str "1LB0RD_1RC1LF_0RA1LC_---1RE_0LB1RA_0LC1LA".
-Definition tm' := TM_from_str "1RB1LF_0RC1LB_1LA0RD_---1RE_0LA1RC_0LB1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 14 6.
-Time Qed.
-End TM2306.
-
-
-Module TM2307.
-Definition tm := TM_from_str "1RB1RE_1LC0RA_---0LD_1LE1LF_1RA0RC_1RB0LD".
-Definition tm' := TM_from_str "1RB0LD_1LC0RF_---0LD_1LE1LA_1RF0RC_1RB1RE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM2307.
 
 
 Module TM2308.
@@ -23225,36 +17545,6 @@ Time Qed.
 End TM2310.
 
 
-Module TM2311.
-Definition tm := TM_from_str "1RB1RF_0LC0RB_1LE0LD_1RC---_0LA1LA_1LC0RF".
-Definition tm' := TM_from_str "1RB---_1LC0LA_0LD1LD_1RE1RF_0LB0RE_1LB0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEBACF") 4 1.
-Time Qed.
-End TM2311.
-
-
-Module TM2312.
-Definition tm := TM_from_str "1LB1LF_1RC0RB_---0LD_1RE0LD_1LA0RE_1LD1RB".
-Definition tm' := TM_from_str "1RB0LA_1LC0RB_1LE1LD_1LA1RE_1RF0RE_---0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CEFABD") 5 1.
-Time Qed.
-End TM2312.
-
-
-Module TM2313.
-Definition tm := TM_from_str "1LB1LA_1RC1RD_0LD0RC_1RE1RD_1LF1RF_---0LA".
-Definition tm' := TM_from_str "1RB1RC_0LC0RB_1RD1RC_1LE1RE_---0LF_1LA1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 4 3.
-Time Qed.
-End TM2313.
-
-
 Module TM2314.
 Definition tm := TM_from_str "1RB---_1LC0RD_0LF0RB_1RE0LB_0RB1RA_0RD1LF".
 Definition tm' := TM_from_str "1RB0LC_0RC1RF_1LD0RA_0LE0RC_0RA1LE_1RC---".
@@ -23263,16 +17553,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FCDABE") 5 1.
 Time Qed.
 End TM2314.
-
-
-Module TM2315.
-Definition tm := TM_from_str "1RB1LC_0LA0RE_0LD0RA_1RC1LD_0RC0RF_1LB---".
-Definition tm' := TM_from_str "1RB1LA_0LA0RC_1RD1LB_0LC0RE_0RB0RF_1LD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDBAEF") 6 9.
-Time Qed.
-End TM2315.
 
 
 Module TM2316.
@@ -23385,16 +17665,6 @@ Time Qed.
 End TM2326.
 
 
-Module TM2327.
-Definition tm := TM_from_str "1RB1LE_0RC0LD_1LD1RC_0LA1RB_0LB0LF_1RC---".
-Definition tm' := TM_from_str "1RB---_1LC1RB_0LE1RD_0RB0LC_1RD1LF_0LD0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EDBCFA") 1 5.
-Time Qed.
-End TM2327.
-
-
 Module TM2328.
 Definition tm := TM_from_str "1RB1LD_1RC0LF_1LA0RA_0RC0LE_1LA0LC_---1LB".
 Definition tm' := TM_from_str "1RB0LF_1LC0RC_1RA1LD_0RB0LE_1LC0LB_---1LA".
@@ -23413,16 +17683,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EBCADF") 1 1.
 Time Qed.
 End TM2329.
-
-
-Module TM2330.
-Definition tm := TM_from_str "1RB0LD_1RC0RA_1LA1RC_0RB0LE_1RA1LF_---1LD".
-Definition tm' := TM_from_str "1RB0RC_1LC1RB_1RA0LD_0RA0LE_1RC1LF_---1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 2 6.
-Time Qed.
-End TM2330.
 
 
 Module TM2331.
@@ -23485,16 +17745,6 @@ Time Qed.
 End TM2336.
 
 
-Module TM2337.
-Definition tm := TM_from_str "1RB1RE_0LC0LD_1RA1LA_0RE1LC_1RF0LB_0RB---".
-Definition tm' := TM_from_str "1RB1LB_1RC1RD_0LA0LE_1RF0LC_0RD1LA_0RC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCAEDF") 4 17.
-Time Qed.
-End TM2337.
-
-
 Module TM2338.
 Definition tm := TM_from_str "1LB1RA_1RC1LE_1LD0RC_1RA1LF_1LA0LB_0RA---".
 Definition tm' := TM_from_str "1RB1LF_1LC1RB_1RE1LD_1LB0LC_1LA0RE_0RB---".
@@ -23503,16 +17753,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCEADF") 20 23.
 Time Qed.
 End TM2338.
-
-
-Module TM2339.
-Definition tm := TM_from_str "1RB0RB_1LC1RB_---0LD_0RA0LE_1RF1LF_1RA1LD".
-Definition tm' := TM_from_str "1RB1LE_1RC0RC_1LD1RC_---0LE_0RB0LF_1RA1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEFA") 6 2.
-Time Qed.
-End TM2339.
 
 
 Module TM2340.
@@ -23543,16 +17783,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EBCDFA") 1 1.
 Time Qed.
 End TM2342.
-
-
-Module TM2343.
-Definition tm := TM_from_str "1RB1LB_1RC0LF_1RD---_1RE0RD_0LB1RD_0RC0LA".
-Definition tm' := TM_from_str "1RB0RA_0LC1RA_1RE0LD_0RE0LF_1RA---_1RC1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FCEABD") 1 10.
-Time Qed.
-End TM2343.
 
 
 Module TM2344.
@@ -23593,16 +17823,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCFDEA") 5 1.
 Time Qed.
 End TM2347.
-
-
-Module TM2348.
-Definition tm := TM_from_str "1LB1RA_0LC1RE_0RD1LF_1RE---_0RA0LB_0LE1LD".
-Definition tm' := TM_from_str "1RB---_0RC0LD_1LD1RC_0LE1RB_0RA1LF_0LB1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 6 1.
-Time Qed.
-End TM2348.
 
 
 Module TM2349.
@@ -23653,16 +17873,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DEBACF") 2886 2971.
 Time Qed.
 End TM2353.
-
-
-Module TM2354.
-Definition tm := TM_from_str "1RB1LB_1LB1RC_1RF1LD_0RF0LE_0LD0RF_1RA---".
-Definition tm' := TM_from_str "1RB---_1RC1LC_1LC1RD_1RA1LE_0RA0LF_0LE0RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEFA") 2 9.
-Time Qed.
-End TM2354.
 
 
 Module TM2355.
@@ -23745,16 +17955,6 @@ Time Qed.
 End TM2362.
 
 
-Module TM2363.
-Definition tm := TM_from_str "1LB1LC_0RA1LA_0RD0LA_1RA0RE_0LD1RF_---1RD".
-Definition tm' := TM_from_str "1RB0RE_1LC1LD_0RB1LB_0RA0LB_0LA1RF_---1RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 7 1.
-Time Qed.
-End TM2363.
-
-
 Module TM2364.
 Definition tm := TM_from_str "1RB0RC_0LC0RA_1LF1LD_0LE---_1LA0RB_1RE1LC".
 Definition tm' := TM_from_str "1RB1LD_1LC0RF_1RF0RD_1LA1LE_0LB---_0LD0RC".
@@ -23765,16 +17965,6 @@ Time Qed.
 End TM2364.
 
 
-Module TM2365.
-Definition tm := TM_from_str "1LB0LD_1RC1RF_0LA1RB_0RA0LE_---1LA_0RB0LB".
-Definition tm' := TM_from_str "1RB1RF_0LC1RA_1LA0LD_0RC0LE_---1LC_0RA0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 1 5.
-Time Qed.
-End TM2365.
-
-
 Module TM2366.
 Definition tm := TM_from_str "1RB1RF_1LC1LD_1RD0LB_0LC0RE_1RB1RA_1RC---".
 Definition tm' := TM_from_str "1RB1RE_1LC1LD_1RD0LB_0LC0RA_1RB1RF_1RC---".
@@ -23783,16 +17973,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EBCDAF") 1 1.
 Time Qed.
 End TM2366.
-
-
-Module TM2367.
-Definition tm := TM_from_str "1RB1LD_1LB1RC_1RF1LD_0RF0LE_0LD0RE_1RA---".
-Definition tm' := TM_from_str "1RB---_1RC1LE_1LC1RD_1RA1LE_0RA0LF_0LE0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEFA") 4 11.
-Time Qed.
-End TM2367.
 
 
 Module TM2368.
@@ -23835,16 +18015,6 @@ Time Qed.
 End TM2371.
 
 
-Module TM2372.
-Definition tm := TM_from_str "1LB1RE_1RC1LA_1LD0RC_0LA1RE_1RF0RD_---0LE".
-Definition tm' := TM_from_str "1RB1LE_1LC0RB_0LE1RD_1RF0RC_1LA1RD_---0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 8 3.
-Time Qed.
-End TM2372.
-
-
 Module TM2373.
 Definition tm := TM_from_str "1RB1LF_0RC---_0RD0RB_1RE1RA_0LA0LA_0LE1RF".
 Definition tm' := TM_from_str "1RB1RC_0LC0LC_1RE1LD_0LB1RD_0RF---_0RA0RE".
@@ -23853,16 +18023,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CEFABD") 22 39.
 Time Qed.
 End TM2373.
-
-
-Module TM2374.
-Definition tm := TM_from_str "1RB1RA_1RC1LD_1LC0LA_---0LE_0LD0LF_0RA1RF".
-Definition tm' := TM_from_str "1RB1LD_1LB0LC_1RA1RC_---0LE_0LD0LF_0RC1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 10 3.
-Time Qed.
-End TM2374.
 
 
 Module TM2375.
@@ -23883,16 +18043,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDBEAF") 24 26.
 Time Qed.
 End TM2376.
-
-
-Module TM2377.
-Definition tm := TM_from_str "1RB0LD_0LC1RE_1RD0RB_1LA1RD_1RF0RC_---0RC".
-Definition tm' := TM_from_str "1RB0RD_1LC1RB_1RD0LB_0LA1RE_1RF0RA_---0RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDABEF") 5 1.
-Time Qed.
-End TM2377.
 
 
 Module TM2378.
@@ -23975,16 +18125,6 @@ Time Qed.
 End TM2385.
 
 
-Module TM2386.
-Definition tm := TM_from_str "1LB0RF_0RC0LB_1RA1RD_1RE0RE_1RC1LE_1RD---".
-Definition tm' := TM_from_str "1RB---_1RC0RC_1RD1LC_1RE1RB_1LF0RA_0RD0LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EFDBCA") 3 1.
-Time Qed.
-End TM2386.
-
-
 Module TM2387.
 Definition tm := TM_from_str "1LB1RE_1LC0LE_0RD---_1RA0RD_1RD0LF_1LA1LE".
 Definition tm' := TM_from_str "1RB0RA_1LC1RD_1LF0LD_1RA0LE_1LB1LD_0RA---".
@@ -24013,46 +18153,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCDEAF") 17 4.
 Time Qed.
 End TM2389.
-
-
-Module TM2390.
-Definition tm := TM_from_str "1RB1RF_0LC0LE_1RA0LD_1RC0LE_---1LF_0RA0LD".
-Definition tm' := TM_from_str "1RB0LE_1RC0LA_1RD1RF_0LB0LE_---1LF_0RC0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDBAEF") 4 1.
-Time Qed.
-End TM2390.
-
-
-Module TM2391.
-Definition tm := TM_from_str "1LB0RF_0RC0LB_1RD0RD_1RE1LD_1RA1RC_1RA---".
-Definition tm' := TM_from_str "1RB1LA_1RC1RE_1LD0RF_0RE0LD_1RA0RA_1RC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 4 1.
-Time Qed.
-End TM2391.
-
-
-Module TM2392.
-Definition tm := TM_from_str "1LB1LF_0RC0LB_1RE1RD_1RA---_0RA0LF_1RC0LE".
-Definition tm' := TM_from_str "1RB---_1LC1LF_0RD0LC_1RE1RA_0RB0LF_1RD0LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDAEF") 1 9.
-Time Qed.
-End TM2392.
-
-
-Module TM2393.
-Definition tm := TM_from_str "1RB0RD_1RC1RF_1LD0RB_0RC0LE_1LA1LD_1RB---".
-Definition tm' := TM_from_str "1RB---_1RC1RA_1LD0RB_0RC0LE_1LF1LD_1RB0RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM2393.
 
 
 Module TM2394.
@@ -24105,16 +18205,6 @@ Time Qed.
 End TM2398.
 
 
-Module TM2399.
-Definition tm := TM_from_str "1RB1LC_0LA0RD_1LA0LC_0LF1RE_1RD0RE_---0RB".
-Definition tm' := TM_from_str "1RB0RA_0LC1RA_---0RD_0LE0RB_1RD1LF_1LE0LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EDFBAC") 1 5.
-Time Qed.
-End TM2399.
-
-
 Module TM2400.
 Definition tm := TM_from_str "1RB---_0RC1RF_1RD1RF_1LE1LF_0RA0LE_1RC0LD".
 Definition tm' := TM_from_str "1RB0LC_1RC1RA_1LD1LA_0RE0LD_1RF---_0RB1RA".
@@ -24133,16 +18223,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CABEDF") 1 6.
 Time Qed.
 End TM2401.
-
-
-Module TM2402.
-Definition tm := TM_from_str "1RB---_0RC0LD_1LD1RC_0LE1RB_1RC1LF_0LB1LA".
-Definition tm' := TM_from_str "1RB1LE_1LC1RB_0LA1RD_0RB0LC_0LD1LF_1RD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDBCAE") 1 5.
-Time Qed.
-End TM2402.
 
 
 Module TM2403.
@@ -24235,16 +18315,6 @@ Time Qed.
 End TM2411.
 
 
-Module TM2412.
-Definition tm := TM_from_str "1LB1RF_1RC1LC_0RD0RC_1RA0LE_0LA0RB_0LD---".
-Definition tm' := TM_from_str "1RB1LB_0RC0RB_1RD0LE_1LA1RF_0LD0RA_0LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 5 302.
-Time Qed.
-End TM2412.
-
-
 Module TM2413.
 Definition tm := TM_from_str "1LB1LA_1RC0RD_1RE0LD_1LA0LC_0RF---_0RD0RB".
 Definition tm' := TM_from_str "1RB0LD_0RC---_0RD0RF_1LE0LA_1LF1LE_1RA0RD".
@@ -24255,16 +18325,6 @@ Time Qed.
 End TM2413.
 
 
-Module TM2414.
-Definition tm := TM_from_str "1RB---_1LC0RB_1LF1LD_1RE1RB_0LC0RE_0LD0LA".
-Definition tm' := TM_from_str "1RB1RF_0LC0RB_1LD1LA_0LA0LE_1RF---_1LC0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EFCABD") 11 10.
-Time Qed.
-End TM2414.
-
-
 Module TM2415.
 Definition tm := TM_from_str "1LB0LA_1LC1LA_1RD0RC_1RF0RE_1LA1RC_1RE---".
 Definition tm' := TM_from_str "1RB0RA_1RC0RD_1RD---_1LE1RA_1LF0LE_1LA1LE".
@@ -24273,26 +18333,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EFABDC") 424 405.
 Time Qed.
 End TM2415.
-
-
-Module TM2416.
-Definition tm := TM_from_str "1LB1RF_1RC0LC_1RD0LB_1LE0LD_---0RA_1RA1LD".
-Definition tm' := TM_from_str "1RB0LF_1LC0LB_---0RD_1LF1RE_1RD1LB_1RA0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DFABCE") 5 1.
-Time Qed.
-End TM2416.
-
-
-Module TM2417.
-Definition tm := TM_from_str "1LB---_0LC0RE_1LD0RF_1RB0LF_1RC1LB_0RB1RA".
-Definition tm' := TM_from_str "1RB1LE_1LC0RD_1RE0LD_0RE1RF_0LB0RA_1LE---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FEBCAD") 1 4.
-Time Qed.
-End TM2417.
 
 
 Module TM2418.
@@ -24335,26 +18375,6 @@ Time Qed.
 End TM2421.
 
 
-Module TM2422.
-Definition tm := TM_from_str "1RB1LE_1RC---_1RD1LE_1LE1RA_0LF0RA_0RA0LE".
-Definition tm' := TM_from_str "1RB---_1RC1LD_1LD1RE_0LF0RE_1RA1LD_0RE0LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 13 4.
-Time Qed.
-End TM2422.
-
-
-Module TM2423.
-Definition tm := TM_from_str "1LB0RE_1RC1RC_0RA1LD_0LC1LC_---1RF_0LC1RA".
-Definition tm' := TM_from_str "1RB1RB_0RC1LD_1LA0RE_0LB1LB_---1RF_0LB1RC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 21 4.
-Time Qed.
-End TM2423.
-
-
 Module TM2424.
 Definition tm := TM_from_str "1RB1RE_1LC0LA_1LD0LC_1RA0RF_1RD---_1RB1RB".
 Definition tm' := TM_from_str "1RB1RB_1LC0LE_1LD0LC_1RE0RA_1RB1RF_1RD---".
@@ -24395,16 +18415,6 @@ Time Qed.
 End TM2427.
 
 
-Module TM2428.
-Definition tm := TM_from_str "1RB1LF_1LC0RC_0RD0LC_0RE---_1RA1RE_1RE1LF".
-Definition tm' := TM_from_str "1RB1LA_1RC1RB_1RD1LA_1LE0RE_0RF0LE_0RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEFBA") 6 1.
-Time Qed.
-End TM2428.
-
-
 Module TM2429.
 Definition tm := TM_from_str "1LB1LC_1RC0RF_1LE0RD_1RE1RA_1RB0RA_---0LA".
 Definition tm' := TM_from_str "1RB0RE_1LC0RF_1RA0RD_1LA1LB_---0LD_1RC1RD".
@@ -24423,16 +18433,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DEBCFA") 34 39.
 Time Qed.
 End TM2430.
-
-
-Module TM2431.
-Definition tm := TM_from_str "1LB1LE_0RC0LD_1LD1RC_0LA1RB_0LB0LF_1RB---".
-Definition tm' := TM_from_str "1RB---_0RC0LD_1LD1RC_0LE1RB_1LB1LF_0LB0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDFA") 7 1.
-Time Qed.
-End TM2431.
 
 
 Module TM2432.
@@ -24475,16 +18475,6 @@ Time Qed.
 End TM2435.
 
 
-Module TM2436.
-Definition tm := TM_from_str "1LB1RF_1RC1LC_0RE0LD_0RB0LC_1RF---_1RA0LF".
-Definition tm' := TM_from_str "1RB---_1RC0LB_1LD1RB_1RE1LE_0RA0LF_0RD0LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEFAB") 6 1.
-Time Qed.
-End TM2436.
-
-
 Module TM2437.
 Definition tm := TM_from_str "1RB0RE_0LC1LE_0RD0LB_1RA0RD_1LF0RD_1LB---".
 Definition tm' := TM_from_str "1RB0RA_1RC0RE_0LD1LE_0RA0LC_1LF0RA_1LC---".
@@ -24503,26 +18493,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCDFAE") 2 6.
 Time Qed.
 End TM2438.
-
-
-Module TM2439.
-Definition tm := TM_from_str "1LB---_0LC0RD_1RB1LC_1RE1LB_0RB0RF_0RB1RA".
-Definition tm' := TM_from_str "1RB1LC_0RC0RE_0LD0RA_1RC1LD_0RC1RF_1LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FCDABE") 4 11.
-Time Qed.
-End TM2439.
-
-
-Module TM2440.
-Definition tm := TM_from_str "1RB1RC_1RC0RA_0LD1RA_---0LE_0RA1LF_1RC1LD".
-Definition tm' := TM_from_str "1RB0RE_0LC1RE_---0LD_0RE1LF_1RA1RB_1RB1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 1 5.
-Time Qed.
-End TM2440.
 
 
 Module TM2441.
@@ -24555,16 +18525,6 @@ Time Qed.
 End TM2443.
 
 
-Module TM2444.
-Definition tm := TM_from_str "1RB0RB_1LC0RA_1RF0LD_1LE1LD_0LC1RE_0LB---".
-Definition tm' := TM_from_str "1RB0LE_0LC---_1LA0RD_1RC0RC_1LF1LE_0LA1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DCAEFB") 1 4.
-Time Qed.
-End TM2444.
-
-
 Module TM2445.
 Definition tm := TM_from_str "1RB1LC_1LC0RA_1RB1LD_1LE1LF_0LB0LD_---0RE".
 Definition tm' := TM_from_str "1RB1LC_1LA0RE_1LD1LF_0LB0LC_1RB1LA_---0RD".
@@ -24575,16 +18535,6 @@ Time Qed.
 End TM2445.
 
 
-Module TM2446.
-Definition tm := TM_from_str "1LB---_1RC0LF_1LE1RD_0RB0LB_0RC0LE_1RB0LA".
-Definition tm' := TM_from_str "1RB0LE_1LC1RD_0RB0LC_0RA0LA_1RA0LF_1LA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABDCE") 101 42.
-Time Qed.
-End TM2446.
-
-
 Module TM2447.
 Definition tm := TM_from_str "1LB1RC_0LC0LB_1RD0RA_1RE---_1RF0RA_1RA1LF".
 Definition tm' := TM_from_str "1RB1LA_1LC1RD_0LD0LC_1RE0RB_1RF---_1RA0RB".
@@ -24593,16 +18543,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BCDEFA") 17 15.
 Time Qed.
 End TM2447.
-
-
-Module TM2448.
-Definition tm := TM_from_str "1RB0RD_1RC1RA_1LD0RB_1RF0LE_1LA1LD_---0LB".
-Definition tm' := TM_from_str "1RB1RE_1LC0RA_1RF0LD_1LE1LC_1RA0RC_---0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 32 16.
-Time Qed.
-End TM2448.
 
 
 Module TM2449.
@@ -24665,26 +18605,6 @@ Time Qed.
 End TM2454.
 
 
-Module TM2455.
-Definition tm := TM_from_str "1LB1RE_1RC1LA_1LD0RC_0LA1LA_0RF0RA_---0LC".
-Definition tm' := TM_from_str "1RB1LD_1LC0RB_0LD1LD_1LA1RE_0RF0RD_---0LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 8 1.
-Time Qed.
-End TM2455.
-
-
-Module TM2456.
-Definition tm := TM_from_str "1LB1RE_1RC0LD_0LB0RC_1LA1LD_1RF1RE_0LD---".
-Definition tm' := TM_from_str "1RB1RA_0LC---_1LD1LC_1LE1RA_1RF0LC_0LE0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEFCAB") 7 2.
-Time Qed.
-End TM2456.
-
-
 Module TM2457.
 Definition tm := TM_from_str "1RB1RE_1RC---_1LD1LC_0RE0LD_1RF0RA_1RC0LA".
 Definition tm' := TM_from_str "1RB0RE_1RC0LE_1LD1LC_0RA0LD_1RF1RA_1RC---".
@@ -24693,26 +18613,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EFCDAB") 2 2.
 Time Qed.
 End TM2457.
-
-
-Module TM2458.
-Definition tm := TM_from_str "1RB1LD_0RC1RC_1RD0RD_1LE1LA_0RF0LE_1RB---".
-Definition tm' := TM_from_str "1RB---_0RC1RC_1RD0RD_1LE1LF_0RA0LE_1RB1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM2458.
-
-
-Module TM2459.
-Definition tm := TM_from_str "1LB1RA_0RA0LC_1LD1RB_0RE0LE_0LB1LF_1RA---".
-Definition tm' := TM_from_str "1RB---_1LC1RB_0RB0LD_1LE1RC_0RF0LF_0LC1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEFA") 3 1.
-Time Qed.
-End TM2459.
 
 
 Module TM2460.
@@ -24735,16 +18635,6 @@ Time Qed.
 End TM2461.
 
 
-Module TM2462.
-Definition tm := TM_from_str "1RB1LF_1LC1RA_1RD0LC_0RB1LE_---0RB_0LE0LF".
-Definition tm' := TM_from_str "1RB0LA_0RC1LD_1LA1RE_---0RC_1RC1LF_0LD0LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "ECABDF") 5 6.
-Time Qed.
-End TM2462.
-
-
 Module TM2463.
 Definition tm := TM_from_str "1RB0LF_1LB0LC_1RD0LA_0RE0RD_0LB1LC_---0LC".
 Definition tm' := TM_from_str "1RB0LE_0RC0RB_0LD1LA_1LD0LA_1RD0LF_---0LA".
@@ -24765,16 +18655,6 @@ Time Qed.
 End TM2464.
 
 
-Module TM2465.
-Definition tm := TM_from_str "1RB1LA_1LC0RC_1RD0RD_1LE1RD_---0LF_0RB0LA".
-Definition tm' := TM_from_str "1RB0RB_1LC1RB_---0LD_0RE0LF_1LA0RA_1RE1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FEABCD") 4 1.
-Time Qed.
-End TM2465.
-
-
 Module TM2466.
 Definition tm := TM_from_str "1LB---_1RC0LD_1LD0RC_0LE1LB_0RB1LF_0LB1LA".
 Definition tm' := TM_from_str "1RB0LC_1LC0RB_0LD1LA_0RA1LE_0LA1LF_1LA---".
@@ -24783,16 +18663,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FABCDE") 729 705.
 Time Qed.
 End TM2466.
-
-
-Module TM2467.
-Definition tm := TM_from_str "1LB1RE_1LC1RD_0RB0LC_1LC0RA_1RA0LF_---1LE".
-Definition tm' := TM_from_str "1RB0LF_1LC1RA_1LE1RD_1LE0RB_0RC0LE_---1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCEDAF") 3 2.
-Time Qed.
-End TM2467.
 
 
 Module TM2468.
@@ -24835,16 +18705,6 @@ Time Qed.
 End TM2471.
 
 
-Module TM2472.
-Definition tm := TM_from_str "1LB0RF_0LC0RE_1LD---_1RB0LF_1RA1LB_0RB1RC".
-Definition tm' := TM_from_str "1RB1LC_1LC0RF_0LD0RA_1LE---_1RC0LF_0RC1RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCDEAF") 1 4.
-Time Qed.
-End TM2472.
-
-
 Module TM2473.
 Definition tm := TM_from_str "1RB0RF_1RC0LC_0LD0RA_1LB1LE_0LC1LE_1RB---".
 Definition tm' := TM_from_str "1RB---_1RC0LC_0LD0RF_1LB1LE_0LC1LE_1RB0RA".
@@ -24885,26 +18745,6 @@ Time Qed.
 End TM2476.
 
 
-Module TM2477.
-Definition tm := TM_from_str "1LB0RA_1RC0LD_1LE0RD_0LE1LF_0RB0LA_1RE---".
-Definition tm' := TM_from_str "1RB---_0RC0LE_1RD0LF_1LB0RF_1LC0RE_0LB1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "ECDFBA") 4 1.
-Time Qed.
-End TM2477.
-
-
-Module TM2478.
-Definition tm := TM_from_str "1RB0LF_1RC0RD_1RD1RE_0LE0LB_0RC0LA_---1LE".
-Definition tm' := TM_from_str "1RB1RC_0LC0LE_0RA0LD_1RE0LF_1RA0RB_---1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEABCF") 1 4.
-Time Qed.
-End TM2478.
-
-
 Module TM2479.
 Definition tm := TM_from_str "1RB1RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_1RB---".
 Definition tm' := TM_from_str "1RB---_1LC1RE_0LD0LC_1RD0RB_1RF0RB_1RB1RA".
@@ -24913,16 +18753,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
 Time Qed.
 End TM2479.
-
-
-Module TM2480.
-Definition tm := TM_from_str "1RB1RA_0LC0RB_1RB1LD_0LE1LF_1LA---_1LA1LD".
-Definition tm' := TM_from_str "1RB1LC_0LA0RB_0LD1LF_1LE---_1RB1RE_1LE1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBACDF") 1 1.
-Time Qed.
-End TM2480.
 
 
 Module TM2481.
@@ -24975,16 +18805,6 @@ Time Qed.
 End TM2485.
 
 
-Module TM2486.
-Definition tm := TM_from_str "1RB---_1LC0RB_0LD1LD_1RE1LF_1RB1RC_0RA0LF".
-Definition tm' := TM_from_str "1RB1RC_1LC0RB_0LD1LD_1RA1LE_0RF0LE_1RB---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDAE") 1 1.
-Time Qed.
-End TM2486.
-
-
 Module TM2487.
 Definition tm := TM_from_str "1RB1LF_1RC0RB_0LD0LA_0LE0LE_0RA1LD_1LE---".
 Definition tm' := TM_from_str "1RB0RA_0LC0LE_0LD0LD_0RE1LC_1RA1LF_1LD---".
@@ -24993,16 +18813,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EABCDF") 1 5.
 Time Qed.
 End TM2487.
-
-
-Module TM2488.
-Definition tm := TM_from_str "1LB0RD_1LC1RD_1RD0LB_0RA0RE_1RF0LD_---1LD".
-Definition tm' := TM_from_str "1RB0LD_0RC0RE_1LD0RB_1LA1RB_1RF0LB_---1LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDABEF") 5 1.
-Time Qed.
-End TM2488.
 
 
 Module TM2489.
@@ -25053,16 +18863,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDABEF") 31 19.
 Time Qed.
 End TM2493.
-
-
-Module TM2494.
-Definition tm := TM_from_str "1RB0RD_1LC1LF_0RA1LB_0LF0RE_---1RA_1RB0LB".
-Definition tm' := TM_from_str "1RB0LB_1LC1LA_0RD1LB_1RB0RE_0LA0RF_---1RD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DBCEFA") 1 1.
-Time Qed.
-End TM2494.
 
 
 Module TM2495.
@@ -25135,16 +18935,6 @@ Time Qed.
 End TM2501.
 
 
-Module TM2502.
-Definition tm := TM_from_str "1LB1RF_0LC1RB_1RA0LD_---1LE_0RF1LC_0RB1RF".
-Definition tm' := TM_from_str "1RB0LD_1LC1RF_0LA1RC_---1LE_0RF1LA_0RC1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCADEF") 6 14.
-Time Qed.
-End TM2502.
-
-
 Module TM2503.
 Definition tm := TM_from_str "1RB---_1LC1LE_1LD1RC_1RF1LB_0LA0LD_1RC0RF".
 Definition tm' := TM_from_str "1RB1LD_1RC0RB_1LA1RC_1LC1LE_0LF0LA_1RD---".
@@ -25173,16 +18963,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DEFCAB") 18 9.
 Time Qed.
 End TM2505.
-
-
-Module TM2506.
-Definition tm := TM_from_str "1RB0LC_1LA1RB_0RB0LD_1RE1LD_---0RF_1RB0RB".
-Definition tm' := TM_from_str "1RB0RB_1LC1RB_1RB0LD_0RB0LE_1RF1LE_---0RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CBDEFA") 1 1.
-Time Qed.
-End TM2506.
 
 
 Module TM2507.
@@ -25265,16 +19045,6 @@ Time Qed.
 End TM2514.
 
 
-Module TM2515.
-Definition tm := TM_from_str "1RB0LF_1RC1LC_1RD1RE_0LB1RC_0RC0LA_---1LE".
-Definition tm' := TM_from_str "1RB1RD_0LC1RA_1RA1LA_0RA0LE_1RC0LF_---1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "ECABDF") 2 5.
-Time Qed.
-End TM2515.
-
-
 Module TM2516.
 Definition tm := TM_from_str "1LB---_1LC0LC_0LD0RD_1RE0LF_1RB0RE_0RA1LA".
 Definition tm' := TM_from_str "1RB0RA_1LC0LC_0LD0RD_1RA0LE_0RF1LF_1LB---".
@@ -25315,16 +19085,6 @@ Time Qed.
 End TM2519.
 
 
-Module TM2520.
-Definition tm := TM_from_str "1LB0RA_1RC0LF_1RE0LD_0RE0LB_0RA1RD_---1LD".
-Definition tm' := TM_from_str "1RB0LF_1RC0LE_0RD1RE_1LA0RD_0RC0LA_---1LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABECF") 5 1.
-Time Qed.
-End TM2520.
-
-
 Module TM2521.
 Definition tm := TM_from_str "1RB1LE_1RC0RB_1LD0RA_1RB0LA_0RE0LF_1LD---".
 Definition tm' := TM_from_str "1RB0LD_1RC0RB_1LA0RD_1RB1LE_0RE0LF_1LA---".
@@ -25345,36 +19105,6 @@ Time Qed.
 End TM2522.
 
 
-Module TM2523.
-Definition tm := TM_from_str "1RB1LA_1RC1RB_1LD1LF_0RE0LD_1RF---_0RA1LC".
-Definition tm' := TM_from_str "1RB1RA_1LC1LE_0RD0LC_1RE---_0RF1LB_1RA1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 10 11.
-Time Qed.
-End TM2523.
-
-
-Module TM2524.
-Definition tm := TM_from_str "1RB0RC_1LC0RE_1RA1LD_0LC1RA_0RF1LB_---0RA".
-Definition tm' := TM_from_str "1RB1LD_1RC0RA_1LA0RE_0LA1RB_0RF1LC_---0RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "BCADEF") 6006 6502.
-Time Qed.
-End TM2524.
-
-
-Module TM2525.
-Definition tm := TM_from_str "1RB1LB_1RC1LE_1RD1RF_0LE1RE_0RC0LA_---0RC".
-Definition tm' := TM_from_str "1RB1RF_0LC1RC_0RA0LD_1RE1LE_1RA1LC_---0RA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEABCF") 1 4.
-Time Qed.
-End TM2525.
-
-
 Module TM2526.
 Definition tm := TM_from_str "1LB1RA_1RC1LE_1RD1LC_0LD0RA_1LF0LC_---0LB".
 Definition tm' := TM_from_str "1RB1LA_0LB0RC_1LD1RC_1RA1LE_1LF0LA_---0LD".
@@ -25383,26 +19113,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDABEF") 1 4.
 Time Qed.
 End TM2526.
-
-
-Module TM2527.
-Definition tm := TM_from_str "1LB1RA_0LC1RE_1RD1LF_1RE---_0RA0LB_0LE1LD".
-Definition tm' := TM_from_str "1RB1LF_1RC---_0RD0LE_1LE1RD_0LA1RC_0LC1LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEABCF") 6 2.
-Time Qed.
-End TM2527.
-
-
-Module TM2528.
-Definition tm := TM_from_str "1LB0RF_0RC0LB_1RA1RD_1RE1RD_1RC1LE_1RD---".
-Definition tm' := TM_from_str "1RB---_1RC1RB_1RD1LC_1RE1RB_1LF0RA_0RD0LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EFDBCA") 3 1.
-Time Qed.
-End TM2528.
 
 
 Module TM2529.
@@ -25473,16 +19183,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "BADECF") 21 14.
 Time Qed.
 End TM2535.
-
-
-Module TM2536.
-Definition tm := TM_from_str "1RB1RD_1LC---_1LE1LD_1RE0LF_1RA0RA_---0LC".
-Definition tm' := TM_from_str "1RB0LF_1RC0RC_1RD1RA_1LE---_1LB1LA_---0LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 5 31.
-Time Qed.
-End TM2536.
 
 
 Module TM2537.
@@ -25563,16 +19263,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CABDEF") 21 14.
 Time Qed.
 End TM2544.
-
-
-Module TM2545.
-Definition tm := TM_from_str "1RB1LD_1LC1RA_1RD0LC_1RE0LE_1LF0LD_---0RB".
-Definition tm' := TM_from_str "1RB0LB_1LC0LA_---0RD_1LF1RE_1RD1LA_1RA0LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EDFABC") 9 1.
-Time Qed.
-End TM2545.
 
 
 Module TM2546.
@@ -25755,36 +19445,6 @@ Time Qed.
 End TM2563.
 
 
-Module TM2564.
-Definition tm := TM_from_str "1LB1RD_0LC0LB_1RC0RA_1RE0RA_1RA1RF_---1LB".
-Definition tm' := TM_from_str "1RB0RC_1RC1RF_1LD1RA_0LE0LD_1RE0RC_---1LD".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEABF") 127 73.
-Time Qed.
-End TM2564.
-
-
-Module TM2565.
-Definition tm := TM_from_str "1RB---_1RC1RE_0LD0RC_1LF1LE_1LD0RB_0LA0LD".
-Definition tm' := TM_from_str "1RB1RD_0LC0RB_1LE1LD_1LC0RA_0LF0LC_1RA---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 36 26.
-Time Qed.
-End TM2565.
-
-
-Module TM2566.
-Definition tm := TM_from_str "1LB0LF_0RC1RC_1RE0RD_1RB1LD_1LF1LE_---0LA".
-Definition tm' := TM_from_str "1RB1LA_0RC1RC_1RD0RA_1LE1LD_---0LF_1LB0LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCADE") 4 1.
-Time Qed.
-End TM2566.
-
-
 Module TM2567.
 Definition tm := TM_from_str "1LB0RD_0RC0LE_1RA0LD_0LB0RC_1LC1LF_1LA---".
 Definition tm' := TM_from_str "1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RA_1LB---".
@@ -25885,26 +19545,6 @@ Time Qed.
 End TM2576.
 
 
-Module TM2577.
-Definition tm := TM_from_str "1RB1RC_0LC1RA_0RA0LD_1RE0LF_1LE1RB_---1LC".
-Definition tm' := TM_from_str "1RB0LF_1LB1RC_0LE1RD_1RC1RE_0RD0LA_---1LE".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DCEABF") 4 1.
-Time Qed.
-End TM2577.
-
-
-Module TM2578.
-Definition tm := TM_from_str "1RB---_0LB0LC_1RD0LF_1RE1RC_1RA0RA_0RD1LC".
-Definition tm' := TM_from_str "1RB0LF_1RC1RA_1RD0RD_1RE---_0LE0LA_0RB1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEABCF") 4 1.
-Time Qed.
-End TM2578.
-
-
 Module TM2579.
 Definition tm := TM_from_str "1RB0LC_1LA1RE_1RD1LD_0RB0LA_1RA1RF_0RA---".
 Definition tm' := TM_from_str "1RB1LB_0RC0LD_1LD1RE_1RC0LA_1RD1RF_0RD---".
@@ -25975,16 +19615,6 @@ Time Qed.
 End TM2585.
 
 
-Module TM2586.
-Definition tm := TM_from_str "1LB1LE_1RC0LB_0RD0RD_1RA1RD_1LF1LE_---1LC".
-Definition tm' := TM_from_str "1RB0LA_0RC0RC_1RD1RC_1LA1LE_1LF1LE_---1LB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 3 2.
-Time Qed.
-End TM2586.
-
-
 Module TM2587.
 Definition tm := TM_from_str "1LB---_0LC1LE_1LD1LA_1RE0RE_0LF0RD_1LB1LB".
 Definition tm' := TM_from_str "1RB0RB_0LC0RA_1LD1LD_0LE1LB_1LA1LF_1LD---".
@@ -26003,26 +19633,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
 Time Qed.
 End TM2588.
-
-
-Module TM2589.
-Definition tm := TM_from_str "1LB0RA_1RC0LB_1RE1RD_1RA1LE_1LF0LE_---0RC".
-Definition tm' := TM_from_str "1RB0LA_1RC1RE_1LD0LC_---0RB_1RF1LC_1LA0RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABECD") 14 20.
-Time Qed.
-End TM2589.
-
-
-Module TM2590.
-Definition tm := TM_from_str "1RB0LE_1LC0RE_0RF0LD_1LA0RD_0LC1LF_1RB---".
-Definition tm' := TM_from_str "1RB---_1LC0RF_0RA0LD_1LE0RD_1RB0LF_0LC1LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EBCDFA") 1 1.
-Time Qed.
-End TM2590.
 
 
 Module TM2591.
@@ -26045,16 +19655,6 @@ Time Qed.
 End TM2592.
 
 
-Module TM2593.
-Definition tm := TM_from_str "1RB1RA_1LC1LF_0RD0LC_1RE---_0RF1LA_1RB1LB".
-Definition tm' := TM_from_str "1RB1LB_1LC1LA_0RD0LC_1RE---_0RA1LF_1RB1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM2593.
-
-
 Module TM2594.
 Definition tm := TM_from_str "1LB1RF_1LC0RD_0LD0LC_0RE0RA_1RB---_1RD0RA".
 Definition tm' := TM_from_str "1RB0RF_0RC0RF_1RD---_1LE0RB_0LB0LE_1LD1RA".
@@ -26073,16 +19673,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "EFDABC") 4 1.
 Time Qed.
 End TM2595.
-
-
-Module TM2596.
-Definition tm := TM_from_str "1LB0LA_0RC1LA_1RD0LB_1RE0RD_1LC1RF_1RE---".
-Definition tm' := TM_from_str "1RB0LD_1RC0RB_1LA1RF_0RA1LE_1LD0LE_1RC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EDABCF") 5 1.
-Time Qed.
-End TM2596.
 
 
 Module TM2597.
@@ -26113,16 +19703,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
 Time Qed.
 End TM2599.
-
-
-Module TM2600.
-Definition tm := TM_from_str "1RB1RF_0LC1RA_1RA0LD_1RC0LE_---1LF_0RA0LD".
-Definition tm' := TM_from_str "1RB0LE_1RC0LA_1RD1RF_0LB1RC_---1LF_0RC0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDBAEF") 4 1.
-Time Qed.
-End TM2600.
 
 
 Module TM2601.
@@ -26165,16 +19745,6 @@ Time Qed.
 End TM2604.
 
 
-Module TM2605.
-Definition tm := TM_from_str "1RB1RA_1RC0RD_0LD1RD_---0LE_0RA1LF_1RA1LD".
-Definition tm' := TM_from_str "1RB0RC_0LC1RC_---0LD_0RE1LF_1RA1RE_1RE1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "EABCDF") 1 5.
-Time Qed.
-End TM2605.
-
-
 Module TM2606.
 Definition tm := TM_from_str "1RB1RC_1LC0RF_1LA1LD_0RE0LC_---1LB_1RB0RD".
 Definition tm' := TM_from_str "1RB0RD_1LC0RA_1LF1LD_0RE0LC_---1LB_1RB1RC".
@@ -26185,16 +19755,6 @@ Time Qed.
 End TM2606.
 
 
-Module TM2607.
-Definition tm := TM_from_str "1RB0RF_1LC1RE_---1LD_0RE1LA_1RF1RA_0LD0LB".
-Definition tm' := TM_from_str "1RB1RD_0LC0LE_0RA1LD_1RE0RB_1LF1RA_---1LC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEFCAB") 1 10.
-Time Qed.
-End TM2607.
-
-
 Module TM2608.
 Definition tm := TM_from_str "1RB0LC_1LC1RD_1LA1LC_1RB0RE_0RF1RB_---1RE".
 Definition tm' := TM_from_str "1RB0RE_1LC1RA_1LD1LC_1RB0LC_0RF1RB_---1RE".
@@ -26203,26 +19763,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DBCAEF") 1 1.
 Time Qed.
 End TM2608.
-
-
-Module TM2609.
-Definition tm := TM_from_str "1LB---_1RC0LC_0RD1LC_1LA0RE_0LA1RF_1LB1RD".
-Definition tm' := TM_from_str "1RB0LB_0RC1LB_1LD0RE_1LA---_0LD1RF_1LA1RC".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DABCEF") 35 4.
-Time Qed.
-End TM2609.
-
-
-Module TM2610.
-Definition tm := TM_from_str "1RB---_0RC0LB_0LD1RC_1LE0RA_1RD1LF_1LB0LA".
-Definition tm' := TM_from_str "1RB1LC_1LA0RF_1LD0LF_0RE0LD_0LB1RE_1RD---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FDEBAC") 3 1.
-Time Qed.
-End TM2610.
 
 
 Module TM2611.
@@ -26243,16 +19783,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "FABCDE") 4 5.
 Time Qed.
 End TM2612.
-
-
-Module TM2613.
-Definition tm := TM_from_str "1RB0LD_1RC0RB_1LA0RB_1LE1LE_0LC0LF_0LA---".
-Definition tm' := TM_from_str "1RB0RA_1LC0RA_1RA0LD_1LE1LE_0LB0LF_0LC---".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CABDEF") 5 4.
-Time Qed.
-End TM2613.
 
 
 Module TM2614.
@@ -26285,16 +19815,6 @@ Time Qed.
 End TM2616.
 
 
-Module TM2617.
-Definition tm := TM_from_str "1RB---_0RC1LB_1RD1RC_1RE1LD_1LF1LE_0RA0LF".
-Definition tm' := TM_from_str "1RB1LA_1LC1LB_0RD0LC_1RE---_0RF1LE_1RA1RF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "DEFABC") 39 77.
-Time Qed.
-End TM2617.
-
-
 Module TM2618.
 Definition tm := TM_from_str "1LB0LC_1RC1LA_1LE1LD_1RF0LB_---1RA_1RB0RD".
 Definition tm' := TM_from_str "1RB0RF_1RC1LE_1LD1LF_---1RE_1LB0LC_1RA0LB".
@@ -26305,16 +19825,6 @@ Time Qed.
 End TM2618.
 
 
-Module TM2619.
-Definition tm := TM_from_str "1RB1RC_1RC1LF_1LD0RA_---0LE_0LF0LF_1LB1LC".
-Definition tm' := TM_from_str "1RB1LE_1LC0RF_---0LD_0LE0LE_1LA1LB_1RA1RB".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FABCDE") 5 4.
-Time Qed.
-End TM2619.
-
-
 Module TM2620.
 Definition tm := TM_from_str "1LB1LC_0LC0RC_1RD1LE_0RA0LB_0LD1LF_0RB---".
 Definition tm' := TM_from_str "1RB1LE_0RC0LD_1LD1LA_0LA0RA_0LB1LF_0RD---".
@@ -26323,16 +19833,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "CDABEF") 20 40.
 Time Qed.
 End TM2620.
-
-
-Module TM2621.
-Definition tm := TM_from_str "1RB0LF_1LC1LB_0RD0LC_1RE---_0RF1RA_1RB1RD".
-Definition tm' := TM_from_str "1RB1RD_1LC1LB_0RD0LC_1RE---_0RA1RF_1RB0LA".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM2621.
 
 
 Module TM2622.
@@ -26435,16 +19935,6 @@ Time Qed.
 End TM2631.
 
 
-Module TM2632.
-Definition tm := TM_from_str "1LB1RA_1RA0LC_---0LD_1RE1LD_1RF0RF_0LF0RA".
-Definition tm' := TM_from_str "1RB0RB_0LB0RC_1LD1RC_1RC0LE_---0LF_1RA1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "CDEFAB") 1 4.
-Time Qed.
-End TM2632.
-
-
 Module TM2633.
 Definition tm := TM_from_str "1RB1LC_1LC0RE_0LF0LD_1LA1LE_1RB1LE_---0LA".
 Definition tm' := TM_from_str "1RB1LA_1LC0RA_0LF0LD_1LE1LA_1RB1LC_---0LE".
@@ -26455,16 +19945,6 @@ Time Qed.
 End TM2633.
 
 
-Module TM2634.
-Definition tm := TM_from_str "1RB1LA_0RC1RC_1RD0RA_1LE1LD_0RF0LE_1RB---".
-Definition tm' := TM_from_str "1RB---_0RC1RC_1RD0RF_1LE1LD_0RA0LE_1RB1LF".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "FBCDEA") 1 1.
-Time Qed.
-End TM2634.
-
-
 Module TM2635.
 Definition tm := TM_from_str "1RB1LD_1RC0RB_1LA1RE_1LF0LA_1LA1RE_1LC---".
 Definition tm' := TM_from_str "1RB1LD_1RC0RB_1LA1RC_1LE0LA_1LC---_------".
@@ -26473,16 +19953,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "ABCDCE") 0 0.
 Time Qed.
 End TM2635.
-
-
-Module TM2636.
-Definition tm := TM_from_str "1RB0RA_0LC1RA_1RE1LD_1LC0LF_---0RB_1LC0LF".
-Definition tm' := TM_from_str "1RB0RA_0LC1RA_1RE1LD_1LC0LD_---0RB_------".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "ABCDED") 0 0.
-Time Qed.
-End TM2636.
 
 
 Module TM2637.
@@ -26543,16 +20013,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "ABCDBE") 0 0.
 Time Qed.
 End TM2642.
-
-
-Module TM2643.
-Definition tm := TM_from_str "1RB0RA_0LC1RF_1RE1LD_1LC0LD_---0RB_1RB0RA".
-Definition tm' := TM_from_str "1RB0RA_0LC1RA_1RE1LD_1LC0LD_---0RB_------".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "ABCDEA") 0 0.
-Time Qed.
-End TM2643.
 
 
 Module TM2644.
@@ -26695,16 +20155,6 @@ Time Qed.
 End TM2657.
 
 
-Module TM2658.
-Definition tm := TM_from_str "1RB0RF_0LC1RA_1RE1LD_1LC0LD_---0RB_1RB0RA".
-Definition tm' := TM_from_str "1RB0RA_0LC1RA_1RE1LD_1LC0LD_---0RB_------".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "ABCDEA") 0 0.
-Time Qed.
-End TM2658.
-
-
 Module TM2659.
 Definition tm := TM_from_str "1RB1RD_1LC0RC_1RA1LD_0RE0LB_---1RF_1RA1LD".
 Definition tm' := TM_from_str "1RB1RD_1LC0RC_1RA1LD_0RE0LB_---1RC_------".
@@ -26733,16 +20183,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "ABCDEE") 0 0.
 Time Qed.
 End TM2661.
-
-
-Module TM2662.
-Definition tm := TM_from_str "1RB0RF_0LC1RA_1RE1LD_1LC0LD_---0RB_1RB0RF".
-Definition tm' := TM_from_str "1RB0RA_0LC1RA_1RE1LD_1LC0LD_---0RB_------".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "ABCDEA") 0 0.
-Time Qed.
-End TM2662.
 
 
 Module TM2663.
@@ -26833,16 +20273,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "ABCCDE") 0 0.
 Time Qed.
 End TM2671.
-
-
-Module TM2672.
-Definition tm := TM_from_str "1RB0RF_0LC1RF_1RE1LD_1LC0LD_---0RB_1RB0RA".
-Definition tm' := TM_from_str "1RB0RA_0LC1RA_1RE1LD_1LC0LD_---0RB_------".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "ABCDEA") 0 0.
-Time Qed.
-End TM2672.
 
 
 Module TM2673.
@@ -26945,16 +20375,6 @@ Time Qed.
 End TM2682.
 
 
-Module TM2683.
-Definition tm := TM_from_str "1RB1LC_1LC1RA_0LF0LD_0RE1RD_1RB1LC_---0LC".
-Definition tm' := TM_from_str "1RB1LC_1LC1RA_0LE0LD_0RA1RD_---0LC_------".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "ABCDAE") 0 0.
-Time Qed.
-End TM2683.
-
-
 Module TM2684.
 Definition tm := TM_from_str "1RB1LD_1RC0RB_1LA1RE_1LF0LA_1LA1RE_1LE---".
 Definition tm' := TM_from_str "1RB1LD_1RC0RB_1LA1RC_1LE0LA_1LC---_------".
@@ -26983,16 +20403,6 @@ Proof.
   solve_eqv tm tm' (mp_from_str "ABCDCE") 0 0.
 Time Qed.
 End TM2686.
-
-
-Module TM2687.
-Definition tm := TM_from_str "1RB0RA_0LC1RA_1RE1LD_1LC0LF_---0RB_1LC0LD".
-Definition tm' := TM_from_str "1RB0RA_0LC1RA_1RE1LD_1LC0LD_---0RB_------".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "ABCDED") 0 0.
-Time Qed.
-End TM2687.
 
 
 Module TM2688.
@@ -27035,16 +20445,6 @@ Time Qed.
 End TM2691.
 
 
-Module TM2692.
-Definition tm := TM_from_str "1RB1LC_1LB1RA_0LF0LD_0RE1RD_1RB1LC_---0LC".
-Definition tm' := TM_from_str "1RB1LC_1LB1RA_0LE0LD_0RA1RD_---0LC_------".
-Lemma eqv: halts tm c0 <-> halts tm' c0.
-Proof.
-  solve_eqv tm tm' (mp_from_str "ABCDAE") 0 0.
-Time Qed.
-End TM2692.
-
-
 Module TM2693.
 Definition tm := TM_from_str "1RB1LE_1RC0RB_1LD1RC_1RB1LE_1LF0LA_1LC---".
 Definition tm' := TM_from_str "1RB1LD_1RC0RB_1LA1RC_1LE0LA_1LC---_------".
@@ -27073,5 +20473,3 @@ Proof.
   solve_eqv tm tm' (mp_from_str "DEABCF") 8277490 7454917.
 Time Qed.
 End TM2695.
-
-

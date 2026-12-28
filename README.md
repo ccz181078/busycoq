@@ -16,6 +16,12 @@ problem to these **subtrees**: each missing transition may be left undefined
 or replaced with an ordinary transition. For 108 roots more than one
 transition is missing, so deciding the root alone need not suffice.
 
+[Stage 2](verify/BB6Stage2.v) reduces these roots to
+[453 holdout subtrees](verify/BB6Holdouts.v) **assuming** that the halting
+problem is decided for [three additional machines](verify/BB6Increment.v).
+The latter are kept separate because their proofs require particularly
+long computations. The theorem is `bb6_from_stage2 : IncrementDecided -> FinalCorrect`.
+
 Including individual proofs, the formal reductions for [BB(2,5)](verify/Enumerate25Holdouts.v)
 and [BB(3,3)](verify/Enumerate33Holdouts.v) leave 35 and 4 machines, respectively.
 
@@ -182,5 +188,9 @@ with 128 independent slices. A run with Coq 8.20.1 and 28 workers took
 about 224 CPU hours (8 h 36 min elapsed). The corresponding optional targets
 for the other two reductions are `bb25-holdouts` and `bb33-holdouts`.
 
-Individual proofs, hard-coded decider parameters for some TMs, and decider pipeline running on TNF enumeration won't be compiled by `make` because they'll take about **a month** (they depend on the part compiled by `make`, so **don't refactor anything** unless you know what you're doing).
+For BB(6) stage 2, use `ulimit -s unlimited` and `make -jN bb6-stage2` in
+`verify`. This builds stage 1 if needed and reuses its compiled files otherwise.
+Allow about 78 additional CPU hours; a single job can use over 15 GiB of RAM.
+Choose the number of jobs accordingly. Neither stage runs under the default
+`make` target.
 

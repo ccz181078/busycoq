@@ -299,15 +299,6 @@ Proof.
 Qed.
 
 
-Definition tm1 := Eval compute in (TM_from_str "1RB1LF_1LC0RE_0RD0LB_1LC1RE_0RA1RF_0LC---").
-
-Theorem nonhalt1: ~halts tm1 c0.
-Proof.
-  solve_cert (cert1 C F [1;0;1] [1;1;0] [1;0;0;0] [1;0;1;0] [1;0;1]
-    (fun n => [0;1;0]^^n *> [] *> const 0)
-    (fun n m => [0;1;0]^^m *> [0] *> [0;1;0]^^n *> [] *> const 0)
-    2 2 0 0 1 4).
-Qed.
 
 
 Definition tm2 := Eval compute in (TM_from_str "1LB1RC_0RA0LE_0RD1RF_1RE1LF_1LB0RC_0LB---").
@@ -332,15 +323,6 @@ Proof.
 Qed.
 
 
-Definition tm4 := Eval compute in (TM_from_str "1RB1RB_0RC1RF_1RD1LF_1LE0RB_0RA0LD_0LE---").
-
-Theorem nonhalt4: ~halts tm4 c0.
-Proof.
-  solve_cert (cert1 E F [1;0;1] [1;1;0] [1;0;0;0] [1;0;1;0] [1;0;1]
-    (fun n => [0;1;0]^^n *> [] *> const 0)
-    (fun n m => [0;1;0]^^m *> [0] *> [0;1;0]^^n *> [] *> const 0)
-    2 2 0 0 1 5).
-Qed.
 
 
 Definition tm5 := Eval compute in (TM_from_str "1RB1LF_1LC0RE_0RD0LB_1RE1RE_0RA1RF_0LC---").
@@ -409,15 +391,6 @@ Proof.
 Qed.
 
 
-Definition tm11 := Eval compute in (TM_from_str "1LB0RE_0LC1RF_0RD1LA_1RA---_1RC1RF_0RA0LC").
-
-Theorem nonhalt11: ~halts tm11 c0.
-Proof.
-  solve_cert (cert1 B A [1;1;0;1;0] [0;1;0;0;0] [1;0;0;0] [1;0;1;0] [1;0;1]
-    (fun n => [1;1;0]^^n *> [1] *> const 0)
-    (fun n m => [1;1;0]^^m *> [1] *> [1;1;0]^^n *> [1] *> const 0)
-    2 2 0 1 1 4).
-Qed.
 
 
 Definition tm12 := Eval compute in (TM_from_str "1RB1RF_0RC1LD_1RD---_1LE0RA_0LB1LA_0RD0LB").
@@ -431,26 +404,8 @@ Proof.
 Qed.
 
 
-Definition tm13 := Eval compute in (TM_from_str "1RB---_1LC0RD_1LD0LB_0RE1RB_0RB1RF_0LF0RA").
-
-Theorem nonhalt13: ~halts tm13 c0.
-Proof.
-  solve_cert (cert1 D E [1;1;0;1;0;1;0] [0;0;1;0;1;0;0] [1;0;0;0] [1;0;1;0] [1;0;1]
-    (fun n => [1;1;0;1;0]^^n *> [] *> const 0)
-    (fun n m => [1;1;0;1;0]^^m *> [1;1;0] *> [1;1;0;1;0]^^n *> [] *> const 0)
-    1 1 1 0 1 1).
-Qed.
 
 
-Definition tm14 := Eval compute in (TM_from_str "1RB---_1LC0RD_1LD0LB_0RE1RB_0RB1RF_1LB0RA").
-
-Theorem nonhalt14: ~halts tm14 c0.
-Proof.
-  solve_cert (cert1 D E [1;1;0;1;0;1;0] [0;0;1;0;1;0;0] [1;0;0;0] [1;0;1;0] [1;0;1]
-    (fun n => [1;1;0;1;0]^^n *> [] *> const 0)
-    (fun n m => [1;1;0;1;0]^^m *> [1;1;0] *> [1;1;0;1;0]^^n *> [] *> const 0)
-    1 1 1 0 1 1).
-Qed.
 
 
 Definition tm15 := Eval compute in (TM_from_str "1RB---_0RC0RC_0RD0LE_1RE1RA_1LF1RA_0LC1LB").
@@ -464,59 +419,14 @@ Proof.
 Qed.
 
 
-Definition tm16 := Eval compute in (TM_from_str "1LB---_1LC0LA_0RD1RF_0RA1RE_1LF1RE_1LB0RC").
-
-Theorem nonhalt16: ~halts tm16 c0.
-Proof.
-  solve_cert (cert1 C D [1;1;0;1;0;1;0] [0;0;1;0;1;0;0] [1;0;0;0] [1;0;1;0] [1;0;1]
-    (fun n => [1;1;0;1;0]^^n *> [] *> const 0)
-    (fun n m => [1;1;0;1;0]^^m *> [1;1;0] *> [1;1;0;1;0]^^n *> [] *> const 0)
-    1 1 1 0 1 1).
-Qed.
 
 
-Definition tm17 := Eval compute in (TM_from_str "1LB---_1LC0LF_0RD1RF_0RA1RE_1LF0RA_1LB0RC").
-
-Theorem nonhalt17: ~halts tm17 c0.
-Proof.
-  solve_cert (cert1 C D [1;1;0;1;0;1;0] [0;0;1;0;1;0;0] [1;0;0;0] [1;0;1;0] [1;0;1]
-    (fun n => [1;1;0;1;0]^^n *> [] *> const 0)
-    (fun n m => [1;1;0;1;0]^^m *> [1;1;0] *> [1;1;0;1;0]^^n *> [] *> const 0)
-    1 1 1 0 1 1).
-Qed.
 
 
-Definition tm18 := Eval compute in (TM_from_str "1LB0RC_1LC0LA_0RD1RA_0RA1RE_1LA0RF_1LB---").
-
-Theorem nonhalt18: ~halts tm18 c0.
-Proof.
-  solve_cert (cert1 C D [1;1;0;1;0;1;0] [0;0;1;0;1;0;0] [1;0;0;0] [1;0;1;0] [1;0;1]
-    (fun n => [1;1;0;1;0]^^n *> [] *> const 0)
-    (fun n m => [1;1;0;1;0]^^m *> [1;1;0] *> [1;1;0;1;0]^^n *> [] *> const 0)
-    1 1 1 0 1 1).
-Qed.
 
 
-Definition tm19 := Eval compute in (TM_from_str "1LB0RC_1LC0LA_0RD1RA_0RA1RE_1LA1RF_1LA---").
-
-Theorem nonhalt19: ~halts tm19 c0.
-Proof.
-  solve_cert (cert1 C D [1;1;0;1;0;1;0] [0;0;1;0;1;0;0] [1;0;0;0] [1;0;1;0] [1;0;1]
-    (fun n => [1;1;0;1;0]^^n *> [] *> const 0)
-    (fun n m => [1;1;0;1;0]^^m *> [1;1;0] *> [1;1;0;1;0]^^n *> [] *> const 0)
-    1 1 1 0 1 1).
-Qed.
 
 
-Definition tm20 := Eval compute in (TM_from_str "1LB0RC_1LC0LA_0RD1RA_0RA1RE_0LE1RF_1LA---").
-
-Theorem nonhalt20: ~halts tm20 c0.
-Proof.
-  solve_cert (cert1 C D [1;1;0;1;0;1;0] [0;0;1;0;1;0;0] [1;0;0;0] [1;0;1;0] [1;0;1]
-    (fun n => [1;1;0;1;0]^^n *> [] *> const 0)
-    (fun n m => [1;1;0;1;0]^^m *> [1;1;0] *> [1;1;0;1;0]^^n *> [] *> const 0)
-    1 1 1 0 1 1).
-Qed.
 
 
 Definition tm21 := Eval compute in (TM_from_str "1LB---_1LC0LA_0RD1RF_0RF1RE_1LF1RE_1LB0RC").
@@ -530,26 +440,8 @@ Proof.
 Qed.
 
 
-Definition tm22 := Eval compute in (TM_from_str "1LB0RC_1LC0LF_0RD1RA_0RF1RE_1LA0RF_1LB---").
-
-Theorem nonhalt22: ~halts tm22 c0.
-Proof.
-  solve_cert (cert1 C D [1;1;0;1;0;1;0] [0;0;1;0;1;0;0] [1;0;0;0] [1;0;1;0] [1;0;1]
-    (fun n => [1;1;0;1;0]^^n *> [] *> const 0)
-    (fun n m => [1;1;0;1;0]^^m *> [1;1;0] *> [1;1;0;1;0]^^n *> [] *> const 0)
-    1 1 1 0 1 1).
-Qed.
 
 
-Definition tm23 := Eval compute in (TM_from_str "1LB0RC_1LC0LF_0RD1RA_0RA1RE_1LA0RF_1LB---").
-
-Theorem nonhalt23: ~halts tm23 c0.
-Proof.
-  solve_cert (cert1 C D [1;1;0;1;0;1;0] [0;0;1;0;1;0;0] [1;0;0;0] [1;0;1;0] [1;0;1]
-    (fun n => [1;1;0;1;0]^^n *> [] *> const 0)
-    (fun n m => [1;1;0;1;0]^^m *> [1;1;0] *> [1;1;0;1;0]^^n *> [] *> const 0)
-    1 1 1 0 1 1).
-Qed.
 
 
 Definition tm24 := Eval compute in (TM_from_str "1LB0LE_0RC1RE_0RE1RD_1LE1RF_1LA0RB_0LC---").
@@ -563,15 +455,6 @@ Proof.
 Qed.
 
 
-Definition tm25 := Eval compute in (TM_from_str "1LB0LE_0RC1RE_0RE1RD_1LE0RF_1LA0RB_0LC---").
-
-Theorem nonhalt25: ~halts tm25 c0.
-Proof.
-  solve_cert (cert1 B C [1;1;0;1;0;1;0] [0;0;1;0;1;0;0] [1;0;0;0] [1;0;1;0] [1;0;1]
-    (fun n => [1;1;0;1;0]^^n *> [] *> const 0)
-    (fun n m => [1;1;0;1;0]^^m *> [1;1;0] *> [1;1;0;1;0]^^n *> [] *> const 0)
-    1 1 1 0 1 1).
-Qed.
 
 
 Definition tm26 := Eval compute in (TM_from_str "1RB0RF_1LC1RF_0LE1LD_0RE0RE_0RA0LB_1RD---").
@@ -596,26 +479,8 @@ Proof.
 Qed.
 
 
-Definition tm28 := Eval compute in (TM_from_str "1RB0LE_0RC1RF_1RD1LF_1LE0RB_0RA0LD_0LE---").
-
-Theorem nonhalt28: ~halts tm28 c0.
-Proof.
-  solve_cert (cert1 E F [1;0;1] [1;1;0] [1;0;0;0] [1;0;1;0] [1;0;1]
-    (fun n => [0;1;0]^^n *> [] *> const 0)
-    (fun n m => [0;1;0]^^m *> [0] *> [0;1;0]^^n *> [] *> const 0)
-    2 2 0 0 1 5).
-Qed.
 
 
-Definition tm29 := Eval compute in (TM_from_str "1RB1LF_1LC0RE_0RD0LB_1RE0LC_0RA1RF_0LC---").
-
-Theorem nonhalt29: ~halts tm29 c0.
-Proof.
-  solve_cert (cert1 C F [1;0;1] [1;1;0] [1;0;0;0] [1;0;1;0] [1;0;1]
-    (fun n => [0;1;0]^^n *> [] *> const 0)
-    (fun n m => [0;1;0]^^m *> [0] *> [0;1;0]^^n *> [] *> const 0)
-    2 2 0 0 1 4).
-Qed.
 
 
 Definition tm30 := Eval compute in (TM_from_str "1RB0LC_1LA1LE_1LD---_1LB1RF_0RA0RD_1RF0RE").

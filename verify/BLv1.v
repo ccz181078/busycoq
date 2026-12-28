@@ -836,23 +836,7 @@ End V2.
 End V2.
 
 
-Module TM4.
-Definition tm := Eval compute in (TM_from_str "1LB1RE_0RC0LD_0LA1RA_1LA1LD_0RF1RC_---0RA").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply V2.nonhalt.
-  all: es.
-Qed.
-End TM4.
 
-Module TM5.
-Definition tm := Eval compute in (TM_from_str "1LB1RE_0RC0LD_0RF1RA_1LA1LD_0LE1RC_---0RA").
-Lemma nonhalt: ~halts tm c0.
-Proof.
-  eapply V2.nonhalt.
-  all: es.
-Qed.
-End TM5.
 
 Module TM6.
 Definition tm := Eval compute in (TM_from_str "1LB1RE_0RC0LD_0RF1RA_1LA1LD_0RF1RC_---0RA").

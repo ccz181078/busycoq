@@ -463,14 +463,6 @@ Proof.
   0).
 Qed.
 
-Definition tm1 := Eval compute in (TM_from_str "1RB0RB_0RC0RE_1LD1RF_1LE---_1RB0LE_---1RA").
-Lemma nonhalt1: ~halts tm1 c0.
-Proof.
-  solve_cert (cert1 E A [] []
-  [0;0;1;1] [1;1;0;1] [0;0;0;1;1] [0;1;1;1;1] [1;1;0;1;1] [0;1;1]
-  [1;1;0;1;0;0] [1;1;0;1] [1;1;0;1;0;1;1;0;1]
-  0).
-Qed.
 
 Definition tm2 := Eval compute in (TM_from_str "1RB0RB_0RC0RE_1LD1RF_1LD0LE_1RB0LE_---1RA").
 Lemma nonhalt2: ~halts tm2 c0.
@@ -481,14 +473,6 @@ Proof.
   0).
 Qed.
 
-Definition tm3 := Eval compute in (TM_from_str "1RB0LA_0RC0RA_1LD1RD_1LE1RF_---0LA_1RB0RB").
-Lemma nonhalt3: ~halts tm3 c0.
-Proof.
-  solve_cert (cert1 A F [] []
-  [0;0;1;1] [1;1;0;1] [0;0;0;1;1] [0;1;1;1;1] [1;1;0;1;1] [0;1;1]
-  [1;1;0;1;0;0] [1;1;0;1] [1;1;0;1;0;1;1;0;1]
-  0).
-Qed.
 
 Definition tm4 := Eval compute in (TM_from_str "1RB0LA_0RC0RA_1LD1RD_1LA1RE_1RB0RF_---0RA").
 Lemma nonhalt4: ~halts tm4 c0.
@@ -526,14 +510,6 @@ Proof.
   2).
 Qed.
 
-Definition tm8 := Eval compute in (TM_from_str "1LB1RE_1LC---_1RD0LC_0RA0RC_---1RF_1RD0RD").
-Lemma nonhalt8: ~halts tm8 c0.
-Proof.
-  solve_cert (cert1 C F [] []
-  [0;0;1;1] [1;1;0;1] [0;0;0;1;1] [0;1;1;1;1] [1;1;0;1;1] [0;1;1]
-  [1;1;0;1;0;0] [1;1;0;1] [1;1;0;1;0;1;1;0;1]
-  2).
-Qed.
 
 Definition tm9 := Eval compute in (TM_from_str "1LB1RB_1LC1RE_1RD0LC_0RA0RC_1RD0RF_---0RC").
 Lemma nonhalt9: ~halts tm9 c0.
@@ -571,14 +547,6 @@ Proof.
   3).
 Qed.
 
-Definition tm13 := Eval compute in (TM_from_str "1LB1RE_1LC1RC_1RD0LC_0RA0RC_---1RF_0LB0RD").
-Lemma nonhalt13: ~halts tm13 c0.
-Proof.
-  solve_cert (cert1 C D [0] [1]
-  [0;1;1;0] [1;1;0;1] [0;0;1;1;0] [1;1;1;1;0] [1;1;0;1;1] [1;1;0]
-  [1;1;0;1;0;0] [1;1;0;1] [1;1;0;1;0;1;1;0;1]
-  2).
-Qed.
 
 Definition tm14 := Eval compute in (TM_from_str "1LB1RF_1RC0LB_0RD0RB_1LE1RA_0LD---_1RC0RC").
 Lemma nonhalt14: ~halts tm14 c0.
@@ -589,14 +557,6 @@ Proof.
   3).
 Qed.
 
-Definition tm15 := Eval compute in (TM_from_str "1LB1RB_1RC0LB_0RD0RB_1LA1RE_---1RF_0LA0RC").
-Lemma nonhalt15: ~halts tm15 c0.
-Proof.
-  solve_cert (cert1 B C [0] [1]
-  [0;1;1;0] [1;1;0;1] [0;0;1;1;0] [1;1;1;1;0] [1;1;0;1;1] [1;1;0]
-  [1;1;0;1;0;0] [1;1;0;1] [1;1;0;1;0;1;1;0;1]
-  3).
-Qed.
 
 Definition tm16 := Eval compute in (TM_from_str "1LB---_1RC0LB_0LD0RB_1LA1RE_0RD1RF_1RC0RC").
 Lemma nonhalt16: ~halts tm16 c0.
@@ -661,23 +621,7 @@ Proof.
   0).
 Qed.
 
-Definition tm23 := Eval compute in (TM_from_str "1LB1RC_1RC0RE_1LE0RD_1RB0RF_---0LA_0LA1RC").
-Lemma nonhalt23: ~halts tm23 c0.
-Proof.
-  solve_cert (cert1 B F [1;0] [0;0]
-  [0;0;1;1] [1;1;0;1] [0;0;0;1;1] [0;1;1;1;1] [1;1;0;1;1] [0;1;1]
-  [1;1;0;1;0;0] [1;1;0;1] [1;1;0;1;0;1;1;0;1]
-  0).
-Qed.
 
-Definition tm24 := Eval compute in (TM_from_str "1LB0LD_1RC0RE_1LE0RD_1RB0RF_---0LA_0LA1RC").
-Lemma nonhalt24: ~halts tm24 c0.
-Proof.
-  solve_cert (cert1 B F [1;0] [0;0]
-  [0;0;1;1] [1;1;0;1] [0;0;0;1;1] [0;1;1;1;1] [1;1;0;1;1] [0;1;1]
-  [1;1;0;1;0;0] [1;1;0;1] [1;1;0;1;0;1;1;0;1]
-  0).
-Qed.
 
 Definition tm25 := Eval compute in (TM_from_str "1LB0LF_1RC0RE_1LE0RD_1RB1RA_---0LA_0RB0RB").
 Lemma nonhalt25: ~halts tm25 c0.
@@ -697,14 +641,6 @@ Proof.
   2).
 Qed.
 
-Definition tm27 := Eval compute in (TM_from_str "1RB1RD_0LC1RC_0RD1LD_0LE0RE_1RF0LE_0RA---").
-Lemma nonhalt27: ~halts tm27 c0.
-Proof.
-  solve_cert (cert1 E D [0] [0]
-  [0;0;1;0] [1;1;0;1] [0;0;0;1;0] [0;1;0;1;0] [1;1;0;1;1] [0;1]
-  [1;1;0;1;0;0] [1;1;0;1] [1;1;0;1;0;1;1;0;1]
-  2).
-Qed.
 
 Definition tm28 := Eval compute in (TM_from_str "1RB0LE_0LC1RC_0RD1LD_0LE0RE_1RF0LE_0RA---").
 Lemma nonhalt28: ~halts tm28 c0.
@@ -733,23 +669,7 @@ Proof.
   0).
 Qed.
 
-Definition tm31 := Eval compute in (TM_from_str "1RB0LA_0RC---_1RD0LA_0LE1RE_0RF1LF_0LA0RA").
-Lemma nonhalt31: ~halts tm31 c0.
-Proof.
-  solve_cert (cert1 A F [0] [0]
-  [0;0;1;0] [1;1;0;1] [0;0;0;1;0] [0;1;0;1;0] [1;1;0;1;1] [0;1]
-  [1;1;0;1;0;0] [1;1;0;1] [1;1;0;1;0;1;1;0;1]
-  0).
-Qed.
 
-Definition tm32 := Eval compute in (TM_from_str "1RB0LA_0RC---_1RD0LE_0LE1RE_0RF1LF_0LA0RA").
-Lemma nonhalt32: ~halts tm32 c0.
-Proof.
-  solve_cert (cert1 A F [0] [0]
-  [0;0;1;0] [1;1;0;1] [0;0;0;1;0] [0;1;0;1;0] [1;1;0;1;1] [0;1]
-  [1;1;0;1;0;0] [1;1;0;1] [1;1;0;1;0;1;1;0;1]
-  0).
-Qed.
 
 Definition tm33 := Eval compute in (TM_from_str "1RB0LA_0RC---_1RD1RF_0LE1RE_0RF1LF_0LA0RA").
 Lemma nonhalt33: ~halts tm33 c0.
@@ -796,14 +716,6 @@ Proof.
   0).
 Qed.
 
-Definition tm38 := Eval compute in (TM_from_str "1RB0LC_0LC1RC_0RD1LD_0LE0RE_1RF0LE_0RA---").
-Lemma nonhalt38: ~halts tm38 c0.
-Proof.
-  solve_cert (cert1 E D [0] [0]
-  [0;0;1;0] [1;1;0;1] [0;0;0;1;0] [0;1;0;1;0] [1;1;0;1;1] [0;1]
-  [1;1;0;1;0;0] [1;1;0;1] [1;1;0;1;0;1;1;0;1]
-  2).
-Qed.
 
 Definition tm39 := Eval compute in (TM_from_str "1LB1RE_1LC---_1RD0LC_0LA0RC_0RA1RF_1RD0RD").
 Lemma nonhalt39: ~halts tm39 c0.
@@ -832,41 +744,9 @@ Proof.
   0).
 Qed.
 
-Definition tm42 := Eval compute in (TM_from_str "1LB0LA_0RC1LE_0LD0RB_1LA---_1RE1RF_0RD1RB").
-Lemma nonhalt42: ~halts tm42 c0.
-Proof.
-  solve_cert (cert1 B C [1;0;0] [0;0;0]
-  [0;0;0;1;0] [1;1;1;1;0] [0;0;0;0;1;0] [0;0;1;0;1;0] [1;1;1;1;1;0] [0;0;1]
-  [1;1;1;1;0;0;0] [1;1;1;1;0] [1;1;1;1;0;0;1;1;1;1;0]
-  0).
-Qed.
 
-Definition tm43 := Eval compute in (TM_from_str "1LB0LE_1RC1RE_1LA0RD_1RB0RF_---0LD_0LA1RC").
-Lemma nonhalt43: ~halts tm43 c0.
-Proof.
-  solve_cert (cert1 B F [1;0] [0;0]
-  [0;0;1;1] [1;1;0;1] [0;0;0;1;1] [0;1;1;1;1] [1;1;0;1;1] [0;1;1]
-  [1;1;0;1;0;0] [1;1;0;1] [1;1;0;1;0;1;1;0;1]
-  0).
-Qed.
 
-Definition tm44 := Eval compute in (TM_from_str "1RB0RF_1RC0RD_1LD0RA_---0LE_1LB1RC_0LE1RC").
-Lemma nonhalt44: ~halts tm44 c0.
-Proof.
-  solve_cert (cert1 B F [1;0] [0;0]
-  [0;0;1;1] [1;1;0;1] [0;0;0;1;1] [0;1;1;1;1] [1;1;0;1;1] [0;1;1]
-  [1;1;0;1;0;0] [1;1;0;1] [1;1;0;1;0;1;1;0;1]
-  2).
-Qed.
 
-Definition tm45 := Eval compute in (TM_from_str "1LB0RD_1LC0LF_1RA1RF_1RC0RE_0LB1RA_---0LD").
-Lemma nonhalt45: ~halts tm45 c0.
-Proof.
-  solve_cert (cert1 C E [1;0] [0;0]
-  [0;0;1;1] [1;1;0;1] [0;0;0;1;1] [0;1;1;1;1] [1;1;0;1;1] [0;1;1]
-  [1;1;0;1;0;0] [1;1;0;1] [1;1;0;1;0;1;1;0;1]
-  2).
-Qed.
 
 Definition tm46 := Eval compute in (TM_from_str "1LB0LA_1RC0RA_1LF0RD_1RE0RC_1RB---_0RA1LA").
 Lemma nonhalt46: ~halts tm46 c0.
@@ -877,14 +757,6 @@ Proof.
   0).
 Qed.
 
-Definition tm47 := Eval compute in (TM_from_str "1RB0RE_1RC---_1RD1RC_0LE1RE_0RA1LF_0LE0LF").
-Lemma nonhalt47: ~halts tm47 c0.
-Proof.
-  solve_cert (cert1 E E [] []
-  [0;0;0;0;1] [1;1;1;1;0] [0;0;0;0;0;1] [0;0;0;1;0;1] [1;1;1;1;1;0] [0;0;0;1]
-  [1;1;1;1;0;0;0] [1;1;1;1;0] [1;1;1;1;0;0;1;1;1;1;0]
-  0).
-Qed.
 
 Definition tm48 := Eval compute in (TM_from_str "1RB---_1RC1RB_0LD1RD_0RF1LE_0LC0LE_0RA0RD").
 Lemma nonhalt48: ~halts tm48 c0.

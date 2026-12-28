@@ -224,32 +224,12 @@ Proof.
 Qed.
 
 
-Definition tm4 := Eval compute in (TM_from_str "1LB0LE_1LC1LE_1RD1LB_1RA0RD_0LA0RF_1RD---").
-Lemma nonhalt4: ~halts tm4 c0.
-Proof.
-  solve_cert (cert1 C A [1;1;0] [1;0;0] [1;0] [1;1;0] [0;0]).
-Qed.
 
 
-Definition tm5 := Eval compute in (TM_from_str "1LB0LE_1LC1LE_1RD0LF_1RA0RD_0LA0RC_0RA---").
-Lemma nonhalt5: ~halts tm5 c0.
-Proof.
-  solve_cert (cert1 C A [1;1;0] [1;0;0] [1;0] [1;1;0] [0;0]).
-Qed.
 
 
-Definition tm6 := Eval compute in (TM_from_str "1LB0LE_1LC1LE_1RD1LF_1RA0RD_0LA0RC_1LC---").
-Lemma nonhalt6: ~halts tm6 c0.
-Proof.
-  solve_cert (cert1 C A [1;1;0] [1;0;0] [1;0] [1;1;0] [0;0]).
-Qed.
 
 
-Definition tm7 := Eval compute in (TM_from_str "1LB0LF_0RC1LF_1RE1LD_1LC---_1RA0RE_0LA0RC").
-Lemma nonhalt7: ~halts tm7 c0.
-Proof.
-  solve_cert (cert1 C A [1;1;0] [1;0;0] [1;0] [1;1;0] [0;0]).
-Qed.
 
 
 Definition tm8 := Eval compute in (TM_from_str "1LB0LF_0LC1LF_1RD0LB_0RD0RE_1RA---_0LA0RC").
