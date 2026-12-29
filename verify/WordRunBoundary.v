@@ -501,10 +501,6 @@ Proof.
   intros P X. eapply pre;[apply b_up;[exact P|lia]|].
   apply (drop1 _ _ (list_sum ys+x-1));[lia|]. replace (S (k+1)) with (k+2) by lia. apply ready;lia.
 Qed.
-Definition fork k w :=
-  let p:=bf (k+2) in let c:=bf (k+3) in let d:=bf (k+4) in
-    (p+2<=w /\ w+2<=c) \/ (c+2<=w /\ w+1<=2*c) \/
-    (2*c+3<=w /\ w+2<=c+d) \/ c+d+1<=w.
 Lemma m1_case k ms w : pos ms -> fork k w ->
   land k (st (ms++[w]) 1 (tM1 k)) (ms++[w+1;bf (k+2)+1]).
 Proof.
@@ -614,11 +610,6 @@ Proof.
     apply (drop1 _ _ (3*list_sum (z::ms++[w])+bf (k+3)+(a-bf (k+2))-3));[lia|].
     apply ready;lia.
 Qed.
-Definition guard k a w :=
-  (a=bf (k+2)+1 -> fork k w) /\ (a=bf (k+4) -> bf (k+4)<=w).
-Definition after k a w :=
-  if (Nat.eqb a (bf (k+2)) || Nat.eqb (a+1) (bf (k+4)))%bool then [w+(a+1)]
-  else if Nat.eqb a (bf (k+2)+1) then [w+1;a] else [w;a+1].
 Theorem compare_all k ms w a : pos ms -> 2<=w -> 1<=a -> guard k a w ->
   land k (G (k+2) 1 ((ms++[w])++[a])) (ms++after k a w).
 Proof.

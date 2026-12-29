@@ -1,9 +1,8 @@
 (** Long stretches need only the parity of the queue, and an upper bound
     on the Fibonacci number at the read head relative to the write scale. *)
-From BusyCoq Require Import Individual62 WordRunBase WordRunCursor WordRunBoundary.
-From BusyCoq Require WordRunW.
+From BusyCoq Require Import Individual62 WordRunBase WordRunCursor WordRunPacked.
 From Coq Require Import ZArith List Bool Lia.
-Import ListNotations WordRunW (tm, G, machine_rules).
+Import ListNotations.
 Local Close Scope sym_scope.
 Local Open Scope Z_scope.
 
@@ -158,6 +157,9 @@ Qed.
 
 End Bounds.
 
+Module BlocksM (M : Machine).
+Import M.
+
 (* price counts units consumed before the current comparison.  A credit
    relation records both a lower bound and the parity of a difference. *)
 Module Cursor.
@@ -177,18 +179,18 @@ Definition out e a w :=
   if a =? zb e+1 then [a;w+1] else [a+1;w].
 Lemma fork_bridge e a w k : 2<=e -> Z.to_nat e=(k+2)%nat ->
   1<=a -> 2<=w -> guard e a w ->
-  Cases.guard k (Z.to_nat a) (Z.to_nat w).
+  WordRunBase.guard k (Z.to_nat a) (Z.to_nat w).
 Proof.
-  unfold guard,ok_fork,Cases.guard,Cases.fork,zb.
+  unfold guard,ok_fork,WordRunBase.guard,WordRunBase.fork,zb.
   intros E K A W T.
   replace (Z.to_nat (e+1)) with (k+3)%nat in T by lia.
   replace (Z.to_nat (e+2)) with (k+4)%nat in T by lia. rewrite K in T. lia.
 Qed.
 Lemma out_bridge e a w k : 2<=e -> Z.to_nat e=(k+2)%nat ->
   1<=a -> 2<=w ->
-  rev (nl (out e a w)) = Cases.after k (Z.to_nat a) (Z.to_nat w).
+  rev (nl (out e a w)) = WordRunBase.after k (Z.to_nat a) (Z.to_nat w).
 Proof.
-  intros E K A W. unfold out,merge,Cases.after,zb.
+  intros E K A W. unfold out,merge,WordRunBase.after,zb.
   replace (Z.to_nat (e+2)) with (k+4)%nat by lia. rewrite K.
   destruct (Z.eqb_spec a (Z.of_nat (bf (k+2)))),
     (Nat.eqb_spec (Z.to_nat a) (bf (k+2))); try lia;
@@ -217,7 +219,7 @@ Proof.
   set (ms:=rev (nl (ws++J))).
   assert (M:pos ms) by (apply pos_rev,pos_nl,posz_app;assumption).
   pose proof (fork_bridge e a w k ltac:(lia) K A V T) as F.
-  pose proof (Cases.compare_all k ms (Z.to_nat w) (Z.to_nat a) M ltac:(lia) ltac:(lia) F) as H.
+  pose proof (compare_all k ms (Z.to_nat w) (Z.to_nat a) M ltac:(lia) ltac:(lia) F) as H.
   assert (R:reached tm (G (k+2) 1 ((ms++[Z.to_nat w])++[Z.to_nat a]))).
   { rewrite <- K. exact C. }
   destruct H as [H|(js&x&Pj&X&D)].
@@ -751,3 +753,5 @@ Qed.
 Definition cost r n i := if r : bool then i+16*n else Z.max 0 (i-3*n).
 
 End Blocks.
+
+End BlocksM.

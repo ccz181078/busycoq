@@ -6,91 +6,101 @@
     connects it to the last 78 pairs checked by WordRunWindow.
     WordRunSeries and WordRunLocation place two Fibonacci numbers in
     the required intervals without constructing the numbers themselves.
+    All of these take the machine and the constants as parameters; this
+    file provides them.
 
     The two witnesses at the end are checked using integer arithmetic.
     No files outside Coq or native compilation are needed. *)
-From BusyCoq Require Import Individual62 WordRunNum WordRunSeries WordRunDigits
-  WordRunLocation WordRunFold.
-From BusyCoq Require WordRunW.
+From BusyCoq Require Import Individual62 WordRunBase WordRunCursor WordRunBlocks
+  WordRunPacked WordRunWindow WordRunDigits WordRunLocation.
+From BusyCoq Require BigUint WordRunW WordRunBoundary.
 From Coq Require Import Bool ZArith Lia List.
 Import ListNotations Digits.
 Local Close Scope sym_scope.
 Local Open Scope Z_scope.
 
-Module Check.
-Import Series Ratio Location.
-Definition root_test M a :=
-  (0<?M) && (0<=?a) && (2*(a+1)<=?M) &&
-  let p:=mulZ M M in
-  (5*mulZ a a<=?p) && (p<=?5*mulZ (a+1) (a+1)) &&
-  (16180339*M<=?36180339*a) && (36180340*(a+1)<=?16180340*M).
-Lemma root_ok M a : root_test M a=true -> root M a.
-Proof.
-  unfold root_test,root. cbn zeta. rewrite !andb_true_iff,!Z.leb_le,Z.ltb_lt,!mulZ_spec. nia.
-Qed.
+Module Machine <: WordRunPacked.Machine.
+Import Packed.
+Local Notation b := BigUint.ofZ.
+Definition tm := WordRunW.tm.
+Definition G := WordRunW.G.
+Definition machine_rules := WordRunW.machine_rules.
+Definition compare_all := WordRunBoundary.Cases.compare_all.
+Definition boot := Seed (Level 1 one (b 0) (b 3) (b 6)) (b 8) (map b [4;12;26]) [] (b 42).
 
-(* At h=223 we know both Fibonacci values by ordinary addition. The
-   shift r=15099 makes the required ratio w^m/2^(E+r) close to one.
-   This lets [Ratio.powers] use first-order Bernoulli bounds. *)
-Definition starting s r :=
-  let '(p,q):=pair_at 223 in
-  let C:=1000000000*2^r in
-  let x:=mulZ C p in
-  let y:=10000000*mulZ C q in
-  (35189155*s<=?x) && (x<=?35189165*s) &&
-  (16180340*35189155*s<=?y) && (y<=?16180339*35189165*s).
-Lemma starting_ok s r : starting s r=true ->
-  init s (1000000000*2^r) (WordRunBlocks.Bounds.fib 223) (WordRunBlocks.Bounds.fib (223+1)).
+Local Open Scope nat_scope.
+Lemma start : c0 -[ tm ]->* G 1 8 [26;12;4].
 Proof.
-  unfold starting. rewrite pair_spec. cbn beta iota zeta.
-  rewrite !andb_true_iff,!Z.leb_le,!mulZ_spec.
-  change (Z.of_nat 223) with 223. unfold init. rewrite !Z.mul_assoc. tauto.
+  set (w := WordRunW.WP^^26 ++ WordRunW.R3 ++ WordRunW.WP^^12 ++ WordRunW.R3 ++
+            WordRunW.WP^^4 ++ WordRunW.R3 ++ WordRunW.WP^^8 ++ WordRunW.R13 ++
+            WordRunW.R13 ++ WordRunW.R12 ++ WordRunW.R3 ++ WordRunW.R2).
+  assert (T : G 1 8 [26;12;4] = cconfig_to_config ([S0],S0::w,S0,A)).
+  { assert (Y : WordRunW.enc [26;12;4] (WordRunW.WP^^8 *> WordRunW.R13 *> WordRunW.baseT 1) = w *> const S0).
+    { unfold w. cbn [WordRunW.enc].
+      change (WordRunW.baseT 1) with (WordRunW.R13 *> WordRunW.R12 *> WordRunW.R3 *> WordRunW.R2 *> const S0).
+      rewrite !Str_app_assoc. reflexivity. }
+    unfold G,WordRunW.G,WordRunW.st. rewrite Y. reflexivity. }
+  rewrite T,c0_to_cconfig. apply cconfig_evstep_dec_spec with (n:=Z.to_nat 100000).
+  vm_check_eq.
 Qed.
-
-Definition compare_test n a k m :=
-  let M:=2^(bits n) in
-  let L:=log_two n in
-  let W:=twice n a 5 in
-  let d:=err n in
-  (94*M<=?10000000*(mulZ k (L-d)-mulZ m (W+d+1))) &&
-  (10000000*(mulZ k (L+d+1)-mulZ m (W-d))<=?96*M).
-Lemma compare_ok n a k m : 0<=a -> 1+bits n<W ->
-  compare_test n a k m=true ->
-  difference n (2^(bits n)) k m (binary n (2^(bits n))) (golden n a).
+Local Open Scope Z_scope.
+Lemma initial : ex_ok tm G (seedZ boot).
 Proof.
-  intros A H. unfold compare_test,golden,difference.
-  rewrite log_two_ok,(twice_ok n a 5) by (unfold W in *;lia).
-  cbn zeta. rewrite andb_true_iff,!Z.leb_le,!mulZ_spec. tauto.
+  change (ex_ok tm G (Build_ex (Build_lv 1 1 0 3 6) 8 [4;12;26] [] 42)).
+  split; [repeat split;reflexivity|]. split;[easy|]. split;[repeat constructor;lia|].
+  split;[constructor|]. split;[reflexivity|exact start].
 Qed.
+End Machine.
 
-Definition test n a m s E :=
-  let M:=2^(bits n) in
-  (2^150<=?s) && (0<=?m) && (21000<=?223+2*m) && ((223+2*m) mod 6=?1) &&
-  (1+bits n<?W) && root_test M a && starting s 15099 &&
-  compare_test n a (E+15099) m.
+(* Up to level 17 all words are computed exactly; the letters are
+   recorded up to the comparison at level 18614. *)
+Module Data <: WordRunWindow.Data.
+Definition lv := 17.
+Definition target := 18614.
+Definition e0 := 21980.
+Lemma e0_big : 21980 <= e0. Proof. unfold e0. lia. Qed.
+Lemma e0_even : Z.odd (e0 / 3) = false. Proof. reflexivity. Qed.
+Definition cls := false.
+Definition anchor := Tail.Fr 35188831 56936725 1 false.
+Definition lo := 5%nat.
+Definition cnt := 19%nat.
+Lemma offsets : (lo <= 5 /\ 24 <= lo + cnt)%nat. Proof. unfold lo,cnt. lia. Qed.
+Lemma range : 29000000 <= Tail.p anchor <= 35200000 /\ 47000000 <= Tail.c anchor <= 56940000.
+Proof. cbn. lia. Qed.
+Lemma window_ok :
+  forallb (fun j => Tail.accept anchor cls j false && Tail.accept anchor cls j true) (seq lo cnt) = true.
+Proof. vm_check_eq. Qed.
+End Data.
 
-Lemma test_ok n a m s E : test n a m s E=true ->
-  Fold.strong s /\ (0<=E -> Fold.location s E).
-Proof.
-  unfold test. cbn zeta. rewrite !andb_true_iff,!Z.leb_le,Z.eqb_eq,Z.ltb_lt.
-  intros (((((((S&D)&A)&B)&H)&R)&C)&K).
-  split;[exact S|]. intro P.
-  pose proof (root_ok _ _ R) as U.
-  pose proof (compare_ok _ _ _ _ (proj1 (proj2 U)) H K) as L.
-  apply (Location.box s E (223+2*m) S P A B).
-  apply (locate 223 m E 15099 s ltac:(lia) ltac:(lia) D P ltac:(lia) (starting_ok _ _ C)).
-  exact (sandwich n (2^(bits n)) a (E+15099) m eq_refl U ltac:(lia) D L).
-Qed.
+(* F(223) 2^15099 is close to the scale, up to a power of w. *)
+Module Place <: WordRunLocation.Place Data.
+Definition h := 223.
+Definition r := 15099.
+Definition lo := 94.
+Definition hi := 96.
+Definition res := 1.
+Definition start0 := 35189155.
+Definition start1 := 35189165.
+Definition first0 := 35188800.
+Definition first1 := 35188870.
+Definition second0 := 56936640.
+Definition second1 := 56936790.
+Lemma signs : 0<=h /\ 0<=r /\ 0<=lo /\ 0<=hi<10000000 /\ 0<start0 /\ 0<start1.
+Proof. unfold h,r,lo,hi,start0,start1. lia. Qed.
+Lemma lower : first0*10000000<=start0*(10000000-hi) /\
+  second0*100000000000000<=start0*(10000000-hi)*16180339.
+Proof. unfold first0,second0,start0,hi. lia. Qed.
+Lemma upper : start1*10000000<=first1*(10000000+lo) /\ start1*16180340<=second1*(10000000+lo).
+Proof. unfold start1,first1,second1,lo. lia. Qed.
+Lemma fits : 99999*Tail.p Data.anchor<=first0*100000 /\
+  first1*100000+1<=100001*Tail.p Data.anchor /\
+  99999*Tail.c Data.anchor<=second0*100000 /\
+  second1*100000+1<=100001*Tail.c Data.anchor.
+Proof. unfold first0,first1,second0,second1. cbn. lia. Qed.
+Lemma class : Tail.idx Data.anchor mod 6 = res. Proof. reflexivity. Qed.
+End Place.
 
-Local Opaque Fold.summary.
-Definition check n a m :=
-  match Fold.summary with Some (s,e) => test n a m s e | None => false end.
-Theorem check_ok n a m : check n a m=true -> halts WordRunW.tm c0.
-Proof.
-  unfold check. destruct Fold.summary as [[s E]|] eqn:C;[|discriminate].
-  intro A. destruct (test_ok _ _ _ _ _ A) as [S H]. exact (Fold.summary_ok s E C S H).
-Qed.
-End Check.
+Module Run := LocationM Machine Data Place.
 
 (* With n = 6510 and M = 2^(2n), take floor(M / sqrt(5)). *)
 Definition root := chunks [
@@ -215,5 +225,5 @@ Definition cycles := chunks [
 Definition tm := WordRunW.tm.
 Theorem halt : halts tm c0.
 Proof.
-  apply (Check.check_ok (Z.to_nat 6510) root cycles). vm_check_eq.
+  apply (Run.check_ok (Z.to_nat 6510) root cycles). vm_check_eq.
 Qed.

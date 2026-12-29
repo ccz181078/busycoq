@@ -1,9 +1,9 @@
-(** The 78 final even pairs in layer 18613.  All admissible incoming
-    cursor positions give a halt.  The scale is certified separately. *)
-From BusyCoq Require Import Individual62 WordRunBase WordRunCursor WordRunBlocks.
-From BusyCoq Require WordRunW.
+(** The 78 final even pairs before the sevenfold word.  All admissible
+    incoming cursor positions give a halt.  The head at the start of the
+    window is a parameter; the scale is certified separately. *)
+From BusyCoq Require Import Individual62 WordRunBase WordRunCursor WordRunPacked WordRunBlocks.
 From Coq Require Import ZArith List Bool Lia.
-Import ListNotations WordRunW (tm, G, machine_rules).
+Import ListNotations.
 Local Close Scope sym_scope.
 Local Open Scope Z_scope.
 
@@ -156,6 +156,63 @@ Proof.
     replace (e+1-1) with e in F by lia. replace (e+1+1) with (e+2) in F by lia. lia.
   - pose proof (gap _ _ _ _ L D V). pose proof (gap _ _ _ _ R V D2). lia.
 Qed.
+End Proof.
+
+Fixpoint suffix (n : nat) (u : Z) : list (Z*bool) :=
+  match n with
+  | O => [(u,true);(2*u,false);(4*u,false);(56*u,true)]
+  | S k => (3*u,false)::(4*u,false)::suffix k (8*u)
+  end.
+Definition word := suffix 78 1000000000.
+Definition entry anchor j f := setf (shift j anchor) f.
+Definition tag (s : frame) :=
+  Z.odd (idx s / 3 + Z.b2z (flag s) + Z.b2z (flag s && (idx s mod 3 =? 0))).
+Definition accept anchor cls j f :=
+  negb (Bool.eqb (tag (entry anchor j f)) cls) || run word (entry anchor j f).
+End Tail.
+
+(* The read head at the start of the last window, relative to the scale:
+   [anchor] holds the two Fibonacci numbers there, [cls] the parity of the
+   queue sum and [seq lo cnt] the possible offsets of the head. *)
+Module Type Data.
+  (* exact computation up to level [lv], letters up to level [target],
+     then the input queue is consumed, ending at level [e0] *)
+  Parameter lv target e0 : Z.
+  Parameter e0_big : 21980 <= e0.
+  Parameter e0_even : Z.odd (e0 / 3) = false.
+  Parameter cls : bool.
+  Parameter anchor : Tail.frame.
+  Parameter lo cnt : nat.
+  Parameter offsets : (lo <= 5 /\ 24 <= lo + cnt)%nat.
+  Parameter range : 29000000 <= Tail.p anchor <= 35200000 /\ 47000000 <= Tail.c anchor <= 56940000.
+  Parameter window_ok :
+    forallb (fun j => Tail.accept anchor cls j false && Tail.accept anchor cls j true) (seq lo cnt) = true.
+End Data.
+
+Module WindowM (M : Machine) (D : Data).
+Module B := BlocksM M.
+Import M D B.
+
+Module T.
+Import Tail.
+Section Proof.
+Variable U : Z.
+Hypothesis HU : 32 <= U.
+
+Local Notation box := (Tail.box U).
+Local Notation good := (Tail.good U).
+Local Notation fits := (Tail.fits U).
+Local Notation gap := (Tail.gap U HU).
+Local Notation bsum := (Tail.bsum U).
+Local Notation bdouble := (Tail.bdouble U).
+Local Notation gd := (Tail.gd U).
+Local Notation next_good := (Tail.next_good U).
+Local Notation shift_good := (Tail.shift_good U).
+Local Notation set_good := (Tail.set_good U).
+Local Notation par_good := (Tail.par_good U).
+Local Notation choose_ok := (Tail.choose_ok U HU).
+Local Notation safe_ok := (Tail.safe_ok U HU).
+
 Definition kont (k : frame -> bool) ws :=
   forall s e, good s e -> Cur tm G e (flag s) ws -> k s = true -> halts tm c0.
 Lemma test_ok s e a r x v ws k : good s e -> flag s = false -> posz ws ->
@@ -212,67 +269,54 @@ Proof.
 Qed.
 End Proof.
 
-Fixpoint suffix (n : nat) (u : Z) : list (Z*bool) :=
-  match n with
-  | O => [(u,true);(2*u,false);(4*u,false);(56*u,true)]
-  | S k => (3*u,false)::(4*u,false)::suffix k (8*u)
-  end.
-Definition word := suffix 78 1000000000.
-Definition anchor := Fr 35188831 56936725 1 false.
-Definition entry j f := setf (shift j anchor) f.
-Definition tag (s : frame) :=
-  Z.odd (idx s / 3 + Z.b2z (flag s) + Z.b2z (flag s && (idx s mod 3 =? 0))).
-Definition accept j f := tag (entry j f) || run word (entry j f).
-
-Lemma window : forallb (fun j => accept j false && accept j true) (seq 5 19) = true.
-Proof. vm_check_eq. Qed.
-
 Theorem tail_halts U base j f ws :
   32 <= U -> good U anchor base -> (5 <= j < 24)%nat ->
-  tag (entry j f) = false -> Forall2 (fits U) word ws ->
+  tag (entry anchor j f) = cls -> Forall2 (fits U) word ws ->
   Cur tm G (base + Z.of_nat j) f ws -> halts tm c0.
 Proof.
-  intros HU A J T W C. pose proof window as Z0.
-  rewrite forallb_forall in Z0.
-  specialize (Z0 j (proj2 (in_seq 19 5 j) ltac:(lia))).
+  intros HU A J T W C. pose proof window_ok as Z0.
+  rewrite forallb_forall in Z0. pose proof offsets as O.
+  specialize (Z0 j (proj2 (in_seq cnt lo j) ltac:(lia))).
   apply andb_true_iff in Z0.
-  assert (K : accept j f = true) by (destruct f;apply Z0).
-  unfold accept in K. rewrite T in K.
-  eapply (run_ok U HU _ _ W (entry j f) (base + Z.of_nat j)).
+  assert (K : accept anchor cls j f = true) by (destruct f;apply Z0).
+  unfold accept in K. rewrite T, Bool.eqb_reflx in K. cbn [negb orb] in K.
+  eapply (run_ok U HU _ _ W (entry anchor j f) (base + Z.of_nat j)).
   - apply set_good,shift_good,A.
   - exact C.
   - exact K.
 Qed.
-End Tail.
+End T.
 
 Module Join.
 Import Bounds Cursor Guard Travel Blocks.
-Module T := Tail.
 
 Definition window U B e w :=
-  32<=U /\ T.good U T.anchor e /\ T.box U (8*B) 1000000000 /\
-  Forall2 (T.fits U) T.word w.
-Lemma fits_pos U l w : Forall2 (T.fits U) l w -> posz w.
+  32<=U /\ Tail.good U anchor e /\ Tail.box U (8*B) 1000000000 /\
+  Forall2 (Tail.fits U) Tail.word w.
+Lemma fits_pos U l w : Forall2 (Tail.fits U) l w -> posz w.
 Proof.
   induction 1;[constructor|]. apply posz_cons; [apply H|exact IHForall2].
 Qed.
 Lemma first U B e w : window U B e w -> nice (8*B) w.
 Proof.
   intros (H&_&S&F).
-  change (Forall2 (T.fits U) ((3000000000,false)::(4000000000,false)::T.suffix 77 8000000000) w) in F.
+  change (Forall2 (Tail.fits U) ((3000000000,false)::(4000000000,false)::Tail.suffix 77 8000000000) w) in F.
   inversion F as [|v a l ws A R];subst. exists a,ws,(4*(8*B)).
   split;[reflexivity|]. split;[|apply (fits_pos _ _ _ R)].
-  destruct A as (_&_&A). change (T.box U a 3000000000) in A.
-  unfold T.box in *. unfold packet,zoom. lia.
+  destruct A as (_&_&A). change (Tail.box U a 3000000000) in A.
+  unfold Tail.box in *. unfold packet,zoom. lia.
 Qed.
 Lemma bounds U B e w : window U B e w ->
   21000<=e /\ 100000<=B /\
-  35180*(8*B)<=1000000*fib e<=35200*(8*B) /\
-  56930*(8*B)<=1000000*fib (e+1)<=56940*(8*B).
+  28000*(8*B)<=1000000*fib e<=35300*(8*B) /\
+  46000*(8*B)<=1000000*fib (e+1)<=57000*(8*B).
 Proof.
-  intros (H&(E&_&P&C)&S&_). change (T.box U (fib e) 35188831) in P.
-  change (T.box U (fib (e+1)) 56936725) in C.
-  unfold T.box in *. lia.
+  intros (H&(E&_&P&C)&S&_). change (Tail.box U (fib e) (Tail.p anchor)) in P.
+  change (Tail.box U (fib (e+1)) (Tail.c anchor)) in C.
+  pose proof range as (A&D).
+  assert (29000000*U<=Tail.p anchor*U<=35200000*U) by nia.
+  assert (47000000*U<=Tail.c anchor*U<=56940000*U) by nia.
+  unfold Tail.box in *. rewrite <-!Z.mul_assoc in P,C. lia.
 Qed.
 Lemma f5 e : 0<=e -> fib (e+5)=5*fib (e+1)+3*fib e.
 Proof.
@@ -313,29 +357,30 @@ Proof.
   unfold price. destruct f;lia.
 Qed.
 
-Lemma idx_shift s j : T.idx (T.shift j s)=T.idx s+Z.of_nat j.
+Lemma idx_shift s j : Tail.idx (Tail.shift j s)=Tail.idx s+Z.of_nat j.
 Proof.
-  induction j;[cbn;lia|]. cbn [T.shift T.next T.idx]. rewrite IHj. lia.
+  induction j;[cbn;lia|]. cbn [Tail.shift Tail.next Tail.idx]. rewrite IHj. lia.
 Qed.
+Lemma odd_mod2 x y : x mod 2=y mod 2 -> Z.odd x=Z.odd y.
+Proof. rewrite !Zmod_odd. destruct (Z.odd x),(Z.odd y);lia. Qed.
 Lemma tag_ok U B e w j f : window U B e w ->
-  Z.odd (price (e+Z.of_nat j) f)=false -> T.tag (T.entry j f)=false.
+  Z.odd (price (e+Z.of_nat j) f)=cls -> Tail.tag (Tail.entry anchor j f)=cls.
 Proof.
-  intros (_&(E&M&_)&_) O.
+  intros (_&(E&M&_)&_) O. rewrite <-O.
   pose proof (price_mod (e+Z.of_nat j) f ltac:(lia)) as H.
-  pose proof (Zmod_odd (price (e+Z.of_nat j) f)) as P.
-  rewrite O in P. rewrite H in P.
-  unfold T.tag,T.entry. cbn [T.flag T.idx T.setf].
-  rewrite idx_shift. unfold dlt in P.
-  assert (N:(T.idx T.anchor+Z.of_nat j) mod 3=(e+Z.of_nat j) mod 3) by lia.
-  rewrite N. remember (Z.b2z (f && (e+Z.of_nat j mod 3 =? 0))) as t.
-  remember (Z.b2z (f && ((e+Z.of_nat j) mod 3 =? 0))) as z.
-  pose proof (Zmod_odd ((T.idx T.anchor+Z.of_nat j)/3 + Z.b2z f + z)) as Q.
-  destruct (Z.odd ((T.idx T.anchor+Z.of_nat j)/3 + Z.b2z f + z));[lia|reflexivity].
+  unfold Tail.tag,Tail.entry. cbn [Tail.flag Tail.idx Tail.setf].
+  rewrite idx_shift. unfold dlt in H.
+  assert (N:(Tail.idx anchor+Z.of_nat j) mod 3=(e+Z.of_nat j) mod 3)
+    by (Z.to_euclidean_division_equations;lia).
+  assert (K:((Tail.idx anchor+Z.of_nat j)/3) mod 2=((e+Z.of_nat j)/3) mod 2)
+    by (Z.to_euclidean_division_equations;lia).
+  rewrite N. apply odd_mod2. rewrite H.
+  Z.to_euclidean_division_equations. lia.
 Qed.
 Lemma after_pair U B e w a v t :
   window U B e w -> pair B false a v ->
   at_head t (8*B) w -> cap 0 (wt t) (8*B) -> inc t=0 ->
-  a+v<=mass t -> Z.odd (mass t)=false -> halts tm c0.
+  a+v<=mass t -> Z.odd (mass t)=cls -> halts tm c0.
 Proof.
   intros G A L K I M S.
   pose proof (bounds _ _ _ _ G) as (E&F&P&C).
@@ -363,7 +408,7 @@ Proof.
 Qed.
 Lemma last_pair U B e w a v s :
   window U B e w -> pair B false a v -> at_head s B (a::v::w) ->
-  cap 0 (wt s) B -> Z.odd (mass s)=false -> halts tm c0.
+  cap 0 (wt s) B -> Z.odd (mass s)=cls -> halts tm c0.
 Proof.
   intros G Q C H S. destruct (first _ _ _ _ G) as (x&xs&D&->&X&P).
   pose proof (left_gap _ _ _ _ _ _ G Q) as Gap.
@@ -380,13 +425,13 @@ Proof.
   - destruct (Z.eq_dec (inc t) 0) as [N|N];[assumption|exfalso;apply Gap,(cleared _ _ _ _ L2 N)].
   - pose proof (price_range (layer s) (flag s) ltac:(lia)). unfold mass in *. lia.
   - replace (mass t) with (mass s+a+v+2*(i+j)) by lia.
-    rewrite Z.odd_add_mul_2,!Z.odd_add,S,R,F. reflexivity.
+    rewrite Z.odd_add_mul_2,!Z.odd_add,S,R,F,!xorb_false_r. reflexivity.
 Qed.
 
 Theorem whole U B e w a v xs C n s :
   window U B e w -> pair B false a v -> flow C n xs B 0 ->
   at_head s C (xs++a::v::w) -> cap n (wt s) C ->
-  Z.odd (mass s+sumz xs)=false -> halts tm c0.
+  Z.odd (mass s+sumz xs)=cls -> halts tm c0.
 Proof.
   intros G A F R K J. pose proof A as (V&W&_). pose proof (size _ _ _ W).
   assert (M:nice B (a::v::w)).
@@ -397,3 +442,5 @@ Proof.
 Qed.
 
 End Join.
+
+End WindowM.

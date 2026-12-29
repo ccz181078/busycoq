@@ -338,66 +338,75 @@ Proof.
   intro H. rewrite <-Qpower_plus by lra. replace (i+(j-i))%Z with j by lia. reflexivity.
 Qed.
 
-(* The exponents in this application have been shifted by a small
-   integer so the ratio is very close to one. First-order Bernoulli
-   bounds on the remaining power therefore suffice. *)
-Lemma upper_power M r d : 0<M -> M*(r-1)==1 -> (0<=d)%Z ->
-  10000000*I d<=96*M -> 999990*r^d<=1000000.
+(* The exponents in the applications have been shifted so that the ratio
+   is close to one.  First-order Bernoulli bounds on the remaining power
+   therefore suffice; its logarithm lies in [lo,hi] / 10^7. *)
+Lemma upper_power M r d hi : 0<M -> M*(r-1)==1 -> (0<=d)%Z -> (0<=hi<10000000)%Z ->
+  10000000*I d<=I hi*M -> I (10000000-hi)*r^d<=10000000.
 Proof.
-  intros P H D Y. assert (A:1<=r) by nra.
-  assert (X:10000000*I d*(r-1)<=96).
+  intros P H D [V W] Y. assert (A:1<=r) by nra.
+  assert (X:10000000*I d*(r-1)<=I hi).
   { apply (proj1 (Qmult_le_l _ _ M P)).
     setoid_replace (M*(10000000*I d*(r-1))) with (10000000*I d*(M*(r-1))) by ring.
     rewrite H. lra. }
-  pose proof (bernoulli _ _ A D). pose proof (Qpower_1_le _ _ A D). nra.
+  pose proof (bernoulli _ _ A D) as [_ U]. pose proof (Qpower_1_le _ _ A D) as Q.
+  assert (T:I (10000000-hi)==10000000-I hi) by (rewrite sub_Z; reflexivity).
+  pose proof (iz_pos _ V). pose proof (iz_lt _ _ W). change (I 10000000) with 10000000 in *.
+  rewrite T.
+  assert (Z0:(10000000-I hi)<=10000000*(1-I d*(r-1))) by lra.
+  pose proof (Qmult_le_compat_r _ _ (r^d) Z0 ltac:(lra)). nra.
 Qed.
-Lemma lower_power M r d : 0<M -> M*(r-1)==1 -> (0<=d)%Z ->
-  94*M<=10000000*I d -> 1000000<=999991*r^d.
+Lemma lower_power M r d lo : 0<M -> M*(r-1)==1 -> (0<=d)%Z ->
+  I lo*M<=10000000*I d -> I (10000000+lo)<=10000000*r^d.
 Proof.
   intros P H D Y. assert (A:1<=r) by nra.
-  assert (X:94<=10000000*I d*(r-1)).
+  assert (X:I lo<=10000000*I d*(r-1)).
   { apply (proj1 (Qmult_le_l _ _ M P)).
     setoid_replace (M*(10000000*I d*(r-1))) with (10000000*I d*(M*(r-1))) by ring.
     rewrite H. lra. }
-  pose proof (bernoulli _ _ A D). nra.
+  pose proof (bernoulli _ _ A D) as [U _]. rewrite inject_Z_plus. change (I 10000000) with 10000000.
+  nra.
 Qed.
 
-Lemma powers M r w m k i j :
-  0<M -> M*(r-1)==1 -> (0<=m)%Z -> (0<=k)%Z ->
+Lemma powers M r w m k i j lo hi :
+  0<M -> M*(r-1)==1 -> (0<=m)%Z -> (0<=k)%Z -> (0<=lo)%Z -> (0<=hi<10000000)%Z ->
   r^i<=2<=r^(i+1) -> r^j<=w<=r^(j+1) ->
-  94*M<=10000000*I (i*k-(j+1)*m) ->
-  10000000*I ((i+1)*k-j*m)<=96*M ->
-  999990*2^k<=1000000*w^m<=999991*2^k.
+  I lo*M<=10000000*I (i*k-(j+1)*m) ->
+  10000000*I ((i+1)*k-j*m)<=I hi*M ->
+  I (10000000-hi)*2^k<=10000000*w^m /\ I (10000000+lo)*w^m<=10000000*2^k.
 Proof.
-  intros P H D K T W A B. assert (R:1<=r) by nra.
+  intros P H D K LO HI T W A B. assert (R:1<=r) by nra.
   pose proof (lift _ _ _ _ R D W) as L.
   pose proof (lift _ _ _ _ R K T) as U.
-  assert (Y:(0<=i*k-(j+1)*m)%Z) by (rewrite Zle_Qle;change (I 0) with 0;lra).
+  assert (Y:(0<=i*k-(j+1)*m)%Z).
+  { rewrite Zle_Qle;change (I 0) with 0. pose proof (iz_pos _ LO). nra. }
   split.
-  - pose proof (upper_power M r ((i+1)*k-j*m) P H ltac:(nia) B) as X.
+  - pose proof (upper_power M r ((i+1)*k-j*m) hi P H ltac:(nia) HI B) as X.
     pose proof (Qmult_le_compat_r _ _ (r^(j*m)) X (Qpower_0_le r _ ltac:(lra))) as E.
-    rewrite (diff r (j*m) ((i+1)*k) R) in U. nra.
-  - pose proof (lower_power M r _ P H Y A) as X.
+    rewrite (diff r (j*m) ((i+1)*k) R) in U.
+    assert (0<=I (10000000-hi)) by (apply iz_pos; lia). nra.
+  - pose proof (lower_power M r _ lo P H Y A) as X.
     pose proof (Qmult_le_compat_r _ _ (r^((j+1)*m)) X (Qpower_0_le r _ ltac:(lra))) as E.
-    rewrite (diff r ((j+1)*m) (i*k) R) in U. nra.
+    rewrite (diff r ((j+1)*m) (i*k) R) in U.
+    assert (0<=I (10000000+lo)) by (apply iz_pos; lia). nra.
 Qed.
 
 Definition err n := (20*Z.of_nat n+10)%Z.
-Definition difference n M k m L W :=
-  (94*M<=10000000*(k*(L-err n)-m*(W+err n+1)) /\
-   10000000*(k*(L+err n+1)-m*(W-err n))<=96*M)%Z.
+Definition difference lo hi n M k m L W :=
+  (lo*M<=10000000*(k*(L-err n)-m*(W+err n+1)) /\
+   10000000*(k*(L+err n+1)-m*(W-err n))<=hi*M)%Z.
 
-Lemma compare n M r w k m L W i j :
-  (0<M)%Z -> I M*(r-1)==1 -> (0<=k)%Z -> (0<=m)%Z ->
+Lemma compare n M r w k m L W i j lo hi :
+  (0<M)%Z -> I M*(r-1)==1 -> (0<=k)%Z -> (0<=m)%Z -> (0<=lo)%Z -> (0<=hi<10000000)%Z ->
   r^i<=2<=r^(i+1) -> near n i L -> r^j<=w<=r^(j+1) -> near n j W ->
-  difference n M k m L W ->
-  999990*2^k<=1000000*w^m<=999991*2^k.
+  difference lo hi n M k m L W ->
+  I (10000000-hi)*2^k<=10000000*w^m /\ I (10000000+lo)*w^m<=10000000*2^k.
 Proof.
-  intros P H K D A X B Y E. unfold difference,err in E. unfold near in X,Y.
-  apply (powers (I M) r w m k i j (iz_lt 0 _ P) H D K A B).
-  - change 94 with (I 94). change 10000000 with (I 10000000).
+  intros P H K D LO HI A X B Y E. unfold difference,err in E. unfold near in X,Y.
+  apply (powers (I M) r w m k i j lo hi (iz_lt 0 _ P) H D K LO HI A B).
+  - change 10000000 with (I 10000000).
     rewrite <-!inject_Z_mult. apply iz_le. nia.
-  - change 96 with (I 96). change 10000000 with (I 10000000).
+  - change 10000000 with (I 10000000).
     rewrite <-!inject_Z_mult. apply iz_le. nia.
 Qed.
 
@@ -450,11 +459,13 @@ Qed.
 Definition binary n M := (2*total n 1 (M/3) 9)%Z.
 Definition golden n a := (2*total n 1 a 5)%Z.
 
-Theorem sandwich n M a k m : M=(2^bits n)%Z -> root M a -> (0<=k)%Z -> (0<=m)%Z ->
-  difference n M k m (binary n M) (golden n a) ->
-  forall b, exists w, model b w /\ 999990*2^k<=1000000*w^m<=999991*2^k.
+Theorem sandwich n M a k m lo hi : M=(2^bits n)%Z -> root M a -> (0<=k)%Z -> (0<=m)%Z ->
+  (0<=lo)%Z -> (0<=hi<10000000)%Z ->
+  difference lo hi n M k m (binary n M) (golden n a) ->
+  forall b, exists w, model b w /\
+    I (10000000-hi)*2^k<=10000000*w^m /\ I (10000000+lo)*w^m<=10000000*2^k.
 Proof.
-  intros N H K D E b. pose proof (proj1 H) as P. pose proof (iz_lt 0 _ P) as Y.
+  intros N H K D LO HI E b. pose proof (proj1 H) as P. pose proof (iz_lt 0 _ P) as Y.
   change (I 0) with 0 in Y.
   assert (A:I M==2^(bits n)).
   { rewrite N,Zpower_Qpower by (unfold bits;lia). reflexivity. }
@@ -470,6 +481,7 @@ Proof.
   destruct (choose_w _ _ _ _ B) as (w&C&J).
   destruct B as (_&_&O&Q&_).
   destruct (logarithm n M r w t a 5 A P R (proj1 J) C ltac:(lia) Q O) as (j&_&W&J0).
-  exists w. split;[exact J|]. apply (compare n M r w k m _ _ i j P R K D V I0 W J0 E).
+  exists w. split;[exact J|].
+  apply (compare n M r w k m _ _ i j lo hi P R K D LO HI V I0 W J0 E).
 Qed.
 End Ratio.

@@ -585,3 +585,16 @@ Proof.
 Qed.
 
 End Queue.
+
+(** The comparison at the read head that the generic proofs need, including
+    the values where the queue word equals a threshold. *)
+Open Scope nat_scope.
+Definition fork k w :=
+  let p:=bf (k+2) in let c:=bf (k+3) in let d:=bf (k+4) in
+    (p+2<=w /\ w+2<=c) \/ (c+2<=w /\ w+1<=2*c) \/
+    (2*c+3<=w /\ w+2<=c+d) \/ c+d+1<=w.
+Definition guard k a w :=
+  (a=bf (k+2)+1 -> fork k w) /\ (a=bf (k+4) -> bf (k+4)<=w).
+Definition after k a w :=
+  if (Nat.eqb a (bf (k+2)) || Nat.eqb (a+1) (bf (k+4)))%bool then [w+(a+1)]
+  else if Nat.eqb a (bf (k+2)+1) then [w+1;a] else [w;a+1].

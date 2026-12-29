@@ -1,10 +1,10 @@
 (** The finite part is evaluated on the repository's 54-bit limbs. The
     interpretation below relates each successful step to the Z rules. *)
 From BusyCoq Require Import Individual62 WordRunBase WordRunCursor WordRunWriter.
-From BusyCoq Require BigUint WordRunW.
+From BusyCoq Require BigUint.
 From Coq Require Import ZArith Lia List Bool.
 From Coq Require Uint63.
-Import ListNotations WordRunW (tm, G, machine_rules).
+Import ListNotations.
 Local Close Scope sym_scope.
 Local Open Scope Z_scope.
 
@@ -148,16 +148,6 @@ Fixpoint seed_run fuel cut s :=
   | O => None
   | S n => match seed_step s with Some t => seed_run n cut t | None => None end
   end.
-Lemma seed_ok fuel cut : forall s t, ex_ok tm G (seedZ s) ->
-  seed_run fuel cut s=Some t -> ex_ok tm G (seedZ t).
-Proof.
-  induction fuel as [|fuel IH]; intros s t H;cbn [seed_run];destruct (cut<=?h (sl s)).
-  1,3:intro K;apply Some_inj in K;subst;assumption.
-  - discriminate.
-  - destruct (seed_step s) eqn:X;[|discriminate]. eapply IH.
-    eapply xstep_ok; [exact machine_rules|exact H|exact (seed_step_ok _ _ X)].
-Qed.
-
 (* Once E is large, counting limbs is enough to justify [bnd]. *)
 Fixpoint few (n:nat) (a:num) :=
   match a with
@@ -294,16 +284,6 @@ Fixpoint emit_run fuel target s :=
   | O => None
   | S k => match emit s with Some t => emit_run k target t | None => None end
   end.
-Lemma emit_run_ok seed fuel target : forall s t, winv tm G seed (writerZ s) ->
-  emit_run fuel target s=Some t -> winv tm G seed (writerZ t).
-Proof.
-  induction fuel as [|fuel IH];intros s t R;cbn [emit_run];destruct (target<=?h (l s)).
-  1,3: intro T;eapply wstep_ok;[exact machine_rules|exact R|apply emit_ok,T].
-  - discriminate.
-  - destruct (emit s) eqn:T;[|discriminate]. eapply IH. eapply wstep_ok;
-      [exact machine_rules|exact R|apply emit_ok,T].
-Qed.
-
 (* The letters left over at the cut are still exact. Once they have
    been consumed the front of the queue is the first recorded symbol. *)
 Fixpoint drain (fuel:nat) (i:level) y V : option (Z*bool) :=
@@ -355,30 +335,67 @@ Proof.
   rewrite <- I. cbn [map]. packed_z. reflexivity.
 Qed.
 
-Definition boot := Seed (Level 1 one (b 0) (b 3) (b 6)) (b 8) (map b [4;12;26]) [] (b 42).
-Local Open Scope nat_scope.
-Lemma start : c0 -[ tm ]->* G 1 8 [26;12;4].
-Proof.
-  set (w := WordRunW.WP^^26 ++ WordRunW.R3 ++ WordRunW.WP^^12 ++ WordRunW.R3 ++
-            WordRunW.WP^^4 ++ WordRunW.R3 ++ WordRunW.WP^^8 ++ WordRunW.R13 ++
-            WordRunW.R13 ++ WordRunW.R12 ++ WordRunW.R3 ++ WordRunW.R2).
-  assert (T : G 1 8 [26;12;4] = cconfig_to_config ([S0],S0::w,S0,A)).
-  { assert (Y : WordRunW.enc [26;12;4] (WordRunW.WP^^8 *> WordRunW.R13 *> WordRunW.baseT 1) = w *> const S0).
-    { unfold w. cbn [WordRunW.enc].
-      change (WordRunW.baseT 1) with (WordRunW.R13 *> WordRunW.R12 *> WordRunW.R3 *> WordRunW.R2 *> const S0).
-      rewrite !Str_app_assoc. reflexivity. }
-    unfold G,WordRunW.st. rewrite Y. reflexivity. }
-  rewrite T,c0_to_cconfig. apply cconfig_evstep_dec_spec with (n:=Z.to_nat 100000).
-  vm_check_eq.
-Qed.
-Local Open Scope Z_scope.
-Lemma initial : ex_ok tm G (seedZ boot).
-Proof.
-  change (ex_ok tm G (Build_ex (Build_lv 1 1 0 3 6) 8 [4;12;26] [] 42)).
-  split; [repeat split;reflexivity|]. split;[easy|]. split;[repeat constructor;lia|].
-  split;[constructor|]. split;[reflexivity|exact start].
-Qed.
 Definition cut s := Put (sl s) (sx s) (sf s++rev' (sr s)) (b 0) (odd (total s)) [].
+Record result := Result { sum:Z; exponent:Z; letters:list symbol }.
+(* Up to level [lv] compute all words exactly.  Emit the description of
+   the subsequent writes through the comparison at level [target], then
+   consume the remaining literal input queue, ending at level [e0].  Each
+   bound is fuel for a terminating partial checker.  Exhausting it returns
+   None. *)
+Definition front boot lv target e0 :=
+  match seed_run (Z.to_nat 40000) lv boot with
+  | None => None
+  | Some s =>
+    match emit_run (Z.to_nat 60000) target (cut s) with
+    | None => None
+    | Some t =>
+      match drain (Z.to_nat 100000) (l t) (x t) (queue t) with
+      | Some (e,false) =>
+        if e=?e0 then Some (Result (B.toZ' (total s)) (B.toZ' (exp t)) (log t)) else None
+      | _ => None
+      end
+    end
+  end.
+End Packed.
+
+(** A machine with the word rules, started on the blank tape at [boot]. *)
+Module Type Machine.
+  Parameter tm : TM.
+  Parameter G : nat -> nat -> list nat -> Q * tape.
+  Parameter machine_rules : rules tm G.
+  Parameter compare_all : forall k ms w a, pos ms -> (2<=w)%nat -> (1<=a)%nat -> guard k a w ->
+    halts tm (G (k+2)%nat 1%nat ((ms++[w])++[a])) \/
+    exists js x, pos js /\ (x=2%nat \/ x=4%nat) /\
+      G (k+2)%nat 1%nat ((ms++[w])++[a]) -[ tm ]->* G (k+2)%nat x (js++(ms++after k a w)).
+  Parameter boot : Packed.seed.
+  Parameter initial : ex_ok tm G (Packed.seedZ boot).
+End Machine.
+
+Module PackedM (M : Machine).
+Import M Packed.
+Local Notation z := B.toZ.
+Local Notation b := B.ofZ.
+
+Lemma seed_ok fuel cut : forall s t, ex_ok tm G (seedZ s) ->
+  seed_run fuel cut s=Some t -> ex_ok tm G (seedZ t).
+Proof.
+  induction fuel as [|fuel IH]; intros s t H;cbn [seed_run];destruct (cut<=?h (sl s)).
+  1,3:intro K;apply Some_inj in K;subst;assumption.
+  - discriminate.
+  - destruct (seed_step s) eqn:X;[|discriminate]. eapply IH.
+    eapply xstep_ok; [exact machine_rules|exact H|exact (seed_step_ok _ _ X)].
+Qed.
+
+Lemma emit_run_ok seed fuel target : forall s t, winv tm G seed (writerZ s) ->
+  emit_run fuel target s=Some t -> winv tm G seed (writerZ t).
+Proof.
+  induction fuel as [|fuel IH];intros s t R;cbn [emit_run];destruct (target<=?h (l s)).
+  1,3: intro T;eapply wstep_ok;[exact machine_rules|exact R|apply emit_ok,T].
+  - discriminate.
+  - destruct (emit s) eqn:T;[|discriminate]. eapply IH. eapply wstep_ok;
+      [exact machine_rules|exact R|apply emit_ok,T].
+Qed.
+
 Lemma cut_ok s : ex_ok tm G (seedZ s) -> winv tm G (z (total s)) (writerZ (cut s)).
 Proof.
   unfold seedZ,cut,writerZ,ex_ok,winv. cbn [l x queue exp parity log sl sx sf sr total wl wx wV wE wsp wL el ex_ fr bk su].
@@ -389,33 +406,14 @@ Proof.
   rewrite Z.pow_0_r,Z.mul_1_r,Z.sub_diag. vm_compute;discriminate.
 Qed.
 
-Record result := Result { sum:Z; exponent:Z; letters:list symbol }.
-(* Up to level 17 compute all words exactly.  Emit the description of
-   the subsequent writes through the comparison at level 18614, then
-   consume the remaining literal input queue.  Each bound is fuel for
-   a terminating partial checker.  Exhausting it returns None. *)
-Definition front :=
-  match seed_run (Z.to_nat 6000) 17 boot with
-  | None => None
-  | Some s =>
-    match emit_run (Z.to_nat 60000) 18614 (cut s) with
-    | None => None
-    | Some t =>
-      match drain (Z.to_nat 16000) (l t) (x t) (queue t) with
-      | Some (e,false) =>
-        if e=?21980 then Some (Result (B.toZ' (total s)) (B.toZ' (exp t)) (log t)) else None
-      | _ => None
-      end
-    end
-  end.
-Theorem front_ok r : front=Some r ->
+Theorem front_ok lv target e0 r : front boot lv target e0=Some r ->
   exists ws, lok (sum r) 0 (rev (map letterZ (letters r))) ws (exponent r) /\
-             Cur tm G 21980 false ws.
+             Cur tm G e0 false ws.
 Proof.
   unfold front. destruct (seed_run _ _ _) as [s|] eqn:U;[|discriminate].
   destruct (emit_run _ _ _) as [t|] eqn:V;[|discriminate].
   destruct (drain _ _ _ _) as [[e [|]]|] eqn:D;[discriminate| |discriminate].
-  destruct (Z.eqb_spec e 21980) as [->|N];[|discriminate].
+  destruct (Z.eqb_spec e e0) as [->|N];[|discriminate].
   intro R. apply Some_inj in R. subst r. cbn [sum exponent letters]. rewrite !B.toZ'_spec.
   pose proof (cut_ok _ (seed_ok _ _ _ _ initial U)) as H.
   destruct (emit_run_ok _ _ _ _ _ H V) as (L&X&P&ws&K&A&_).
@@ -424,4 +422,4 @@ Proof.
   split; [exact L|]. split; [exact X|]. split; [exact P|].
   exists (@nil Z). split;[constructor|rewrite app_nil_r;exact A].
 Qed.
-End Packed.
+End PackedM.

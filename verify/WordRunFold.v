@@ -1,12 +1,17 @@
 (** Composing the bound for the long prefix with the terminal window. *)
 From BusyCoq Require Import Individual62 WordRunBase WordRunCursor WordRunWriter
   WordRunPacked WordRunBlocks WordRunWindow.
-From BusyCoq Require WordRunW.
 From Coq Require Import ZArith Bool List Lia.
 From Coq Require Uint63.
-Import ListNotations WordRunW (tm, G, machine_rules) Packed Bounds Cursor Guard Travel Blocks.
+Import ListNotations Packed Bounds.
 Local Close Scope sym_scope.
 Local Open Scope Z_scope.
+
+Module FoldM (M : Machine) (D : Data).
+Module W := WindowM M D.
+Module P := PackedM M.
+Import M D W W.B P.
+Import Cursor Guard Travel Blocks.
 
 Module Fold.
 Module T := Tail.
@@ -22,22 +27,22 @@ Definition charge (st:B.BigUint*bool) a :=
   | Pairs true m => (B.add n (B.mulc m (Uint63.of_Z 16)),t)
   | Pairs false m => (B.sub n (thrice m),t)
   end.
-(* 439600 = 20 * 21980 is the initial bound.  Reserve 79 pairs:
+(* The counter starts at 20 * e0.  Reserve 79 pairs:
    one clears a possible increment, the other 78 start the last window.
    They cost 237 units of the counter.  The offset in [summary] is
    3 * 78 + 1 + 1 + 1 + 3 + 1 = 241, measured after the clearing pair. *)
-Definition tally l := fold_left charge (rev' l) (b 439600,false).
+Definition tally l := fold_left charge (rev' l) (b (20*e0),false).
 Definition ends l :=
   match l with
   | Single h5 _ :: Single h4 r4 :: Single h3 r3 :: Single h2 r2 ::
     Single h1 r1 :: Pairs r m :: u =>
       let '(n,t):=tally u in
       (h5=?1) && (h4=?3) && r4 && (h3=?1) && negb r3 && (h2=?1) && negb r2 &&
-      (h1=?1) && r1 && negb r && negb t && B.leb (B.add n (b 237)) (thrice m)
+      (h1=?1) && r1 && negb r && Bool.eqb t cls && B.leb (B.add n (b 237)) (thrice m)
   | _ => false
   end.
 Definition summary :=
-  match front with
+  match front boot lv target e0 with
   | None => None
   | Some v =>
     if ends (letters v) then Some (sum v,exponent v-241) else None
@@ -99,11 +104,12 @@ Proof.
     f_equal. lia.
   - rewrite B.sub_spec,thrice_z. reflexivity.
 Qed.
-Lemma tally_ok l : readout (tally l)=fold_left step (rev (map letterZ l)) (439600,false).
+Lemma tally_ok l : readout (tally l)=fold_left step (rev (map letterZ l)) (20*e0,false).
 Proof.
-  unfold tally,rev'. rewrite <-rev_alt,<-map_rev.
-  replace (439600,false) with (readout (b 439600,false)) by reflexivity.
-  generalize (b 439600,false). induction (rev l) as [|a u IH];intro st;[reflexivity|].
+  unfold tally,rev'. rewrite <-rev_alt,<-map_rev. pose proof e0_big.
+  replace (20*e0,false) with (readout (b (20*e0),false))
+    by (unfold readout;cbn [fst snd];rewrite B.ofZ_spec by lia;reflexivity).
+  generalize (b (20*e0),false). induction (rev l) as [|a u IH];intro st;[reflexivity|].
   cbn [fold_left map]. rewrite IH,charge_ok. reflexivity.
 Qed.
 
@@ -237,7 +243,7 @@ Qed.
 
 Lemma ends_ok l : ends l=true ->
   exists u m r i, rev (map letterZ l)=u++LP false m::stops r /\
-    fold_left step u (439600,false)=(i,false) /\ 0<=i /\ i+237<=3*m.
+    fold_left step u (20*e0,false)=(i,cls) /\ 0<=i /\ i+237<=3*m.
 Proof.
   destruct l as [|[h5 r5|] l];try discriminate.
   destruct l as [|[h4 r4|] l];try discriminate.
@@ -246,34 +252,36 @@ Proof.
   destruct l as [|[h1 r1|] l];try discriminate.
   destruct l as [|[|r m] u];try discriminate.
   cbn [ends]. destruct (tally u) as [n t] eqn:A.
-  rewrite !Bool.andb_true_iff,!Z.eqb_eq,!Bool.negb_true_iff,le_z,Z.leb_le,B.add_spec,
+  pose proof e0_big.
+  rewrite !Bool.andb_true_iff,!Z.eqb_eq,!Bool.negb_true_iff,Bool.eqb_true_iff,le_z,Z.leb_le,B.add_spec,
     B.ofZ_spec,thrice_z by lia.
-  intros (((((((((((->&->)&->)&->)&->)&->)&->)&->)&->)&->)&->)&J).
+  intros (((((((((((->&->)&->)&->)&->)&->)&->)&->)&->)&->)&T0)&J).
+  subst t.
   exists (rev (map letterZ u)),(z m),r5,(z n). split.
   - cbn [map rev letterZ]. rewrite <-!app_assoc. reflexivity.
   - rewrite <-tally_ok,A. split;[reflexivity|]. split;[apply B.toZ_ge0|exact J].
 Qed.
 
-Lemma first_live s xs : nice s xs -> Cur tm G 21980 false xs ->
-   at_head (Ptr 21980 false 0) s xs.
+Lemma first_live s xs : nice s xs -> Cur tm G e0 false xs ->
+   at_head (Ptr e0 false 0) s xs.
 Proof.
-  intros (v&ws&D&->&A&_) C. cbn [at_head]. split;[cbn [layer];lia|].
+  intros (v&ws&D&->&A&_) C. pose proof e0_big. cbn [at_head]. split;[cbn [layer];lia|].
   split;[apply safe_zero;[exact (proj1 A)|cbn;lia]|]. cbn [inc layer flag]. rewrite Z.add_0_r. exact C.
 Qed.
-Lemma no_carry : Z.odd (mass (Ptr 21980 false 0))=false.
+Lemma no_carry : Z.odd (mass (Ptr e0 false 0))=false.
 Proof.
-  change (Z.odd (zpz 21980+0)=false). rewrite Z.add_0_r,zpz_odd by lia. reflexivity.
+  change (Z.odd (zpz e0+0)=false). pose proof e0_big. rewrite Z.add_0_r,zpz_odd by lia. exact e0_even.
 Qed.
-Lemma drop_end a j : posz j -> Cur tm G 21980 false (a++j) -> Cur tm G 21980 false a.
+Lemma drop_end a j : posz j -> Cur tm G e0 false (a++j) -> Cur tm G e0 false a.
 Proof.
   intros H (u&P&K). exists (j++u). split; [apply posz_app;assumption|].
   rewrite app_assoc. exact K.
 Qed.
 
-Definition location s E := exists e U, 32<=U /\ T.good U T.anchor e /\ tight U (scale s E) 1000000000.
+Definition location s E := exists e U, 32<=U /\ T.good U anchor e /\ tight U (scale s E) 1000000000.
 Lemma close_window s F ws u m r i : strong s ->
-  lok s 0 (u++LP false m::stops r) ws F -> Cur tm G 21980 false ws ->
-  fold_left step u (439600,false)=(i,false) -> 0<=i -> i+237<=3*m ->
+  lok s 0 (u++LP false m::stops r) ws F -> Cur tm G e0 false ws ->
+  fold_left step u (20*e0,false)=(i,cls) -> 0<=i -> i+237<=3*m ->
   (0<=F-241 -> location s (F-241)) -> halts tm c0.
 Proof.
   intros S L C A I J H.
@@ -290,19 +298,20 @@ Proof.
     - rewrite <-scale3 by lia. apply relax;[lia|exact K].
     - exact (T' _ _ K). }
   pose proof (lok_app _ _ _ _ _ _ _ _ U Y) as All.
-  pose proof (follow _ _ _ _ _ S All ltac:(lia) 439600 false ltac:(lia)) as L'.
+  pose proof e0_big as E0.
+  pose proof (follow _ _ _ _ _ S All ltac:(lia) (20*e0) false ltac:(lia)) as L'.
   rewrite fold_left_app,A in L'. cbn [fold_left step fst snd] in L'.
   replace (cost false (m-79) i) with 0 in L' by (unfold cost;lia).
   destruct L' as [X' Par].
-  change (flow (s*1) 439600 (us++ys) (scale s X) 0) in X'. rewrite Z.mul_1_r in X'.
-  pose proof (paired s X false _ _ S ltac:(lia) P Q) as M.
-  eapply (Join.whole _ _ _ _ _ _ _ _ _ (Ptr 21980 false 0) Win M X').
+  change (flow (s*1) (20*e0) (us++ys) (scale s X) 0) in X'. rewrite Z.mul_1_r in X'.
+  pose proof (paired s X false _ _ S ltac:(lia) P Q) as M0.
+  eapply (Join.whole _ _ _ _ _ _ _ _ _ (Ptr e0 false 0) Win M0 X').
   - apply first_live.
     + eapply (fun N=>proj1 (X' (a::v::w') N)). exists a,(v::w'),(4*scale s X). split;[reflexivity|].
-      split;[exact (proj1 M)|]. apply posz_cons;[exact (proj1 Q)|]. exact (Join.fits_pos _ _ _ (T' _ _ K)).
+      split;[exact (proj1 M0)|]. apply posz_cons;[exact (proj1 Q)|]. exact (Join.fits_pos _ _ _ (T' _ _ K)).
     + apply (drop_end _ j J'). rewrite <-!app_assoc. exact C.
-  - apply (initial_cap 21980 s);unfold strong in *;lia.
-  - rewrite Z.odd_add,no_carry. symmetry. exact Par.
+  - apply (initial_cap e0 s);unfold strong in *;lia.
+  - rewrite Z.odd_add,no_carry,xorb_false_l. symmetry. exact Par.
 Qed.
 
 Local Opaque front.
@@ -312,8 +321,9 @@ Proof.
   unfold summary. destruct front as [v|] eqn:V; [|discriminate].
   destruct (ends (letters v)) eqn:N; [|discriminate].
   intro H. inversion H;subst s E. clear H.
-  destruct (front_ok _ V) as (ws&L&C).
+  destruct (front_ok _ _ _ _ V) as (ws&L&C).
   destruct (ends_ok _ N) as (u&m&r&i&J&A&P&Q).
   rewrite J in L. intros S K. exact (close_window _ _ _ _ _ _ _ S L C A P Q K).
 Qed.
 End Fold.
+End FoldM.
