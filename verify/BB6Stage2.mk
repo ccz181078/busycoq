@@ -1,4 +1,4 @@
-# Compile only the dependency closure of BB6Stage2, not every individual proof.
+# Compile only the dependency closure of the requested BB(6) stage.
 COQC ?= coqc
 COQDEP ?= coqdep
 SOURCES := $(wildcard [A-Za-z_]*.v CounterClass1/*.v BigInt/*.v Enumerate62Parts/Slice*.v)
@@ -14,7 +14,7 @@ MAP := -Q . BusyCoq
 Enumerate62Fast.vo Enumerate62Data.vo Enumerate62Full.vo: private MAP := -R . BusyCoq
 Enumerate62Parts/%.vo: private MAP := -R . BusyCoq
 NATIVE := yes
-BB6Increment.vo BB6Holdouts.vo S2Expanded.vo BB6Stage2.vo: private NATIVE := no
+BB6Increment.vo BB6Holdouts.vo S2Expanded.vo BB6Stage2.vo BB6Paid.vo BB6Stage3.vo: private NATIVE := no
 BB6Part%.vo: private NATIVE := no
 
 %.vo: %.v

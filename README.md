@@ -17,10 +17,12 @@ or replaced with an ordinary transition. For 108 roots more than one
 transition is missing, so deciding the root alone need not suffice.
 
 [Stage 2](verify/BB6Stage2.v) reduces these roots to
-[453 holdout subtrees](verify/BB6Holdouts.v) **assuming** that the halting
+[448 holdout subtrees](verify/BB6Holdouts.v) **assuming** that the halting
 problem is decided for [three additional machines](verify/BB6Increment.v).
-The latter are kept separate because their proofs require particularly
-long computations. The theorem is `bb6_from_stage2 : IncrementDecided -> FinalCorrect`.
+Its theorem is `bb6_from_stage2 : IncrementDecided -> FinalCorrect`.
+[Stage 3](verify/BB6Stage3.v) discharges that premise using
+[three long halting proofs](verify/BB6Paid.v). The resulting theorem
+`bb6_from_stage3 : FinalCorrect` requires only the 448 holdout subtrees.
 
 Including individual proofs, the formal reductions for [BB(2,5)](verify/Enumerate25Holdouts.v)
 and [BB(3,3)](verify/Enumerate33Holdouts.v) leave 35 and 4 machines, respectively.
@@ -190,7 +192,9 @@ for the other two reductions are `bb25-holdouts` and `bb33-holdouts`.
 
 For BB(6) stage 2, use `ulimit -s unlimited` and `make -jN bb6-stage2` in
 `verify`. This builds stage 1 if needed and reuses its compiled files otherwise.
-Allow about 78 additional CPU hours; a single job can use over 15 GiB of RAM.
-Choose the number of jobs accordingly. Neither stage runs under the default
-`make` target.
+Allow about 82 additional CPU hours; a single job can use over 15 GiB of RAM.
+Choose the number of jobs accordingly. For stage 3, use `make -jN bb6-stage3`
+with the same stack setting. This reuses stage 2 and adds about 23 CPU hours,
+including one job of about 16 hours. None of the three stages runs under
+the default `make` target.
 

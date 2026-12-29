@@ -64,6 +64,10 @@ bb6-holdouts: Makefile.bb6
 bb6-stage2:
 	$(MAKE) -f BB6Stage2.mk BB6Stage2.vo
 
+# Also discharge the three expensive assumptions of stage 2.
+bb6-stage3:
+	$(MAKE) -f BB6Stage2.mk BB6Stage3.vo
+
 %.vo: %.v Makefile.coq
 
 clean::
@@ -84,4 +88,4 @@ decider:
 
 -include Makefile.coq
 
-.PHONY: build clean decider bb33-holdouts bb25-holdouts bb6-holdouts bb6-stage2
+.PHONY: build clean decider bb33-holdouts bb25-holdouts bb6-holdouts bb6-stage2 bb6-stage3
