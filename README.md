@@ -1,12 +1,13 @@
 # BusyCoq
 
-This project contains partial proof of [BB(6)](https://wiki.bbchallenge.org/wiki/BB(6)), BB(2,5) and BB(3,3).
+BusyCoq formalizes reductions of the halting problem for [BB(6)](https://wiki.bbchallenge.org/wiki/BB(6)),
+BB(2,5) and BB(3,3) to short lists of remaining cases, called *holdouts*.
+We focus on whether each machine halts on the blank tape, not on its running time or sigma score.
 
-We focus on proving whether each TM of given size halt or not, and we don't care about the step count or sigma score for simplicity.
-
-First, there are some proven correct [deciders](https://wiki.bbchallenge.org/wiki/Decider), that can decide whether a TM halts (or fail to decide). We run deciders to solve most of the TMs.
-
-Then, for the rest of the TMs, we can write individual proof for them. If a TM (up to equivalence) haven't been proven, it becomes a holdout.
+Verified [deciders](https://wiki.bbchallenge.org/wiki/Decider) settle most machines.
+We use individual proofs and equivalences to reduce the remaining lists.
+Each [holdout theorem](#checking-the-holdout-lists) proves that deciding the listed cases
+suffices to decide every machine of that size. It does not decide the holdouts themselves.
 
 The correctness of [TNF enumeration](https://wiki.bbchallenge.org/wiki/Tree_Normal_Form) is proved in Rocq.
 For BB(6), [the enumerator](verify/Enumerate62Fast.v) leaves exactly
@@ -30,8 +31,6 @@ and [BB(3,3)](verify/Enumerate33Holdouts.v) leave 35 and 4 machines, respectivel
 This project is based on [meithecatte/busycoq: Busy Beaver deciders backed by Coq proof](https://github.com/meithecatte/busycoq), a framework of TM definition, simulation and deciders.
 
 ## Deciders
-
-This part is relatively stable, and no new decider has been proposed recently.
 
 ### Inductive deciders
 
@@ -108,36 +107,23 @@ there're two variants of CTL:
 - `MitM_CTL`: use dfa generator for two sides
 - `FAR`: use dfa generator for one side, and derive an nfa from the dfa for the other side
 
-## Individual proofs (about 3000 TMs):
+## Individual proofs
 
-This part is under active development, but the basic definitions are stable.
-
-### Methods
-
-- Proof template (had been used in [BB4](https://www.ams.org/journals/mcom/1983-40-162/S0025-5718-1983-0689479-6/)):
-
-  find a proof of nonhalt with parameters (natural numbers or tape segment) and some verifiable properties of these parameters (rules involving these parameters), and then search for parameters to prove TMs
-
-- Copy and modify existing proofs (lightweight version of proof template)
-
-- Rocq tactics for acceleration:
-
-  `es` for running TM using shift rule
-
-  `ind` for proving linear rules by induction
-
-  see `Example.v` for some examples
-
-- [Rocq framework for generalized longitudinal analysis](https://discord.com/channels/960643023006490684/1344693543788347482/1344703755815485480)
+See [`Example.v`](verify/Example.v) for short proofs using shift rules and induction.
+Other approaches include [parameterized proof templates](https://www.ams.org/journals/mcom/1983-40-162/S0025-5718-1983-0689479-6/)
+and [generalized longitudinal analysis](https://discord.com/channels/960643023006490684/1344693543788347482/1344703755815485480).
 
 ### Cheat Sheet
 
 | Tactic         | Usage                                    |
 | -------------- | ---------------------------------------- |
 | `es`           | run using shift rule when possible, stop after last used shift rule or solved |
+| `es'` from [`ES_v3`](verify/ES_v3.v) | solve BB(6) goals such as `sideRLs` by symbolic execution; e.g. `es' a b & r` for natural numbers `a`, `b` and tape side `r` |
+| [`flia`](verify/Helper.v) | repeatedly try `lia`, falling back to `f_equal` to expose arithmetic subgoals |
+| [`native_check_eq`](verify/Helper.v) | prove a computational equality by native conversion at `Qed`, without evaluating it twice |
 | `follow`       | use given rule to run                    |
 | `follow10`     | use given rule to run                    |
-| `finish`       | solve `a -->* a`                         |
+| `finish`       | close a zero-step `-->*` or a one-step `-->+` goal |
 | `step1`        | run one step                             |
 | `er`           | run multiple steps                       |
 | `sr`           | use shift rule                           |
@@ -165,36 +151,47 @@ This part is under active development, but the basic definitions are stable.
 | `Str_app_assoc`                 | `(a ++ b) *> c = a *> b *> c` |
 | `lpow_mul`                      | `a^^(b*c) = (a^^c)^^b`        |
 
-
-
 ## Equivalence classes
 
-The basic method (`Eqv_v2.v`): two TMs are in the same equivalence class iff they (after state/direction permutation) reach the same configuration and have the same transition table.
-
-A stronger method (mainly in `Eqv_v3.v`) is to do the back-symbol transform on TMs first, then simplify the transition table by removing unreachable transitions using CTL, and use the basic method to check equivalence.
-There're also several individual proofs of equivalence.
-
-If any TM in the equivalence class is decided, all TMs in this class are also decided.
-
-If none of TMs in the equivalence class is decided, one TM in this class is selected to be in the holdout list and other TMs in this class are ignored.
+An equivalence proof lets us transfer a halting or non-halting result between
+two machines. For BB(6), a holdout represents a [whole subtree](verify/Enumerate62Proof.v).
+To replace one subtree by another, we must show that deciding every machine
+in the retained subtree suffices to decide every machine in the omitted one.
+Equivalence of the two roots alone need not suffice.
 
 ## Compile
 
-**All Rocq files are in the `verify` folder.**
+Run `make` in [`verify/`](verify/) to build the framework (tested with Coq 8.20).
+The default target does not check the holdout lists.
 
-Use `make` to compile the framework. (tested on Coq 8.20)
+### Checking the holdout lists
 
-To replay the BB(6) enumeration in `verify`, run `make -jN bb6-holdouts`
-with a suitable number of workers in place of `N`. This is an opt-in computation
-with 128 independent slices. A run with Coq 8.20.1 and 28 workers took
-about 224 CPU hours (8 h 36 min elapsed). The corresponding optional targets
-for the other two reductions are `bb25-holdouts` and `bb33-holdouts`.
+From the repository root, run `cd verify` and `ulimit -s unlimited` in the same
+shell. Then choose a target below, replacing `N` with the number of parallel jobs.
+Each target builds its prerequisites and reuses existing compiled files.
 
-For BB(6) stage 2, use `ulimit -s unlimited` and `make -jN bb6-stage2` in
-`verify`. This builds stage 1 if needed and reuses its compiled files otherwise.
-Allow about 82 additional CPU hours; a single job can use over 15 GiB of RAM.
-Choose the number of jobs accordingly. For stage 3, use `make -jN bb6-stage3`
-with the same stack setting. This reuses stage 2 and adds about 23 CPU hours,
-including one job of about 16 hours. None of the three stages runs under
-the default `make` target.
+| Size | Command | Theorem | Remaining cases |
+| --- | --- | --- | --- |
+| BB(6) | `make -jN bb6-stage3` | [`bb6_from_stage3`](verify/BB6Stage3.v) | [448 subtrees](verify/BB6Holdouts.v) |
+| BB(2,5) | `make -jN bb25-holdouts` | [`bb25_from_35_holdouts`](verify/Enumerate25Holdouts.v) | 35 machines |
+| BB(3,3) | `make -jN bb33-holdouts` | [`bb33_from_four_holdouts`](verify/Enumerate33Holdouts.v) | 4 machines |
+
+For BB(6), you can also stop at either intermediate stage:
+
+- `make -jN bb6-holdouts` checks the TNF enumeration only (16,491 roots).
+  Its 128 independent slices took about 224 CPU hours on Coq 8.20.1
+  (8 h 36 min elapsed with 28 workers).
+- `make -jN bb6-stage2` adds individual proofs and equivalences but leaves
+  three expensive halting proofs as a premise. Allow about 82 additional
+  CPU hours. A single job can use over 15 GiB of RAM.
+
+Stage 3 adds about 23 CPU hours to stage 2, including one job of about 16 hours.
+
+## Contributing
+
+Please simplify proofs before submitting them. Reuse existing lemmas and
+tactics, and share the common argument when several machines follow the same
+rules. For large computations, prefer a small verified checker or generator
+to a long execution trace. Include the command you used to check the proof
+and, for expensive builds, the approximate time and peak memory.
 
