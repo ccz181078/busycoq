@@ -2,7 +2,7 @@
 
 This machine is the table of `Return436.v` started in state F, mirrored. Its run is much longer: the pass
 that halts comes after a number of returns with 18,559 digits (`returns.txt`), where the machine of
-`Return436.v` needs 379 digits. The rules are the ones of `Return436.v`; only the evaluation is new.
+`Return436.v` needs 380 digits. The rules are the ones of `Return436.v`; only the evaluation is new.
 
 - `BigN.v`: comparisons, parity and division by small numbers for `BigUint.v`.
 - `ReturnBig.v`: the evaluator of `Return436.v` on these numbers, proved equal to it step by step. A second set of
