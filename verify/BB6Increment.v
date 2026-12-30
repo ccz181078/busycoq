@@ -9,7 +9,8 @@ Local Close Scope sym_scope.
 Definition stage3_increment := [
   "1RB0RC_0LC0LB_0LD1LC_0LE1LA_0LF---_1RF1RA";
   "1RB1LF_0LC0RA_0LE1RD_1RC---_1LA0LA_0LA0LB";
-  "1RB1LE_1LC1RD_1LA0LB_0RB0RC_0LF1LC_---0LB"].
+  "1RB1LE_1LC1RD_1LA0LB_0RB0RC_0LF1LC_---0LB";
+  "1RB1LC_1LC1RD_1LA0LB_0RB1RE_1RF0RA_---0RC"].
 Definition IncrementDecided :=
   Forall (fun s => Dec (TM_from_str s)) stage3_increment.
 

@@ -121,7 +121,7 @@ Proof.
     (((part039 _ _ +++
     part038 _ _ _ _ _ _ _ _ _ _ _) +++
     (part037 _ _ _ _ +++
-    part036 _ _ _ D _ _ _)) +++
+    part036 _ _ (one (decided_at 3 D eq_refl) eq_refl) D _ _ _)) +++
     ((part035 _ _ _ _ _ _ _ _ _ _ _ _ D +++
     part034 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _) +++
     (part033 _ +++

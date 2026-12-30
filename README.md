@@ -18,12 +18,12 @@ or replaced with an ordinary transition. For 108 roots more than one
 transition is missing, so deciding the root alone need not suffice.
 
 [Stage 2](verify/BB6Stage2.v) reduces these roots to
-[440 holdout subtrees](verify/BB6Holdouts.v) **assuming** that the halting
-problem is decided for [three additional machines](verify/BB6Increment.v).
+[439 holdout subtrees](verify/BB6Holdouts.v) **assuming** that the halting
+problem is decided for [four additional machines](verify/BB6Increment.v).
 Its theorem is `bb6_from_stage2 : IncrementDecided -> FinalCorrect`.
 [Stage 3](verify/BB6Stage3.v) discharges that premise using
-[three long halting proofs](verify/BB6Paid.v). The resulting theorem
-`bb6_from_stage3 : FinalCorrect` requires only the 440 holdout subtrees.
+[four long halting proofs](verify/BB6Paid.v). The resulting theorem
+`bb6_from_stage3 : FinalCorrect` requires only the 439 holdout subtrees.
 
 Including individual proofs, the formal reductions for [BB(2,5)](verify/Enumerate25Holdouts.v)
 and [BB(3,3)](verify/Enumerate33Holdouts.v) leave 35 and 4 machines, respectively.
@@ -172,7 +172,7 @@ Each target builds its prerequisites and reuses existing compiled files.
 
 | Size | Command | Theorem | Remaining cases |
 | --- | --- | --- | --- |
-| BB(6) | `make -jN bb6-stage3` | [`bb6_from_stage3`](verify/BB6Stage3.v) | [440 subtrees](verify/BB6Holdouts.v) |
+| BB(6) | `make -jN bb6-stage3` | [`bb6_from_stage3`](verify/BB6Stage3.v) | [439 subtrees](verify/BB6Holdouts.v) |
 | BB(2,5) | `make -jN bb25-holdouts` | [`bb25_from_34_holdouts`](verify/Enumerate25Holdouts.v) | 34 machines |
 | BB(3,3) | `make -jN bb33-holdouts` | [`bb33_from_four_holdouts`](verify/Enumerate33Holdouts.v) | 4 machines |
 
@@ -182,10 +182,12 @@ For BB(6), you can also stop at either intermediate stage:
   Its 128 independent slices took about 224 CPU hours on Coq 8.20.1
   (8 h 36 min elapsed with 28 workers).
 - `make -jN bb6-stage2` adds individual proofs and equivalences but leaves
-  three expensive halting proofs as a premise. Allow about 82 additional
+  four expensive halting proofs as a premise. Allow about 82 additional
   CPU hours. A single job can use over 15 GiB of RAM.
 
-Stage 3 adds about 23 CPU hours to stage 2, including one job of about 16 hours.
+Stage 3 added about 59 CPU hours in our tests, including one job of about
+16 hours. The 16 parallel slices of [#163](verify/M_1RB1LC_1LC1RD_1LA0LB_0RB1RE_1RF0RA_HHH0RC/Halt.v)
+took about 36 CPU hours in total with OCaml Flambda; other builds may take longer.
 
 ## Contributing
 
