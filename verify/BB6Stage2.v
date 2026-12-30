@@ -7,6 +7,7 @@ From BusyCoq Require Import BB6Increment BB6Holdouts
   BB6Part00 BB6Part01 BB6Part02 BB6Part03 BB6Part04 BB6Part05 BB6Part06 BB6Part07.
 From BusyCoq Require BB6Pair BB6Stream Bell14 Bell22 Bouncer64598 Enumerate62Full.
 From BusyCoq Require Eqv_155 Eqv_BEC21 Fast162 M_1RB0LA_0LC0RA_1LA1LD_1LC0LE_1RF0LF_0RBHHH M_1RB0RF_1RC1RE_0LDHHH_1LE1LD_1RF0RF_0RA0LB SuffixReturn.
+From BusyCoq Require FibStackHalt.
 
 Local Infix "+++" := (@cover_append _ _) (at level 60, right associativity).
 
@@ -32,7 +33,7 @@ Proof.
   refine (((((((part127 _ +++
     part126 _) +++
     (part125 _ _ +++
-    part124 _ _ _ _)) +++
+    part124 _ _ _ (one (pos FibStackHalt.TM2.halt) eq_refl))) +++
     ((part123 _ _ +++
     part122 _ _ _ _ _ _) +++
     (part121 _ (forever (neg Bell14.TM1.nonhalt)) _ +++
@@ -78,7 +79,7 @@ Proof.
     (part081 _ _ _ +++
     part080 _ _ _ _ _ _)))) +++
     ((((part079 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ +++
-    part078 _ _ _ _ _ _ _ _ _ _) +++
+    part078 _ _ _ _ _ _ _ (one (pos FibStackHalt.TM1.halt) eq_refl) _ _) +++
     (part077 _ _ _ +++
     part076 _ _ _ _ _ _ _)) +++
     ((part075 _ +++
@@ -113,7 +114,7 @@ Proof.
     part046 _ _) +++
     (part045 _ _ +++
     part044 _ _ _ _ _ (forever (neg Bell14.TM2.nonhalt)))) +++
-    ((part043 _ _ _ _ _ +++
+    ((part043 _ _ _ _ (one (pos FibStackHalt.TM2.halt) eq_refl) +++
     part042 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _) +++
     (part041 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ +++
     part040 _ _ _ _))) +++
@@ -151,7 +152,7 @@ Proof.
     part008))) +++
     (((part007 +++
     part006 _ _ _) +++
-    (part005 (forever (neg SuffixReturn.M151599.nonhalt)) _ _ _ _ +++
+    (part005 (forever (neg SuffixReturn.M151599.nonhalt)) _ _ (one (pos FibStackHalt.TM2.halt) eq_refl) _ +++
     part004 _)) +++
     ((part003 _ _ _ _ _ _ _ _ _ _ +++
     part002 _ _ _ (forever (neg Bouncer64598.M64598.nonhalt)) _ _ _ _ _) +++
