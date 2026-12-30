@@ -173,7 +173,7 @@ Each target builds its prerequisites and reuses existing compiled files.
 | Size | Command | Theorem | Remaining cases |
 | --- | --- | --- | --- |
 | BB(6) | `make -jN bb6-stage3` | [`bb6_from_stage3`](verify/BB6Stage3.v) | [440 subtrees](verify/BB6Holdouts.v) |
-| BB(2,5) | `make -jN bb25-holdouts` | [`bb25_from_35_holdouts`](verify/Enumerate25Holdouts.v) | 35 machines |
+| BB(2,5) | `make -jN bb25-holdouts` | [`bb25_from_34_holdouts`](verify/Enumerate25Holdouts.v) | 34 machines |
 | BB(3,3) | `make -jN bb33-holdouts` | [`bb33_from_four_holdouts`](verify/Enumerate33Holdouts.v) | 4 machines |
 
 For BB(6), you can also stop at either intermediate stage:

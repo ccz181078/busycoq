@@ -7,7 +7,7 @@ Local Open Scope list_scope.
 Local Open Scope nat_scope.
 Local Close Scope sym_scope.
 
-Definition holdouts35 : list string :=
+Definition holdouts34 : list string :=
   ["1RB2LA4RA1LA3LA_0LA3RB3LB2RB---";
    "1RB2LA3LA4RA1LA_0LA3LB3RB1RB---";
    "1RB2LA4RA1LA3LA_0LA2RB3RB2LB---";
@@ -36,7 +36,6 @@ Definition holdouts35 : list string :=
    "1RB2RB3LA4LA1LA_2LB3RA---4RA1RB";
    "1RB---4RB2RB4LA_2LB3LA3LB0RA0RB";
    "1RB---3LB4RB0LA_2LB3LA3RB4RA0RA";
-   "1RB---3RA2LA2RB_2LB3LA4LB4RA0RA";
    "1RB4LA1RA1RB1LA_2LB3LA---4RA2RB";
    "1RB3LA1LA1RA3RA_2LB2RA---4RB1LB";
    "1RB3LA1LA1RA1RA_2LB2RA---4RB1LB";
@@ -44,7 +43,7 @@ Definition holdouts35 : list string :=
    "1RB---4LB0LA4RA_2LB2LA3RA4LB0RB";
    "1RB---0RB0LA2RA_2LB2LA3RA4LB0LB"].
 
-Local Lemma one_hole_each : Forall (fun s => missing (TM_from_str s) = 1) holdouts35.
+Local Lemma one_hole_each : Forall (fun s => missing (TM_from_str s) = 1) holdouts34.
 Proof. repeat constructor. Qed.
 
 Local Definition batch_sizes : list nat := List.repeat 104 64.
@@ -53,15 +52,15 @@ Local Lemma frontier_fits :
   List.length (fst q_0) <= fold_right Nat.add 0 batch_sizes.
 Proof. apply Nat.leb_le. native_check_eq. Qed.
 
-Lemma unresolved_exact : unresolved certificates holdout_list = holdouts35.
+Lemma unresolved_exact : unresolved certificates holdout_list = holdouts34.
 Proof.
   rewrite (holdout_chunks _ frontier_fits).
   native_check_eq.
 Qed.
 
-Theorem bb25_from_35_holdouts :
-  Forall (fun s => decided (TM_from_str s)) holdouts35 ->
+Theorem bb25_from_34_holdouts :
+  Forall (fun s => decided (TM_from_str s)) holdouts34 ->
   forall tm, I.halts tm I.c0 \/ ~ I.halts tm I.c0.
-Proof. exact (reduce_to_holdouts certificates holdouts35 unresolved_exact one_hole_each). Qed.
+Proof. exact (reduce_to_holdouts certificates holdouts34 unresolved_exact one_hole_each). Qed.
 
-Print Assumptions bb25_from_35_holdouts.
+Print Assumptions bb25_from_34_holdouts.
