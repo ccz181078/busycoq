@@ -1,0 +1,11 @@
+[SVPQ][0-9]*.v
+!P17.v
+Count.v
+Halt.v
+*.bin
+*.mk
+*.goals
+*.words
+*.ck
+*.ck.final
+search
