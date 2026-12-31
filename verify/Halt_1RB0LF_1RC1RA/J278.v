@@ -1,0 +1,4 @@
+From BusyCoq.Halt_1RB0LF_1RC1RA Require Import Runner.
+From BusyCoq.Halt_1RB0LF_1RC1RA Require Cuts.
+Lemma ok : run_seg Cuts.z278 Cuts.b278 Cuts.z279 Cuts.b279 = true.
+Proof. native_cast_no_check (eq_refl true). Qed.

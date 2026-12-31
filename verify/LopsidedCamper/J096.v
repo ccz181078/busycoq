@@ -1,0 +1,5 @@
+From Coq Require Import Uint63 NArith.
+From BusyCoq.LopsidedCamper Require Import Fast.
+Local Open Scope uint63_scope.
+Lemma ok : prog 549755813888%N (Go 214734354057607 1 22760157813912) = Go 127264274369113 1 112704138553441.
+Proof. native_cast_no_check (eq_refl (Go 127264274369113 1 112704138553441)). Qed.
