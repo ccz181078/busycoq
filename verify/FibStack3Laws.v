@@ -212,8 +212,6 @@ Proof.
   intros (e & us & h0 & h) (e' & us' & k0 & k). exists (e+e'), (us ++ map (Nat.add e) us').
   split; [intro c; rewrite (h0 c), (k0 c); reflexivity|]. eapply GoU_trans; eassumption.
 Qed.
-Lemma Go_app u m x m' x' l l' : Go u m x l m' x' l' -> forall y, Go u m x (l ++ y) m' x' (l' ++ y).
-Proof. intros (e & us & h0 & h) y. exists e, us. split; [exact h0|]. apply GoU_app, h. Qed.
 (* the rounds alone *)
 Lemma Go_rounds u m x m' x' l l' : Go u m x l m' x' l' -> forall z N, exists w N', Rounds [[m, x, l ++ z, N]] [[m',
     x', l' ++ (z ++ w), N']].
@@ -377,8 +375,6 @@ Proof.
 Qed.
 Lemma Go_up u m x l : v m + 2 <= x -> Go u m x l (S m) (x - v m - 1) l.
 Proof. intro h. apply (GoU_go 1), GoU_up, h. Qed.
-Lemma Go_turns u m x l k : 1 <= x -> x + 2*k <= v (S (S m)) + 1 -> Go u (S (S m)) x l (S (S m)) (x+2*k) l.
-Proof. intros h1 h2. apply (GoU_go (3*k)), GoU_turns; assumption. Qed.
 Lemma Go_eat u m a l : Go u (S m) (v (S m)) (a :: l) (S (S m)) (a+1) l.
 Proof. apply (GoU_go 2), GoU_eat. Qed.
 
@@ -530,14 +526,6 @@ Lemma Go_zero u m a l : ~ Bad (S m) a -> (u = false -> a <= v (S (S (S (S m)))))
 Proof.
   intros h hu. eexists _, _. split; [|apply GoU_zero, h].
   intro e. specialize (hu e). rewrite (proj2 (Nat.ltb_ge _ _)) by lia. reflexivity.
-Qed.
-(* the fatal block *)
-Lemma Go_fatal u m x m' a l l' : Go u m x l (S m') (v (S m') + 1) (a :: l') -> 2 * v (S (S (S (S m')))) <= a ->
-  forall z N, exists t, Rounds [[m, x, l ++ z, N]] t /\ Fatal t.
-Proof.
-  intros h ha z N. destruct (Go_rounds _ _ _ _ _ _ _ h z N) as (w & N' & r).
-  eexists. split; [exact r|]. replace a with (2 * v (S (S (S (S m')))) + (a - 2 * v (S (S (S (S m')))))) by lia.
-  apply fatal_.
 Qed.
 
 (** ** Reading blocks nobody knows *)

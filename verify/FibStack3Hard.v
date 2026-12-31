@@ -9,11 +9,11 @@ Proof. intros ->. unfold W. destruct (Nat.leb_spec (S k) k), (Nat.eqb_spec (S k)
 
 (* a first block of v (m+1) - 1: the second pass ends one level lower *)
 Lemma low m a r N : pos r -> 1 <= a -> 3 <= N -> S a = v (S m) ->
-  X m (v m + 1) (a::r) N -->+ X m (v m + 2) (S a :: (r ++ [S N]) ++ [2*(N + a + sum r) + 1 + sum (r ++ [S N])])
+  X m (v m + 1) (a::r) N -->* X m (v m + 2) (S a :: (r ++ [S N]) ++ [2*(N + a + sum r) + 1 + sum (r ++ [S N])])
     (2*(N + a + sum r) + 1 + sum (r ++ [S N]) + (v m + 1) + sum (S a :: r ++ [S N])).
 Proof.
   intros Hr Ha HN Hv. pose proof (pos_app r N Hr) as Hr2. pose proof (v_le m).
-  follow11' (used m a r N Hr Ha HN). set (N2 := N + a + sum r). assert (HN2 : 1 <= N2) by lia.
+  follow (used m a r N Hr Ha HN). set (N2 := N + a + sum r). assert (HN2 : 1 <= N2) by lia.
   rewrite <-Hv. replace (S a) with (a+1) at 1 by lia. rewrite split_D.
   replace (P a (S_ (Yt (r++[S N]) N2))) with (P (a+O) (S_ (Yt (r++[S N]) N2))) by (f_equal; f_equal; lia).
   follow (zigST a 1 O O (Dl 1 (rest (S m))) (S_ (Yt (r++[S N]) N2))).
@@ -28,15 +28,15 @@ Qed.
 
 (* a first block of v (m+3) - 2: the round ends one level higher *)
 Lemma top m a r N : pos r -> 3 <= N -> a + 2 = v (S (S (S m))) ->
-  X m (v m + 1) (a::r) N -->+ X (S m) 1 (S a :: r3 a r N ++ [2 * N3 m a r N + 1 + sum (r3 a r N)])
+  X m (v m + 1) (a::r) N -->* X (S m) 1 (S a :: r3 a r N ++ [2 * N3 m a r N + 1 + sum (r3 a r N)])
     (2 * N3 m a r N + 1 + sum (r3 a r N) + sum (S a :: r3 a r N)).
 Proof.
   intros Hr HN Ha. pose proof (v_le m). pose proof (v_le (S m)).
   assert (Hr3 : pos (r3 a r N)) by (apply pos_app, pos_app, Hr).
-  follow11' (hard_trips m a r N Hr HN ltac:(vlia)).
+  follow (hard_trips m a r N Hr HN ltac:(vlia)).
   rewrite W_mid by vlia. rewrite P_add. replace (v (S m) + 1 + S (a - v (S m) - 1)) with (S a) by vlia.
-  follow (progress_evstep _ _ _ (up_pass m 1 _ _ (trip_S _ _ (trip_P (S a) _ _ (trip_V (r3 a r N) (N3 m a r N) Hr3
-      ltac:(unfold N3; lia)))))).
+  follow (up_pass m 1 _ _ (trip_S _ _ (trip_P (S a) _ _ (trip_V (r3 a r N) (N3 m a r N) Hr3
+      ltac:(unfold N3; lia))))).
   follow (finish_ (S m) O (S a :: r3 a r N) (2 * N3 m a r N + 1 + sum (r3 a r N)) ltac:(constructor; [lia|exact Hr3])
       ltac:(unfold N3; lia)).
   done_.
@@ -148,11 +148,11 @@ Qed.
 
 (* a first block of exactly v (m+1): it merges with the next block *)
 Lemma merge m n r r' N : pos r -> 3 <= N -> r ++ [S N] = S n :: r' ->
-  X m (v m + 1) (v (S m) :: r) N -->+ X m (v m + 2) (v (S m) + 1 + S n :: r') (N + v (S m) + sum r + v (S m) + v m + 4).
+  X m (v m + 1) (v (S m) :: r) N -->* X m (v m + 2) (v (S m) + 1 + S n :: r') (N + v (S m) + sum r + v (S m) + v m + 4).
 Proof.
   intros Hr HN Hn. pose proof (v_pos m) as Hw. pose proof (v_le m). pose proof (pos_app r N Hr) as Hr2. rewrite Hn in
       Hr2.
-  follow11' (used m (v (S m)) r N Hr ltac:(lia) HN). rewrite Hn.
+  follow (used m (v (S m)) r N Hr ltac:(lia) HN). rewrite Hn.
   pose proof (v_SS m) as e2. remember (v (S m)) as w eqn:Ew. set (N2 := N + w + sum r).
   replace (P w (S_ (Yt (S n :: r') N2))) with (P (w+O) (S_ (Yt (S n :: r') N2))) by (f_equal; f_equal; lia).
   follow (zigST w 1 O O (rest (S m)) (S_ (Yt (S n :: r') N2))).
@@ -180,15 +180,15 @@ Qed.
 
 (* a first block of v (m+3) - 1: it merges with the next block, one level up *)
 Lemma mergeTop m a n r r' N : pos r -> 3 <= N -> a + 1 = v (S (S (S m))) -> r3 a r N = S n :: r' ->
-  X m (v m + 1) (a::r) N -->+ X (S m) 1 (a + 1 + S n :: r') (N3 m a r N + a + 3).
+  X m (v m + 1) (a::r) N -->* X (S m) 1 (a + 1 + S n :: r') (N3 m a r N + a + 3).
 Proof.
   intros Hr HN Ha Hn. pose proof (v_le m). pose proof (v_le (S m)).
   assert (Hr3 : pos (r3 a r N)) by (apply pos_app, pos_app, Hr). rewrite Hn in Hr3.
-  follow11' (hard_trips m a r N Hr HN ltac:(vlia)).
+  follow (hard_trips m a r N Hr HN ltac:(vlia)).
   rewrite W_in by vlia. replace (a - v (S m) - 1 - (v (S m) + v m + 2)) with O by vlia.
   rewrite P_add. replace (v (S m) + 1 + (v (S m) + v m + 2)) with a by vlia. rewrite Hn.
-  follow (progress_evstep _ _ _ (up_pass m 1 _ _ (trip_S _ _ (trip_P a _ _ (trip_TS (S n :: r') (N3 m a r N) Hr3
-      ltac:(unfold N3; lia)))))).
+  follow (up_pass m 1 _ _ (trip_S _ _ (trip_P a _ _ (trip_TS (S n :: r') (N3 m a r N) Hr3
+      ltac:(unfold N3; lia))))).
   set (N3' := N3 m a r N).
   destruct a as [|a']; [vlia|].
   change (Dl (S (v (S m))) (rest (S m))) with (Dl 1 (Dl (v (S m)) (rest (S m)))).
@@ -226,13 +226,13 @@ Lemma e1 L r N : pos r -> 1 <= N ->
 Proof. intros Hr HN. destruct (Yt_pos r N Hr HN) as (Y & E & _). rewrite E. exact (g_e1 L ([0;1;0;0] *> Y)). Qed.
 
 Lemma exact_start m n r N : pos r -> 1 <= n -> 3 <= N ->
-  X m (v m + 1) (v (S m) + 1 :: n :: r) N -->+ LT (Ml (Dl (v m) (rest m)))
+  X m (v m + 1) (v (S m) + 1 :: n :: r) N -->* LT (Ml (Dl (v m) (rest m)))
    (P (v m + 2) (S_ (P (v (S m) + 1) (S_ (W n ((r ++ [S N]) ++ [S (N + (v (S m) + 1) + sum (n::r))])
      (N + (v (S m) + 1) + sum (n::r) + sum (n :: r ++ [S N])) (v (S (S m)))))))).
 Proof.
   intros Hr Hn HN. assert (Hr1 : pos (n::r)) by (constructor; assumption).
   pose proof (pos_app _ N Hr1) as Hr2. pose proof (v_le m). pose proof (v_pos m) as Hw. pose proof (v_SS m) as e2.
-  follow11' (used m (v (S m) + 1) (n::r) N Hr1 ltac:(lia) HN).
+  follow (used m (v (S m) + 1) (n::r) N Hr1 ltac:(lia) HN).
   set (N2 := N + (v (S m) + 1) + sum (n::r)). set (Y0 := S_ (Yt ((n::r)++[S N]) N2)).
   fit (zigST (v (S m)) 1 O 1 (rest (S m)) Y0).
   fit (pass m (S (v (S m))) (S (S (v m))) _ _ ltac:(lia) ltac:(lia) (trip_S _ _ (trip_P (v (S m)) _ _ (trip_T O Y0)))).
@@ -260,11 +260,11 @@ Proof.
 Qed.
 
 Lemma wlow m n r N : pos r -> 1 <= n -> 3 <= N -> n + 2 <= v (S (S m)) ->
-  X m (v m + 1) (v (S m) + 1 :: n :: r) N -->+ X m (v m + 2) (v (S m) + 1 :: S n :: r ++ [S N] ++ [N + (v (S m) + 1) +
+  X m (v m + 1) (v (S m) + 1 :: n :: r) N -->* X m (v m + 2) (v (S m) + 1 :: S n :: r ++ [S N] ++ [N + (v (S m) + 1) +
       n + sum r + 1])
     (6*N + 6*sum r + 4*n + 4*(v (S m) + 1) + v m + 4).
 Proof.
-  intros Hr Hn HN Hc. pose proof (v_SS m). follow11' (exact_start m n r N Hr Hn HN). rewrite W_end by lia.
+  intros Hr Hn HN Hc. pose proof (v_SS m). follow (exact_start m n r N Hr Hn HN). rewrite W_end by lia.
   replace (r ++ [S N] ++ [N + (v (S m) + 1) + n + sum r + 1]) with ((r ++ [S N]) ++ [S (N + (v (S m) + 1) + sum
       (n::r))])
     by (rewrite <-app_assoc; cbn [List.app]; repeat f_equal; rewrite sum_cons; lia).
@@ -278,20 +278,20 @@ Qed.
 Notation N2e N w n r := (N + (w + 1) + sum (n::r)).
 Notation N3e N w n r := (N2e N w n r + sum (n :: r ++ [S N])).
 Lemma exact_far m n k r N : pos r -> 3 <= N -> n = v (S (S m)) + S (S k) ->
-  X m (v m + 1) (v (S m) + 1 :: n :: r) N -->+ LT (Ml (Dl (v (S m)) (rest (S m))))
+  X m (v m + 1) (v (S m) + 1 :: n :: r) N -->* LT (Ml (Dl (v (S m)) (rest (S m))))
    (P 1 (S_ (P (S (v (S m))) (S_ (P (1 + v (S (S m))) (W (S k)
      (((r ++ [S N]) ++ [S (N2e N (v (S m)) n r)]) ++ [S (N3e N (v (S m)) n r)])
      (N3e N (v (S m)) n r + sum (S k :: (r ++ [S N]) ++ [S (N2e N (v (S m)) n r)]))
      (v (S (S (S m)))))))))).
 Proof.
   intros Hr HN Hk. pose proof (v_SS m) as e2. pose proof (v_SS (S m)) as e3. pose proof (v_le m).
-  follow11' (exact_start m n r N Hr ltac:(lia) HN). rewrite W_in by lia. replace (n - v (S (S m))) with (S (S k)) by
+  follow (exact_start m n r N Hr ltac:(lia) HN). rewrite W_in by lia. replace (n - v (S (S m))) with (S (S k)) by
       lia.
   set (N2 := N2e N (v (S m)) n r). set (N3 := N2 + sum (n :: r ++ [S N])). set (r5 := (r ++ [S N]) ++ [S N2]).
   pose proof (pos_app _ N2 (pos_app r N Hr)) as Hr5. fold r5 in Hr5.
   set (c := v (S (S m))). set (w := v (S m)). set (Y5 := S_ (Yt r5 N3)).
-  follow (progress_evstep _ _ _ (up_pass m 1 _ _ (trip_S _ _ (trip_P (w + 1) _ _ (trip_S _ _ (trip_P c _ _ (trip_T (S
-      k) Y5))))))).
+  follow (up_pass m 1 _ _ (trip_S _ _ (trip_P (w + 1) _ _ (trip_S _ _ (trip_P c _ _ (trip_T (S
+      k) Y5)))))).
   rewrite P_add. replace (c+1) with (S c) by lia. replace (w+1) with (S w) by lia.
   set (R1 := Dl (v (S m)) (rest (S m))). change (Dl (S (v (S m))) (rest (S m))) with (Dl 1 R1).
   follow (s11 O R1 (S_ (P (S w) (S_ (P (S c) (T (P (S k) Y5))))))).
@@ -304,7 +304,7 @@ Proof.
   follow (s11 k (Dl c Lx) (S_ (Yt r5 (S N3)))).
   follow (conv (S k :: r5) (S N3) (0>>Ml (Dl c Lx)) ltac:(constructor; [lia|exact Hr5]) ltac:(lia)).
   follow (X_of_PT (Dl c Lx) (Yt ((S k::r5)++[S N3]) (S N3 - 1 + sum (S k :: r5)))).
-  follow (progress_evstep _ _ _ (mark (Dl c Lx) (Yt ((S k::r5)++[S N3]) (S N3 - 1 + sum (S k :: r5))))).
+  follow (mark (Dl c Lx) (Yt ((S k::r5)++[S N3]) (S N3 - 1 + sum (S k :: r5)))).
   set (r6 := r5 ++ [S N3]). pose proof (pos_app _ N3 Hr5) as Hr6. fold r6 in Hr6.
   set (N5 := S N3 - 1 + sum (S k :: r5)). change ((S k::r5)++[S N3]) with (S k :: r6).
   replace (T (Yt (S k :: r6) N5)) with (W (S k) r6 N5 O) by (rewrite W_in by lia; rewrite Nat.sub_0_r; reflexivity).
@@ -316,12 +316,12 @@ Proof.
 Qed.
 
 Lemma wnest m n r N : pos r -> 3 <= N -> v (S (S m)) + 2 <= n -> n + 3 <= v (S (S (S (S m)))) ->
-  X m (v m + 1) (v (S m) + 1 :: n :: r) N -->+ X (S m) 1 (v (S m) + 1 :: S n :: r ++ [S N] ++ [N + (v (S m) + 1) + n +
+  X m (v m + 1) (v (S m) + 1 :: n :: r) N -->* X (S m) 1 (v (S m) + 1 :: S n :: r ++ [S N] ++ [N + (v (S m) + 1) + n +
       sum r + 1]
     ++ [2*N + 2*n + 2*sum r + (v (S m) + 1) + 2]) (12*N + 10*n + 12*sum r + 7*(v (S m) + 1) + 9).
 Proof.
   intros Hr HN H1 H2. pose proof (v_SS m) as e2. pose proof (v_SS (S m)) as e3. pose proof (v_SS (S (S m))) as e4.
-  follow11' (exact_far m n (n - v (S (S m)) - 2) r N Hr HN ltac:(lia)). rewrite W_end by lia. rewrite P_add.
+  follow (exact_far m n (n - v (S (S m)) - 2) r N Hr HN ltac:(lia)). rewrite W_end by lia. rewrite P_add.
   set (k := n - v (S (S m)) - 2).
   replace (r ++ [S N] ++ [N + (v (S m) + 1) + n + sum r + 1] ++ [2*N + 2*n + 2*sum r + (v (S m) + 1) + 2]) with
     (((r ++ [S N]) ++ [S (N2e N (v (S m)) n r)]) ++ [S (N3e N (v (S m)) n r)])
@@ -341,10 +341,8 @@ Proof.
   eapply halts_evstep with (c' := [1;0;1;0;1;1] *> [0;1;0;1;1]^^(S q) *> [0;0;1;0] *> El (S (S p)) ([1;1] *> L) {{F}}>
       1>>Y).
   - apply halted_halts. reflexivity.
-  - follow (V0 L (P (S p) (S_ (P (S q) (T (1>>Y)))))).
-    follow (V1 (S p) L ([0;1;0;0] *> P q (T (1>>Y)))).
-    follow (crossA (S p + 1) ([1;1] *> L) ([1;0;1;0;1;0;1;0;0] *> P q (T (1>>Y)))).
-    replace (S p + 1) with (S (S p)) by lia. generalize (El (S (S p)) ([1;1] *> L)) as K; intro K.
+  - follow (low1 true (S p) L (P q (T (1>>Y)))). unfold block_in, frame.
+    generalize (El (S (S p)) ([1;1] *> L)) as K; intro K.
     es' q & K Y.
 Qed.
 Lemma trips_halt2 i : forall p q L Y, halts tm ([0;0;0] *> L {{A}}> P i (T ([0;1;0;0] *> P (S p) (S_ (P (S q) (T
@@ -379,10 +377,10 @@ Lemma exact_halts_a m n r N : pos r -> 3 <= N -> v (S (S (S (S (S m))))) <= S n 
 Proof.
   intros Hr HN Hn. pose proof (v_SS (S m)). pose proof (v_SS (S (S m))). pose proof (v_SS (S (S (S m)))). pose proof
       (v2_ge m).
-  eapply halts_evstep; [|apply progress_evstep, (exact_far (S m) n (n - v (S (S (S m))) - 2) r N Hr HN ltac:(lia))].
+  eapply halts_evstep; [|apply (exact_far (S m) n (n - v (S (S (S m))) - 2) r N Hr HN ltac:(lia))].
   rewrite W_in by lia. rewrite P_add.
   match goal with |- context [P (S ?k - ?c) (S_ ?Y)] => destruct (one_PS (S k - c) Y) as [Y' ->] end.
-  eapply halts_evstep; [|apply progress_evstep, mark].
+  eapply halts_evstep; [|apply mark].
   destruct (v (S (S m))) as [|[|[|n'] ] ] eqn:E2; try lia.
   match goal with |- context [P (1 + ?a + ?b) _] => replace (1 + a + b) with (S (a + b)) by lia end.
   apply halts_end2.
@@ -396,14 +394,14 @@ Proof.
       pose proof (v_pos m).
   assert (Hr1 : pos (n::r)) by (constructor; [lia|exact Hr]).
   set (a := v (S (S (S (S m))))).
-  eapply halts_evstep; [|apply progress_evstep, (hard_trips (S m) a (n::r) N Hr1 HN ltac:(unfold a; lia))].
+  eapply halts_evstep; [|apply (hard_trips (S m) a (n::r) N Hr1 HN ltac:(unfold a; lia))].
   rewrite W_in by (unfold a; lia). replace (a - v (S (S m)) - 1 - (v (S (S m)) + v (S m) + 2)) with 1%nat by (unfold
       a; lia).
   set (N3' := N3 (S m) a (n::r) N). set (r3' := r3 a (n::r) N). set (Y0 := S_ (Yt r3' N3')).
   assert (Hr3 : pos r3') by (apply pos_app, pos_app, Hr1). assert (HN3 : 3 <= N3') by (unfold N3', N3; lia).
   eapply halts_evstep; cycle 1.
-  { follow (progress_evstep _ _ _ (up_pass (S m) 1 _ _ (trip_S _ _ (trip_P (v (S (S m)) + 1) _ _ (trip_P (v (S (S m))
-      + v (S m) + 2) _ _ (trip_T O Y0)))))).
+  { follow (up_pass (S m) 1 _ _ (trip_S _ _ (trip_P (v (S (S m)) + 1) _ _ (trip_P (v (S (S m))
+      + v (S m) + 2) _ _ (trip_T O Y0))))).
     rewrite !P_add. change (P 0 Y0) with Y0.
     set (b := v (S (S m)) + v (S (S (S m)))).
     match goal with |- context [P ?x (T Y0)] => replace x with (S (S b)) by (unfold b; lia) end.
@@ -424,7 +422,7 @@ Proof.
     rewrite W_in by (unfold b, a in *; lia).
     apply evstep_refl. }
   match goal with |- context [P (n - ?c) (S_ ?Y)] => destruct (one_PS (n - c) Y) as [Y' ->] end.
-  cbn beta. eapply halts_evstep; [|apply progress_evstep, mark].
+  cbn beta. eapply halts_evstep; [|apply mark].
   destruct (v (S (S m))) as [|[|[|n'] ] ] eqn:E2; try lia.
   match goal with |- context [P ?x (S_ (P ?y (T _)))] => replace x with (S (S (x - 2))) by lia; replace y with (S (y -
       1)) by lia end.
@@ -474,7 +472,7 @@ Ltac pos_tac := unfold pos in *; repeat match goal with
   | |- le 1 _ => lia
   end; try assumption.
 
-Lemma hard s t : good s -> Hard s t -> good t /\ cfg s -->+ cfg t.
+Lemma hard s t : good s -> Hard s t -> good t /\ cfg s -->* cfg t.
 Proof.
   intros G H. destruct H; cbn [cfg good] in *; destruct G as [Hr HN].
   - inversion Hr as [|? ? Ha Hr']. split; [split; [pos_tac|lia]|]. apply low; assumption.
@@ -501,6 +499,6 @@ Proof.
   intros G (t & H & E). revert G. induction H as [s|s t u R _ IH]; intro G.
   - destruct E as [E|E]; [|apply exact_halts; assumption].
     destruct E. destruct G as [Hr HN]. inversion Hr. apply fatal; assumption.
-  - assert (Hs : good t /\ cfg s -->+ cfg t) by (destruct R as [R|R]; [apply next|apply hard]; assumption).
-    destruct Hs as [G' Hs]. eapply halts_evstep; [exact (IH E G')|apply progress_evstep, Hs].
+  - assert (Hs : good t /\ cfg s -->* cfg t) by (destruct R as [R|R]; [apply next|apply hard]; assumption).
+    destruct Hs as [G' Hs]. eapply halts_evstep; [exact (IH E G')|apply Hs].
 Qed.

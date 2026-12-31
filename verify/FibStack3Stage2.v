@@ -91,14 +91,14 @@ Proof.
   assert (Lo1 : V (a1 + 3*z + 1) < b).
   { assert (B2b : Bl lo hi F1 (u+0) (2*b)) by (rewrite Z.add_0_r; unfold Bl; cbn [fz]; rewrite Bu; split; lia).
     pose proof (sint_Sz C lo hi u z d F1 0 (2*b) OK u0 (Z.le_refl 0) Sh B2b) as S.
-    pose proof (c_gt2 C e E HE eq_refl (oD _ _ _ OK) (ot2 _ _ _ OK) (oL2 _ _ _ OK) _ _ (a1 + 3*z + 1) S ltac:(lia)) as
+    pose proof (c_gt2 (Rr:=par_reader Dead R κ) C e E HE eq_refl (oD _ _ _ OK) (ot2 _ _ _ OK) (oL2 _ _ _ OK) _ _ (a1 + 3*z + 1) S ltac:(lia)) as
       K.
     unfold sh in K. cbn [fst] in K. pose proof (div_level (fst (sint C d F1 0) - t2 C - e) (cD C) (a1+1) D0 ltac:(unfold
       a1; lia)).
     specialize (K ltac:(lia)). lia. }
   assert (Lo2 : V (a2 + 3*z + 1) < y).
   { pose proof (sint_Sz C lo hi u z d F3 0 y OK u0 (Z.le_refl 0) Sh ltac:(now rewrite Z.add_0_r)) as S.
-    pose proof (c_gt C e E HE eq_refl (oD _ _ _ OK) _ _ (a2 + 3*z + 1) S ltac:(lia)) as K.
+    pose proof (c_gt (Rr:=par_reader Dead R κ) C e E HE eq_refl (oD _ _ _ OK) _ _ (a2 + 3*z + 1) S ltac:(lia)) as K.
     unfold sh in K. cbn [fst] in K. pose proof (div_level (fst (sint C d F3 0) - e) (cD C) (a2+1) D0 ltac:(unfold a2;
       lia)).
     specialize (K ltac:(lia)). lia. }
@@ -500,7 +500,7 @@ Proof.
       rewrite Hf, !Z.odd_add, OF, <-(bs_par _ _ _ _ Blr).
       rewrite list_sum_app, Nat2Z.inj_add, (list_sum_len D1 Pd1), <-EU, (list_sum_len _ PU).
       rewrite !Z2Nat.id by lia. change (Z.of_nat 3) with 3. change (Z.of_nat 1) with 1. rewrite !Z.odd_add.
-      rewrite (pv_V C E ltac:(lia)) by lia. cbn [Z.odd].
+      rewrite pv_V by lia. cbn [Z.odd].
       destruct (Z.odd m), (pvZ (m+1)), (Z.odd (val (y_f y))), (Z.odd (sm (map val U))), (Z.odd (sm D1)),
         (Z.odd (sm qa)), (Z.odd (sm qb)), qF, (Z.odd (sm lr)); reflexivity. }
   specialize (DA (NL lr) N'). cbn [List.app] in DA. rewrite <-!app_assoc in *. exact DA.

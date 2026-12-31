@@ -36,7 +36,7 @@ Proof.
   specialize (W s Hs). apply orb_true_iff in W as [W|W].
   - intro P. exfalso. cbn [fold_right] in P. rewrite Z.add_0_r, Z.odd_add in P.
     replace (fst s + 3*z + 1) with (fst s + 1 + 3*z) in P by ring.
-    rewrite !Z.odd_add, (pv_V C E HE), pv_shift, Hp, Z.odd_mul, Z2 in P by lia. cbn [Z.odd andb] in P.
+    rewrite !Z.odd_add, pv_V, pv_shift, Hp, Z.odd_mul, Z2 in P by lia. cbn [Z.odd andb] in P.
     rewrite xorb_false_r in P. rewrite negb_true_iff in W.
     destruct (Z.odd (fst s)), (snd s), (pvZ (fst s + 1)), κ, (Z.odd F); discriminate.
   - destruct (wz C e 1 (fst s) (snd s) false i) as [ [|]|] eqn:K; try discriminate.

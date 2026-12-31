@@ -155,30 +155,6 @@ Qed.
 (* the bound after segments; h e bounds 2^e hi *)
 Variable h : Z -> option Z.
 Hypothesis Hh : forall e y, 0 <= e -> h e = Some y -> HB e (Z.to_nat y).
-Fixpoint gsegs g (s:list seg) : option Z := match s with [] => Some g
-  | One f e _ :: s => match h (e+3) with Some y => gsegs (Z.max (g+3) y) s | None => None end
-  | Clm e k q :: s => if negb q && (0 <=? k) then match h (e+3*k) with Some y => gsegs (Z.max (g+4*k) y) s | None =>
-      None end
-    else None end.
-Lemma gsegs_ok : forall s g g' l, 0 <= g -> segs_ok s = true -> gsegs g s = Some g' -> Bs lo hi s l ->
-  0 <= g' /\ Grs (Z.to_nat g) (NL l) (Z.to_nat g').
-Proof.
-  induction s as [|[f e q|e k q] s IH]; intros g g' l Hg S K B; cbn [gsegs Bs segs_ok] in *.
-  - apply some_inj in K. subst g' l. split; [exact Hg|]. cbn [map Grs]. lia.
-  - destruct B as (b & l' & -> & B1 & _ & B3). apply andb_true_iff in S as [S0 S]. apply Z.leb_le in S0.
-    destruct (h (e+3)) as [y|] eqn:Y; [|discriminate]. apply Hh in Y; [|lia].
-    destruct (IH (Z.max (g+3) y) _ _ ltac:(lia) S K B3) as [G1 G2]. split; [exact G1|]. cbn [map Grs].
-    exists (Z.to_nat (Z.max (g+3) y)). split; [split; [right; lia|]|exact G2].
-    refine (Hb_mono _ _ _ _ _ _ Y); [|lia]. destruct (Bl_hi f e b 7 S0 ltac:(destruct f; cbn; lia) B1) as [b0 b1].
-    pose proof (pow_hi e S0). rewrite Z.pow_add_r by lia. change (2^3) with 8. lia.
-  - destruct B as (l1 & l2 & -> & B1 & B3). apply andb_true_iff in S as [S0 S]. apply Z.leb_le in S0.
-    destruct (negb q && _) eqn:Q; [|discriminate]. apply andb_true_iff in Q as [Q k0]. apply negb_true_iff in Q. subst
-        q.
-    apply Z.leb_le in k0. destruct (h (e+3*k)) as [y|] eqn:Y; [|discriminate]. apply Hh in Y; [|lia].
-    destruct (IH (Z.max (g+4*k) y) _ _ ltac:(lia) S K B3) as [G1 G2]. split; [exact G1|]. rewrite map_app.
-    refine (Grs_trans _ _ _ _ _ _ G2). apply (cl_grs (Z.to_nat k) e); try assumption; [|lia].
-    replace (e + 3 * Z.of_nat (Z.to_nat k)) with (e + 3*k) by lia. refine (Hb_mono _ _ _ _ (le_n _) _ Y). lia.
-Qed.
 End Bound.
 
 Section Hbound.

@@ -7,7 +7,7 @@ Ltac Zify.zify_post_hook ::= idtac.
 Open Scope Z_scope.
 Open Scope list_scope.
 Notation NL := (map Z.to_nat).
-Notation pvZ := FibStack3Read.pv.
+Notation pvZ := FibStackHalt.TM1.Writer.pv.
 
 (** ** The reader for halting states with a known parity *)
 Section Reader.
@@ -96,8 +96,8 @@ Definition Rdz (L:list Z) (s:Z*bool) := 2*E + 40 <= fst s + 3*z -> forall x, 1 <
 Lemma fits_climb m x l : 2 <= m -> pz l -> 1 <= x <= V m + 1 ->
   RD m (if eqb (Z.odd x) (pvZ m) then V m else V m + 1) l -> RD m x l.
 Proof.
-  intros H Hl Hx G. destruct (Z.eq_dec x (V m + 1)) as [->|N]; [|apply (r_climb' C E HE); try assumption; lia].
-  rewrite <-(pv_V C E HE) in G by lia. rewrite Z.odd_add in G. now destruct (Z.odd (V m)).
+  intros H Hl Hx G. destruct (Z.eq_dec x (V m + 1)) as [->|N]; [|apply (r_climb' C E); try assumption; lia].
+  rewrite <-pv_V in G by lia. rewrite Z.odd_add in G. now destruct (Z.odd (V m)).
 Qed.
 Lemma wz_ok i b (Ib : Sz (sh C z i) b) n : forall l p q x c r, 2*E + 40 <= l + 3*z -> 1 <= x <= V (l+3*z) + 1 -> Z.odd
     x = p ->
@@ -111,7 +111,7 @@ Proof.
   set (l0 := l + 3*z) in *. assert (Q0 : pvZ l = pvZ l0) by (unfold l0; now rewrite pv_shift).
   assert (Q1 : Z.odd (b + (c+1)) = negb q) by (rewrite Z.add_assoc, Z.odd_add, Hq; apply xorb_true_r).
   destruct (eqb p (pvZ l)) eqn:Q; rewrite Q0 in Q.
-  - apply some_inj in H. subst r. exists (c+1). repeat split; try lia; [exact Q1|]. intros L HL G.
+  - apply some_inj in H. subst r. exists (c+1). repeat split; try lia; try exact Q1. intros L HL G.
     replace (l+1+3*z) with (l0+1) in G by (unfold l0; ring).
     assert (pz (b+c::L)) by (constructor; [lia|exact HL]). apply fits_climb; try assumption; try lia.
     rewrite Hp, Q. apply (r_eats' C E); try assumption; try lia. now replace (b+c+1) with (b+(c+1)) by lia.
@@ -133,7 +133,7 @@ Proof.
       destruct r as [ [m' p']|].
       * destruct (K 1 ltac:(lia) eq_refl) as (c' & E' & H1 & H2 & H3 & H4).
         destruct (K 3 ltac:(lia) eq_refl) as (c1 & E1 & _ & _ & _ & H5). rewrite E1, <-E' in H5.
-        exists c'. repeat split; try lia; [exact H2|]. intros L HL G. apply Z0; [exact HL|]. intros x' [->| ->]; auto.
+        exists c'. repeat split; try lia; try exact H2. intros L HL G. apply Z0; [exact HL|]. intros x' [->| ->]; auto.
       * intros L HL. apply Z0; [exact HL|]. intros x' [->| ->]; [apply (K 1)|apply (K 3)]; try lia; auto.
     + destruct (_ <=? _) eqn:F' in H; [|discriminate]. apply some_inj in H. subst r. apply Z.leb_le in F'.
       intros L HL. apply Cl; [exact HL|].

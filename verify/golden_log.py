@@ -10,7 +10,7 @@ A small V, such as 20000, tries everything but K.v and H.v in about ten minutes.
   W{j}.v L{j}.v  the powers for it, the last step (17 to 45 minutes, 9 to 13 GB each)
   R.v            log_φ 2 from the five series (13 minutes, 12 GB)
   E{j}.v F.v     the pieces put together: F.ok bounds log_φ 2 (9 GB)
-  K.v H.v        the run up to the halt (51 minutes, 12 GB), and H.halt3 : halts (machine M3) c0
+  K.v H.v        the run up to the halt (51 minutes, 12 GB), and H.halt3 : halts tm3 c0
 The numbers written here need no trust: Coq checks them."""
 import math,os,re,subprocess,sys,time
 try: from gmpy2 import mpz,isqrt
@@ -170,7 +170,7 @@ LIM="[605;607;272334757;272334759;272334775;272334777;272334779;272335086]"
 def halt_files(d,V):
   c=f"check3 fmul (Z.to_nat 100000) {LIM} 27 97 432 200 100 (Z.to_nat 100000) (Z.to_nat 1000000) 100 400 200 100\n  {54*(V-2)} (Bp (un Dl)) = true"
   open(f'{d}/K.v','w').write(HK%''+f"Lemma ok : {c}.\nProof. native_cast_no_check (eq_refl true). Time Qed.\n")
-  open(f'{d}/H.v','w').write(HK%' F K'+"Theorem halt3 : halts (machine M3) c0.\nProof. refine (check3_ok' fmul _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ fmul_ok _ F.ok K.ok); reflexivity. Qed.\nPrint Assumptions halt3.\n")
+  open(f'{d}/H.v','w').write(HK%' F K'+"Theorem halt3 : halts tm3 c0.\nProof. refine (check3_ok' fmul _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ fmul_ok _ F.ok K.ok); reflexivity. Qed.\nPrint Assumptions halt3.\n")
 def write_files(d,V):
     t0=time.time(); os.makedirs(d,exist_ok=True); say=lambda *a:print(*a,round(time.time()-t0,1),flush=True)
     series_files(V,d,range(5),say); quotient_files(V,d,say); joined_files(d,range(5))

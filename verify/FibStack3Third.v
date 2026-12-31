@@ -12,7 +12,7 @@ Notation natB x := (Z.to_nat (val x)).
 (** ** The start: four rounds on, in the form of the exact run *)
 Definition x4 := {| xm := 3; x0 := ($6)%B; x1 := ($11)%B; xj := ($1)%B; xS := ($13283)%B; xn := 10;
   xF := map bz [4;6;12;28;53;309;417;832;4978]; xA := []; xB := [pO ($6644)%B] |}.
-Lemma x4_ok : xok (first M3) x4.
+Lemma x4_ok : xok FibStack3.start x4.
 Proof.
   assert (I : XI (0,$0,$1,$2,map bz [1;3;6],$10)%B) by (unfold XI; cbn [map]; vals; repeat split; try lia; pzs).
   destruct (itn xstep 4 (0,$0,$1,$2,map bz [1;3;6],$10)%B) as [t|] eqn:E; [|vm_compute in E; discriminate].

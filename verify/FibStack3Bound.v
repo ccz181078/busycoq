@@ -254,11 +254,6 @@ End Steps.
 (** ** Neighbours and the bound along the queue *)
 Lemma Tn_app y : forall w t a, Tn t a (w ++ y) -> Tn t a w.
 Proof. induction w as [|c w IH]; intros t a h; [exact I|]. destruct h as (t' & h1 & h2 & h3). exists t'. auto. Qed.
-Lemma Tn_pos w : forall t a, Tn t a w -> 1 <= a -> forall c, In c w -> 1 <= c.
-Proof.
-  induction w as [|d w IH]; intros t a h ha c hc; [destruct hc|]. destruct h as (t' & h1 & _ & h3).
-  destruct (Rat_pos _ _ (Tg_rat _ _ _ _ h1) ha) as [hd _]. destruct hc as [->|hc]; [exact hd|exact (IH _ _ h3 hd c hc)].
-Qed.
 (* the last block of a chain is half of the total, so that more blocks can follow *)
 Lemma Ch_tn (Pr : nat -> Prop) St w' : (forall c, Pr c -> Far c) -> (forall d, Half d St -> Tn 0 d w') ->
   forall w t b, Ch Pr t b w St -> Tn t b (w ++ w').
@@ -275,8 +270,6 @@ Proof.
   induction l as [|a l IH]; intros g h k; [exact (Grs_left _ _ _ _ h k)|]. destruct h as (g2 & h1 & h2). exists g2.
       auto.
 Qed.
-Lemma Grs_right g g' g2 l : Grs g l g' -> g' <= g2 -> Grs g l g2.
-Proof. intros h k. rewrite <-(app_nil_r l). exact (Grs_trans g' g2 [] l g h k). Qed.
 Lemma v_4 h a : 4 * a + 20 <= v h -> 4 * (4 * a) + 20 <= v (3 + h).
 Proof.
   intro k. assert (6 <= h) by (destruct (Nat.le_gt_cases 6 h) as [|c]; [assumption|]; pose proof (v_mono h 5

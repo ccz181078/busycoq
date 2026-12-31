@@ -275,7 +275,7 @@ Proof.
     { unfold fine_st. cbn [vs fst snd]. split; [apply Q|]. split; [exact YJ|]. split; [lia|exact Y]. }
     destruct (IH _ _ S F' K) as [F2 K2]. split; [exact F2|]. intros l L (b & l' & -> & B1 & B2 & B) HL RL.
     specialize (K2 _ _ B HL RL). apply (proj2 Q [b] (l'++L)); [exists b; auto| |exact K2].
-    apply Forall_app. split; [exact (Bs_pz c lo hi 0 e jf H _ _ S B)|exact HL].
+    apply Forall_app. split; [exact (Bs_pz c lo hi 0 H _ _ S B)|exact HL].
   - destruct (_ && _) eqn:Hk; [|discriminate]. vals. rewrite andb_true_iff, !Z.leb_le in Hk. destruct Hk as [Hi' Hk].
     destruct (climb _ _ _ _ _ _ _ _ _ _ _ _) as [r2|] eqn:R; [|discriminate].
     eapply (climb_ok c lo hi E e G0) in R; try eassumption.
@@ -283,7 +283,7 @@ Proof.
       split; [exact F3'|].
       intros l L (l1 & l2 & -> & B1 & B) HL RL. specialize (K2 _ _ B HL RL). rewrite <-app_assoc.
       apply (proj2 Q l1 (l2++L) B1); [|exact K2]. apply Forall_app.
-        split; [exact (Bs_pz c lo hi 0 e jf H _ _ S B)|exact HL].
+        split; [exact (Bs_pz c lo hi 0 H _ _ S B)|exact HL].
     + intros. exfalso. eapply no_jump. eassumption.
     + unfold fine_st. cbn [vs fst snd]. split; [exact G|]. split; [exact HI|]. split; [lia|exact Y].
     + cbn [fst snd]. rewrite (mv_iv c y' _ _ Y). vals. reflexivity.
@@ -332,7 +332,7 @@ Proof.
     rewrite Z.add_0_r, Z.add_0_l in D4. apply X4; [pzs|]. apply D4; [constructor|].
     cbn [RD Rr law_reader]. unfold RL. cbn [map]. apply FibStack3Laws.Go_refl. }
   assert (Hy2 : pz [val y]) by (constructor; [lia|constructor]).
-  assert (Pp : pz (pcs (pb ++ [pO y1]))) by exact (Bs_pz c lo hi 0 e jf H _ _ S B2).
+  assert (Pp : pz (pcs (pb ++ [pO y1]))) by exact (Bs_pz c lo hi 0 H _ _ S B2).
   pose proof (K2 _ _ B2 Hy2 Last _ z C1 C2 B1) as K3. specialize (C4 (pcs (pb ++ [pO y1]) ++ [val y]) (proj2 (Forall_app
     _ _ _) (conj Pp Hy2)) K3).
   cbn [RD Rr law_reader] in C4. unfold RL in C4. rewrite pcs_app, <-app_assoc in C4. split; [exact Ha|].
