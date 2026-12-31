@@ -78,7 +78,7 @@ Proof.
     part082 _) +++
     (part081 _ _ _ +++
     part080 _ _ _ _ _ _)))) +++
-    ((((part079 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ +++
+    ((((part079 (one (decided_at 5 D eq_refl) eq_refl) _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ +++
     part078 _ _ _ _ _ _ _ (one (pos FibStackHalt.TM1.halt) eq_refl) _ _) +++
     (part077 _ _ _ +++
     part076 _ _ _ _ _ _ _)) +++
@@ -144,7 +144,7 @@ Proof.
     part016 _ _)))) +++
     ((((part015 _ _ +++
     part014 _ _ _ _ _ _) +++
-    (part013 _ _ _ _ _ _ _ _ _ _ _ _ +++
+    (part013 _ (one (decided_at 4 D eq_refl) eq_refl) _ _ _ _ _ _ _ _ _ _ +++
     part012 _ _)) +++
     ((part011 _ _ _ (one (pos M_1RB0RF_1RC1RE_0LDHHH_1LE1LD_1RF0RF_0RA0LB.halt) eq_refl) _ _ _ _ _ +++
     part010 _ _ _ _) +++

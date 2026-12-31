@@ -3,6 +3,7 @@ COQC ?= coqc
 COQDEP ?= coqdep
 SOURCES := $(wildcard [A-Za-z_]*.v CounterClass1/*.v BigInt/*.v Enumerate62Parts/Slice*.v)
 SOURCES += $(wildcard M_1RB1LC_1LC1RD_1LA0LB_0RB1RE_1RF0RA_HHH0RC/*.v)
+SOURCES += $(wildcard Halt_1RB0LF_1RC1RA/*.v LopsidedCamper/*.v)
 .DEFAULT_GOAL := BB6Stage2.vo
 .DELETE_ON_ERROR:
 

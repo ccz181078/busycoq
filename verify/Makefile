@@ -64,7 +64,7 @@ bb6-holdouts: Makefile.bb6
 bb6-stage2:
 	$(MAKE) -f BB6Stage2.mk BB6Stage2.vo
 
-# Also discharge the three expensive assumptions of stage 2.
+# Also discharge the expensive assumptions of stage 2.
 bb6-stage3:
 	$(MAKE) -f BB6Stage2.mk BB6Stage3.vo
 
