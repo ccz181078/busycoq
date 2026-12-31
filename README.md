@@ -18,12 +18,12 @@ or replaced with an ordinary transition. For 108 roots more than one
 transition is missing, so deciding the root alone need not suffice.
 
 [Stage 2](verify/BB6Stage2.v) reduces these roots to
-[437 holdout subtrees](verify/BB6Holdouts.v) **assuming** that the halting
+[436 holdout subtrees](verify/BB6Holdouts.v) **assuming** that the halting
 problem is decided for [six additional machines](verify/BB6Increment.v).
 Its theorem is `bb6_from_stage2 : IncrementDecided -> FinalCorrect`.
 [Stage 3](verify/BB6Stage3.v) discharges that premise using
 [six long halting proofs](verify/BB6Paid.v). The resulting theorem
-`bb6_from_stage3 : FinalCorrect` requires only the 437 holdout subtrees.
+`bb6_from_stage3 : FinalCorrect` requires only the 436 holdout subtrees.
 
 Including individual proofs, the formal reductions for [BB(2,5)](verify/Enumerate25Holdouts.v)
 and [BB(3,3)](verify/Enumerate33Holdouts.v) leave 35 and 4 machines, respectively.
@@ -172,7 +172,7 @@ Each target builds its prerequisites and reuses existing compiled files.
 
 | Size | Command | Theorem | Remaining cases |
 | --- | --- | --- | --- |
-| BB(6) | `make -jN bb6-stage3` | [`bb6_from_stage3`](verify/BB6Stage3.v) | [437 subtrees](verify/BB6Holdouts.v) |
+| BB(6) | `make -jN bb6-stage3` | [`bb6_from_stage3`](verify/BB6Stage3.v) | [436 subtrees](verify/BB6Holdouts.v) |
 | BB(2,5) | `make -jN bb25-holdouts` | [`bb25_from_34_holdouts`](verify/Enumerate25Holdouts.v) | 34 machines |
 | BB(3,3) | `make -jN bb33-holdouts` | [`bb33_from_four_holdouts`](verify/Enumerate33Holdouts.v) | 4 machines |
 

@@ -7,7 +7,7 @@ From BusyCoq Require Import BB6Increment BB6Holdouts
   BB6Part00 BB6Part01 BB6Part02 BB6Part03 BB6Part04 BB6Part05 BB6Part06 BB6Part07.
 From BusyCoq Require BB6Pair BB6Stream Bell14 Bell22 Bouncer64598 Enumerate62Full.
 From BusyCoq Require Eqv_155 Eqv_BEC21 Fast162 M_1RB0LA_0LC0RA_1LA1LD_1LC0LE_1RF0LF_0RBHHH M_1RB0RF_1RC1RE_0LDHHH_1LE1LD_1RF0RF_0RA0LB SuffixReturn.
-From BusyCoq Require FibStackHalt.
+From BusyCoq Require FibStackHalt OddReturns.
 
 Local Infix "+++" := (@cover_append _ _) (at level 60, right associativity).
 
@@ -119,7 +119,7 @@ Proof.
     (part041 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ +++
     part040 _ _ _ _))) +++
     (((part039 _ _ +++
-    part038 _ _ _ _ _ _ _ _ _ _ _) +++
+    part038 _ _ _ _ _ _ _ _ (forever (neg OddReturns.nonhalt)) _ _) +++
     (part037 _ _ _ _ +++
     part036 _ _ (one (decided_at 3 D eq_refl) eq_refl) D _ _ _)) +++
     ((part035 _ _ _ _ _ _ _ _ _ _ _ _ D +++
