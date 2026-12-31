@@ -8,127 +8,16 @@ Open Scope list_scope.
 (** ** The rounds on integers *)
 Export FibStackHalt.TM1.Rounds(V, V_rec, V_ge, sm_nat, sm_app, sm_pz, V_rec1, V_S).
 Export FibStackHalt.TM1.Writer(pv, pv_V, fac(..), fz, Bl, Cl, seg(..), Bs, Bs_app, some_inj).
-(* what is shown of a state: a property that goes back over a round, for some also true at the fatal states *)
-Class Goal := { Shown : nat*nat*list nat*nat -> Prop; back : forall s t, Next s t -> Shown t -> Shown s }.
-Class Fat (G:Goal) := fat : forall s, Fatal s -> Shown s.
-Definition DM {G:Goal} m j r N := Shown (Z.to_nat m, Z.to_nat j, map Z.to_nat r, Z.to_nat N).
 Notation sm := (fold_right Z.add 0).
 Notation pz := (Forall (Z.le 0)).
-Lemma z_eq a b c d a' b' c' d' : a = a' -> b = b' -> c = c' -> d = d' -> (a:nat,b:nat,c:list nat,d:nat) = (a',b',c',d').
-Proof. congruence. Qed.
-Lemma Next_eq s t s' t' : Next s t -> s' = s -> t' = t -> Next s' t'.
-Proof. now intros H -> ->. Qed.
-Section Rules.
-Context {Gl : Goal}.
-Variables (m j a N : Z) (r : list Z).
-Hypothesis (Hm : 0 <= m) (Hj : 0 <= j) (Ha : 0 <= a) (HN : 0 <= N) (Hr : pz r).
-Let E := proj1 (sm_nat r Hr). Let E0 := proj2 (sm_nat r Hr).
-Let V0 := V_ge m. Let V1 := V_ge (m+1). Let R0 := V_rec m Hm. Let R1 := V_rec1 m Hm.
-Let N0 : v (Z.to_nat m) = Z.to_nat (V m). Proof. unfold V. now rewrite Nat2Z.id. Qed.
-Let N1 : v (S (Z.to_nat m)) = Z.to_nat (V (m+1)). Proof. unfold V. rewrite Nat2Z.id. f_equal. lia. Qed.
-Let N2 : v (S (S (Z.to_nat m))) = Z.to_nat (V (m+2)). Proof. unfold V. rewrite Nat2Z.id. f_equal. lia. Qed.
-Let N3' : v (S (S (S (Z.to_nat m)))) = Z.to_nat (V (m+3)). Proof. unfold V. rewrite Nat2Z.id. f_equal. lia. Qed.
-Ltac go G rule := unfold DM in *; eapply back; [|exact G];
-  eapply Next_eq; [apply rule|..];
-  cbn [map]; rewrite ?map_app, ?sm_app in *; cbn [map fold_right] in *; try (apply z_eq);
-  rewrite ?N0, ?N1, ?N2, ?N3', ?list_sum_app, ?E in *; unfold FibStackHalt.TM1.Tape.N3;
-    rewrite ?N0, ?N1, ?N2, ?N3', ?list_sum_app, ?E in *; rewrite <-?app_assoc; cbn [List.app]; rewrite ?sum_cons;
-    change (list_sum []) with 0%nat; try lia; try solve [repeat (f_equal; try lia)].
-Lemma z_up : V m + 2 <= j -> DM (m+1) (j - V m - 1) (r++[N+1]) (N + j - V m - 1 + sm r) -> DM m j r N.
-Proof.
-  intros H G. go G (n_up (Z.to_nat m) (Z.to_nat (j - V m - 2)) (map Z.to_nat r) (Z.to_nat N)).
-Qed.
-(* from m+2 the level goes to m or m+1 *)
-Lemma z_down : j + 2 <= V (m+2) -> DM m (V (m+2) + j + 2) r (2*N + sm r + V (m+2) - j - 1) -> DM (m+2) j r N.
-Proof.
-  intros H G. replace (Z.to_nat (m+2)) with (S (S (Z.to_nat m))) in * by lia.
-  go G (n_down (Z.to_nat m) (Z.to_nat j) (Z.to_nat (V (m+2) - j - 2)) (map Z.to_nat r) (Z.to_nat N)).
-Qed.
-Lemma z_below : V (m+2) = j + 1 -> DM (m+1) (2 * V (m+2) - V m) (r++[2*N+1+sm r]) (2*N + 2 * sm r + 2 * V (m+2) - V m)
-  -> DM (m+2) j r N.
-Proof.
-  intros H G. go G (n_below (Z.to_nat m) (Z.to_nat j) (Z.to_nat (2*V (m+2) - V m - 1)) (map Z.to_nat r) (Z.to_nat N)).
-Qed.
-Lemma z_eat : DM m (V (m+2) + 1 + a) r (N + V (m+2) + 2) -> DM (m+1) (V (m+1)) (a::r) N.
-Proof. intro G. go G (n_eat (Z.to_nat m) (Z.to_nat a) (map Z.to_nat r) (Z.to_nat N)). Qed.
-Lemma z_bump : a + 2 <= V (m+2) -> DM m (V (m+2) + 1) (a+1::r++[N+1]) (3*N + 3*sm r + a + V (m+2)) ->
-  DM (m+1) (V (m+1) + 1) (a::r) N.
-Proof. intros H G. go G (n_bump (Z.to_nat m) (Z.to_nat a) (Z.to_nat (V (m+2) - a - 2)) (map Z.to_nat r) (Z.to_nat N)).
-  Qed.
-Lemma z_mid : V (m+1) + 2 <= a -> a + 3 <= V (m+3) -> DM m (V m + 2) (a+1::r++[N+1;N+a+sm r+1]) (6*N + 6*sm r + 4*a +
-  V m + 4) -> DM m (V m + 1) (a::r) N.
-Proof. intros H H' G. go G (n_mid (Z.to_nat m) (Z.to_nat a) (map Z.to_nat r) (Z.to_nat N)). Qed.
-Lemma z_upper : V (m+3) + 1 <= a -> a + 2 <= 2 * V (m+3) ->
-  DM (m+1) 1 (a+1::r++[N+1; N+a+sm r+1; 2*N+2*sm r+2*a+1-V (m+1)])
-    (2*(4*N + 4*sm r + 4*a + 2 - V (m+3) - V (m+1)) + 1 + (sm r + 4*N + 3*sm r + 3*a + 3 - V (m+1)) + 2 * V (m+3) - a
-      - 2) -> DM m (V m + 1) (a::r) N.
-Proof. intros H H' G. go G (n_upper (Z.to_nat m) (Z.to_nat (a - V (m+3) - 1)) (Z.to_nat a) (map Z.to_nat r) (Z.to_nat
-  N)). Qed.
-End Rules.
-
 (** ** What the counter does with the blocks in front, whatever is behind them *)
-Definition RG {G:Goal} m x l := forall z N, pz z -> 0 <= N -> DM m x (l++z) N.
 Lemma V_pos m : 0 <= m -> 1 <= V (m+1).
 Proof. intro H. unfold V. replace (Z.to_nat (m+1)) with (S (Z.to_nat m)) by lia. pose proof (v_pos (Z.to_nat m)). lia.
   Qed.
 Ltac pzs := repeat first [assumption | apply Forall_nil | apply Forall_cons | apply Forall_app; split]; try lia.
-Lemma RG_eq {G:Goal} m x l m' x' : m = m' -> x = x' -> RG m x l -> RG m' x' l. Proof. now intros -> ->. Qed.
-Section One.
-Context {Gl : Goal}.
-Variables (m x a : Z) (l : list Z).
-Hypothesis (Hm : 0 <= m) (Hx : 0 <= x) (Ha : 0 <= a) (Hl : pz l).
-Let V0 := V_ge m. Let R0 := V_rec m Hm. Let R1 := V_rec1 m Hm. Let S0 := V_S m Hm. Let V1 := V_ge (m+1).
-Ltac go rule := intros z N Hz HN; pose proof (proj2 (sm_nat (l++z) ltac:(pzs))); cbn [List.app]; apply rule; pzs;
-  repeat (rewrite <-?app_assoc; cbn [List.app]);
-  match goal with G : RG ?m ?x _ |- DM ?m ?x (?a::?l++?z++?w) ?N => apply (G (z++w) N) | G : RG ?m ?x _ |- DM ?m ?x
-    (?l++?z++?w) ?N => apply (G (z++w) N)
-   | G : RG ?m ?x _ |- DM ?m ?x (?l++?z) ?N => apply (G z N) end; pzs.
-Lemma g_up : V m + 2 <= x -> RG (m+1) (x - V m - 1) l -> RG m x l.
-Proof. intros H G. go z_up. Qed.
-Lemma g_down : x + 2 <= V (m+2) -> RG m (V (m+2) + x + 2) l -> RG (m+2) x l.
-Proof. intros H G. go z_down. Qed.
-Lemma g_below : V (m+2) = x + 1 -> RG (m+1) (2 * V (m+2) - V m) l -> RG (m+2) x l.
-Proof. intros H G. go z_below. Qed.
-Lemma g_eat : RG m (V (m+2) + 1 + a) l -> RG (m+1) (V (m+1)) (a::l).
-Proof. intros G. go z_eat. Qed.
-Lemma g_bump : a + 2 <= V (m+2) -> RG m (V (m+2) + 1) (a+1::l) -> RG (m+1) (V (m+1) + 1) (a::l).
-Proof. intros H G. go z_bump. Qed.
-Lemma g_mid : V (m+1) + 2 <= a -> a + 3 <= V (m+3) -> RG m (V m + 2) (a+1::l) -> RG m (V m + 1) (a::l).
-Proof. intros H H' G. go z_mid. Qed.
-Lemma g_upper : V (m+3) + 1 <= a -> a + 2 <= 2 * V (m+3) -> RG (m+1) 1 (a+1::l) -> RG m (V m + 1) (a::l).
-Proof. intros H H' G. go z_upper. Qed.
-End One.
-Ltac vs m Hm := pose proof (V_ge m); pose proof (V_rec m Hm); pose proof (V_rec1 m Hm); pose proof (V_S m Hm);
-  replace (m+1+1) with (m+2) in * by lia; replace (m+1+2) with (m+3) in * by lia; replace (m+1+3) with (m+4) in
-    * by lia.
 (* the sizes at which a reset block is known to go on; u: also the large ones *)
 Definition ok_size (u:bool) m a := a + 2 <= V (m+1) \/ (V (m+1) + 2 <= a /\ a + 3 <= V (m+3)) \/ (u = true /\
   V (m+3) + 1 <= a /\ a + 2 <= 2 * V (m+3)).
-Section Many.
-Context {Gl : Goal}.
-Variables (m a : Z) (l : list Z).
-Hypothesis (Hm : 0 <= m) (Ha : 0 <= a) (Hl : pz l).
-Ltac ap r := apply r; try lia; try (pzs; fail).
-Ltac up := ap g_up; try (vs m Hm; lia); try replace (m+1+1) with (m+2) by lia.
-Ltac end_ G := eapply RG_eq; [| |exact G]; vs m Hm; lia.
-Lemma g_turn x : 1 <= x -> x + 1 <= V (m+2) -> RG (m+2) (x+2) l -> RG (m+2) x l.
-Proof.
-  intros H H' G. vs m Hm. destruct (Z.eq_dec (x+1) (V (m+2))) as [E|E].
-  - ap g_below. up. end_ G.
-  - ap g_down. up. up. end_ G.
-Qed.
-Lemma g_eats : RG (m+2) (a+1) l -> RG (m+1) (V (m+1)) (a::l).
-Proof. intro G. ap g_eat. pose proof (V_ge (m+2)). up. up. end_ G. Qed.
-Lemma g_zero : ok_size true (m+1) a -> RG (m+2) 1 (a+1::l) -> RG (m+1) (V (m+1) + 1) (a::l).
-Proof.
-  intros O G. vs m Hm. unfold ok_size in O. replace (m+1+1) with (m+2) in O by lia.
-  replace (m+1+3) with (m+4) in O by lia. destruct O as [O|O]; [|destruct O as [O|O] ].
-  - ap g_bump. up. up. end_ G.
-  - ap g_mid; try (vs m Hm; lia). up. end_ G.
-  - ap g_upper; try (vs m Hm; lia). end_ G.
-Qed.
-End Many.
-
 (* four moves are all that a reader needs; where the counter is 1 or 3 after a reset block depends on its size *)
 Class Reader := { up : bool; RD : Z -> Z -> list Z -> Prop;
   r_up m x l : 0 <= m -> pz l -> V m + 2 <= x -> RD (m+1) (x - V m - 1) l -> RD m x l;
@@ -138,9 +27,6 @@ Class Reader := { up : bool; RD : Z -> Z -> list Z -> Prop;
     RD (m+1) (V (m+1) + 1) (a::l) }.
 Class Fatals (R:Reader) := r_fatal : forall m a l, 0 <= m -> 0 <= a -> pz l -> 2 * V (m+4) <= a ->
   RD (m+1) (V (m+1) + 1) (a::l).
-#[export] Instance goal_reader (G:Goal) : Reader := {| up := true; RD := RG; r_up := g_up;
-  r_turn m l x Hm Hl := g_turn m l Hm Hl x;
-  r_eats := g_eats; r_zero m a l Hm Ha Hl O K := g_zero m a l Hm Ha Hl O (K 1 (or_introl eq_refl)) |}.
 Section Climb.
 Context {Rr : Reader}.
 Variables (m : Z) (l : list Z).
@@ -669,13 +555,6 @@ Definition okcell (c:cell) := let '(a,b,l,p) := c in let y1 := a+g in let y2 := 
   match rd C e l p (y1+h1 C, y2+h2 C) false (y1+2*t1 C, y2+2*t2 C) with None => false | Some (l,p) => okat (y1+3*t1 C)
     (y2+3*t2 C) l p end end.
 Hypothesis (Tb : forallb okcell cs = true) (Ch : chain c0 cs (c0+6*D)) (Hg : 0 < g) (T6 : 3 * t2 C <= 6*D).
-Definition NS y1 y2 x := forall j, y2 + g <= x + j*D \/ x + j*D + g <= y1.
-Section Run.
-Variables (i v : Z) (k : nat) (S0 : RS).
-Hypothesis (Hi : 1 <= i) (HS : good G0 S0).
-Let y n := iv C F1 (i + 3 * Z.of_nat n).
-Hypothesis (N : forall n, (n <= k)%nat -> forall c, In c cs -> NS (fst (y n)) (snd (y n)) (cl c)).
-End Run.
 
 (** *** The jump, with a good fraction p/q near 3 log 2 to see that no size comes near the end of a cell *)
 Notation P := (cP C).

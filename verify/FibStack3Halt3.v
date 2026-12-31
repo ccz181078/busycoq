@@ -8,20 +8,8 @@ From Coq Require Import ZArith Lia List Bool.
 Import ListNotations.
 Ltac Zify.zify_post_hook ::= idtac.
 
-Lemma rules : Rules Dead.
-Proof.
-  constructor.
-  - intros s t H (u & H' & E). exists u. split; [exact (Rounds_trans _ _ _ H H')|exact E].
-  - intros s H. exists s. split; [constructor|now left].
-  - intros m a n r N -> H. eexists. split; [constructor|right; now apply eh_b].
-  - intros m a n r N -> H. do 2 eexists. eapply rs_step; [apply r_hard, h_wlow, H|]. rewrite (Nat.add_1_r n).
-    constructor.
-  - intros m a n r N -> H H'. do 2 eexists. eapply rs_step; [apply r_hard, h_wnest; assumption|].
-    rewrite (Nat.add_1_r n). constructor.
-  - intros m a n r N -> H. eexists. split; [constructor|right; apply eh_a; lia].
-Qed.
 Lemma dead3 : Dead FibStack3.start -> halts tm3 c0.
-Proof. intro H. apply start_halts, dead_halts; [split; [solve_pos|lia]|exact H]. Qed.
+Proof. intro H. apply start_halts, H. split; [solve_pos|lia]. Qed.
 
 (* l2: log_φ 2 to q bits; the exact run, the first reading, the moves and the last blocks *)
 Definition check3 mu n lims i1 i3 P E pr nr nm KP P' E' pr' q l2 : bool :=
@@ -35,7 +23,7 @@ Proof.
   intros M HE HP H0 L U K. apply dead3. unfold check3 in K. destruct (xrun _ _ _) as [x|] eqn:X; [|discriminate].
   destruct (stage1 _ _ _ _ _ _ _ _ _) as [y|] eqn:Y; [|discriminate].
   apply (xrun_ok _ _ _ _ _ x4_ok) in X. destruct (stage1_ok mu M _ _ _ _ _ _ _ _ _ _ X Y) as (w & N & O).
-  exact (stage2_ok mu M P' E' KP q pr' l2 HE HP H0 L U Dead rules y _ w N O K).
+  exact (stage2_ok mu M P' E' KP q pr' l2 HE HP H0 L U y _ w N O K).
 Qed.
 Print Assumptions check3_ok.
 

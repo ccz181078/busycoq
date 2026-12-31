@@ -543,6 +543,19 @@ Record Rules (Dead : nat*nat*list nat*nat -> Prop) : Prop := {
     Dead [[S m, v (S m) + 1, a :: n :: r, N]] }.
 Arguments ru_back {Dead}. Arguments ru_fatal {Dead}. Arguments ru_r2 {Dead}.
 Arguments ru_r3 {Dead}. Arguments ru_r4 {Dead}. Arguments ru_r5 {Dead}.
+(* these are what the reading needs *)
+Lemma rules : Rules Dead.
+Proof.
+  constructor.
+  - exact dead_back.
+  - exact dead_fatal.
+  - intros m a n r N -> H G. now apply exact_halts, eh_b.
+  - intros m a n r N -> H. do 2 eexists. eapply rs_step; [apply r_hard, h_wlow, H|]. rewrite (Nat.add_1_r n).
+    constructor.
+  - intros m a n r N -> H H'. do 2 eexists. eapply rs_step; [apply r_hard, h_wnest; assumption|].
+    rewrite (Nat.add_1_r n). constructor.
+  - intros m a n r N -> H G. apply exact_halts, eh_a; [exact G|lia].
+Qed.
 
 (* rounds that use up l; one parity is kept *)
 Definition Mid m x l m' x' l' :=

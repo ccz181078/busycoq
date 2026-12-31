@@ -4,15 +4,15 @@ From Coq Require Import ZArith Lia List Bool.
 Import ListNotations.
 Open Scope Z_scope.
 Open Scope list_scope.
+Export FibStackHalt.TM1.Rounds(DT, t_up, t_climb, t_eat, t_bump).
 
-(** ** Rounds as a goal *)
-Lemma Rounds_trans s t u : Rounds s t -> Rounds t u -> Rounds s u.
-Proof. induction 1; [easy|]. intro. eapply rs_step; eauto. Qed.
-Definition to t : Goal := {| Shown s := Rounds s t; back s u H K := rs_step _ _ _ (r_next _ _ H) K |}.
+(** ** States as in FibStack3.v *)
 (* the state with the last block tied to the sum *)
 Definition sT m j r := (Z.to_nat m, Z.to_nat j, map Z.to_nat r, Z.to_nat (sm r + j - 1)).
-Lemma DT_rounds m j r m' j' r' : (forall G:Goal, DT m' j' r' -> DT m j r) -> Rounds (sT m j r) (sT m' j' r').
-Proof. intro H. exact (H (to _) (rs_refl _)). Qed.
+Lemma DT_dead m j r : DT m j r <-> Dead (sT m j r).
+Proof. split; [intros H [A B]|intros H A B]; [exact (H A B)|exact (H (conj A B))]. Qed.
+Lemma cons_eq (a b:Z) l l' : a = b -> l = l' -> a::l = b::l'. Proof. congruence. Qed.
+Lemma list_eq2 (a b a' b':Z) l : a = a' -> b = b' -> l ++ [a;b] = l ++ [a';b']. Proof. now intros -> ->. Qed.
 
 (** ** Climbs in one piece *)
 (* the blocks of k turns from the counter j at the level m with the sum s, for u = V m and w = V (m+1) *)
@@ -37,14 +37,13 @@ Proof.
   replace (m-1+2) with (m+1) in * by lia. replace (m-1+1) with m in * by lia. replace (m-2+2) with m in * by lia.
   replace (m-2+1) with (m-1) in * by lia. lia.
 Qed.
-Lemma climb_DT {G:Goal} m k : 2 <= m -> forall r j, pz r -> 1 <= j -> j + 2 * Z.of_nat k <= V m + 1 ->
+Lemma climb_DT m k : 2 <= m -> forall r j, pz r -> 1 <= j -> j + 2 * Z.of_nat k <= V m + 1 ->
   DT m (j + 2 * Z.of_nat k) (r ++ climbL (V m) (V (m+1)) k (sm r) j) -> DT m j r.
 Proof.
   intro Hm. destruct (V2 m Hm) as (R1 & R2 & R3). induction k as [|k IH]; intros r j Hr Hj Hk K.
   - cbn [climbL] in K. rewrite app_nil_r in K. now replace (j + 2 * Z.of_nat 0) with j in K by lia.
-  - pose proof (sm_pz r Hr). pose proof (t_climb (m-2) r ltac:(lia) Hr j) as T. replace (m-2+2) with m in T by lia.
-    replace (m-2+1) with (m-1) in T by lia. apply T; [lia|]. cbn [climbL] in K.
-    replace (4 * sm r + 2 * j + V m + V (m-1) + 1) with (4 * sm r + 2 * j + V (m+1) - 1) by lia.
+  - pose proof (sm_pz r Hr). pose proof (t_climb m r ltac:(lia) Hr j Hm ltac:(lia)) as T.
+    apply T. cbn [climbL] in K.
     set (b := 3 * sm r + j + V m - 2) in *. set (c := 4 * sm r + 2 * j + V (m+1) - 1) in *.
     apply IH; [unfold b, c; pzs|lia|lia|].
     replace (sm (r ++ [b;c])) with (sm r + b + c) by (rewrite sm_app; cbn [fold_right]; lia).
@@ -105,7 +104,7 @@ Qed.
 (** ** The run: a tied state whose queue is F, the pieces A, then B from its end; Su is the sum, n counts all blocks *)
 Record xq := { xm : Z; x0 : BZ; x1 : BZ; xj : BZ; xS : BZ; xn : Z; xF : list BZ; xA : list pc; xB : list pc }.
 Definition xr x := map val (xF x) ++ pcs (xA x) ++ pcs (rev (xB x)).
-Record xok s x : Prop := { x_r : Rounds s (sT (xm x) (val (xj x)) (xr x)); x_0 : val (x0 x) = V (xm x);
+Record xok s x : Prop := { x_r : DT (xm x) (val (xj x)) (xr x) -> Dead s; x_0 : val (x0 x) = V (xm x);
   x_1 : val (x1 x) = V (xm x + 1); x_m : 0 <= xm x; x_S : val (xS x) = sm (xr x); x_j : 1 <= val (xj x);
   x_p : pz (xr x) }.
 (* the front piece as numbers *)
@@ -153,7 +152,7 @@ Proof.
   assert (D : forall m' u' w' j' Su' n' F' B' nw, y = {| xm := m'; x0 := u'; x1 := w'; xj := j'; xS := Su'; xn := n';
     xF := F';
     xA := A; xB := B' ++ B |} -> pcs (rev B') = nw -> val u' = V m' -> val w' = V (m'+1) -> 0 <= m' -> 1 <= val j' ->
-    (forall G:Goal, DT m' (val j') (map val F' ++ (pcs A ++ pcs (rev B)) ++ nw) ->
+    (DT m' (val j') (map val F' ++ (pcs A ++ pcs (rev B)) ++ nw) ->
       DT m (val j) (xr {| xm := m; x0 := u; x1 := w; xj := j; xS := Su; xn := n; xF := F; xA := A; xB := B |})) ->
     val Su' = sm (map val F' ++ (pcs A ++ pcs (rev B)) ++ nw) -> pz (map val F' ++ (pcs A ++ pcs (rev B)) ++ nw) -> xok
       s y).
@@ -162,13 +161,13 @@ Proof.
       map val F' ++ (pcs A ++ pcs (rev B)) ++ nw).
     { unfold xr. cbn [xF xA xB]. rewrite rev_app_distr, pcs_app, En, !app_assoc. reflexivity. }
     constructor; rewrite ?E; cbn [xm x0 x1 xj xS]; try assumption.
-    eapply Rounds_trans; [exact R|apply DT_rounds, a5]. }
+    exact (fun d => R (a5 d)). }
   unfold xr in *. cbn [xF xA xB] in *. set (Q := pcs A ++ pcs (rev B)) in *. clearbody Q.
   assert (N : forall l, pcs (map pO l) = map val l) by (induction l as [|a l IH]; [reflexivity|cbn; now rewrite <-IH]).
   destruct (_ <=? j)%B eqn:Q1; vals; [apply Z.leb_le in Q1|apply Z.leb_gt in Q1; destruct (_ <? _) eqn:Q2;
     [apply Z.ltb_lt in Q2; destruct (2 <=? m) eqn:M; [apply Z.leb_le in M|discriminate]|apply Z.ltb_ge in Q2] ].
   - apply some_inj in K. pose proof (sm_pz _ Hp). eapply (D _ _ _ _ _ _ _ [_] _ (eq_sym K) eq_refl); vals; try lia.
-    + intros G T. rewrite <-HS in *. apply t_up; try assumption; [lia|]. rewrite <-U, <-HS, <-app_assoc.
+    + intro T. rewrite <-HS in *. apply t_up; try assumption; [lia|]. rewrite <-U, <-HS, <-app_assoc.
       cbn [pcs flat_map rev List.app pcl] in T. vals. exact T.
     + rewrite app_assoc, sm_app, <-HS. cbn [pcs flat_map rev List.app pcl fold_right]. vals. lia.
     + rewrite app_assoc. cbn [pcs flat_map rev List.app pcl]. vals. pzs.
@@ -176,7 +175,7 @@ Proof.
     { unfold k. pose proof (Z.mul_div_le (val u + 1 - val j) 2 ltac:(lia)). lia. } clearbody k.
     destruct (V2 m M) as (_ & _ & V2''). pose proof (sm_pz _ Hp).
     apply some_inj in K. eapply (D _ _ _ _ _ _ _ [_] _ (eq_sym K) eq_refl); vals; try lia.
-    + intros G T. cbn [pcs flat_map rev List.app pcl] in T. rewrite app_nil_r, U, W, HS in T.
+    + intro T. cbn [pcs flat_map rev List.app pcl] in T. rewrite app_nil_r, U, W, HS in T.
       apply (climb_DT m (Z.to_nat k) M); try assumption; rewrite Z2Nat.id; try lia. rewrite <-app_assoc. exact T.
     + rewrite ctot_ok, app_assoc, sm_app, <-HS by lia. cbn [pcs flat_map rev List.app pcl]. now rewrite app_nil_r.
     + rewrite app_assoc. cbn [pcs flat_map rev List.app pcl]. rewrite app_nil_r. apply Forall_app. split; [exact Hp|].
@@ -190,15 +189,12 @@ Proof.
     + eapply (D _ _ _ _ _ _ _ [_;_] _ (eq_sym K) eq_refl); vals; try lia;
         cbn [pcs flat_map rev List.app pcl]; vals; rewrite ?app_assoc; fold r; rewrite ?sm_app; cbn [fold_right];
         [|lia|pzs].
-      intros G T. rewrite Q3, U. pose proof (t_eat (m-1) r ltac:(lia) Hr (val a) Ha) as T'.
-        replace (m-1+1) with m in T' by lia.
-      replace (m-1+2) with (m+1) in T' by lia. apply T'. rewrite <-U, <-W. refine (eq_ind _ (DT _ _) T _ _).
+      intro T. rewrite Q3, U. apply (t_eat m r Hm Hr (val a) M Ha). rewrite <-U, <-W. refine (eq_ind _ (DT _ _) T _ _).
       apply list_eq2; lia.
     + eapply (D _ _ _ _ _ _ _ [_;_;_] _ (eq_sym K) eq_refl); vals; try lia;
         cbn [pcs flat_map rev List.app pcl map]; vals; rewrite ?app_assoc; cbn [List.app]; rewrite ?app_assoc; fold r;
         cbn [fold_right]; rewrite ?sm_app; cbn [fold_right]; [|lia|pzs].
-      intros G T. pose proof (t_bump (m-1) r ltac:(lia) Hr (val a) Ha) as T'. replace (m-1+1) with m in T' by lia.
-      replace (m-1+2) with (m+1) in T' by lia. replace (val j) with (V m + 1) by lia. apply T'; [lia|].
+      intro T. replace (val j) with (V m + 1) by lia. apply (t_bump m r Hm Hr (val a) M Ha); [lia|].
         rewrite <-U, <-W.
       refine (eq_ind _ (DT _ _) T _ _). apply cons_eq; [reflexivity|]. f_equal. repeat (apply cons_eq; [lia|]).
         reflexivity.

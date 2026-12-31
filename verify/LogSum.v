@@ -2,30 +2,8 @@ From BusyCoq Require Import BigUint FibBig BigMul LogSer LogTree.
 From Coq Require Import Reals Lra Lia ZArith Uint63 Bool List.
 Local Open Scope Z_scope.
 
-(** ** A series to a given number of words *)
-(* quotients and roots by Newton's method; what they give is checked afterwards *)
-Definition B1 := BigUintCons 1 BigUintNil.
-Definition top k len a := if k <=? len then shrw (Z.to_nat (len-k)) a else shlw (Z.to_nat (k-len)) a.
-Definition bpw k := shlw (Z.to_nat k) B1.
-(* r <= 2^(54*2k) / (d+1) for the first k words d *)
-Fixpoint recip n d len k0 : BigUint*Z := match n with
-  | S n => if k0 <=? 4 then (ofZ (2^(108*4) / (toZ (top 4 len d) + 1)), 4) else
-    let (r,k) := recip n d len (k0/2+1) in
-    let e := BigUint.sub (bpw (k0+k)) (mulb (BigUint.add (top k0 len d) B1) r) in
-    (BigUint.add (shlw (Z.to_nat (k0-k)) r) (shrw (Z.to_nat (2*k)) (mulb r e)), k0)
-  | O => (BigUintNil, 4) end.
-(* about n B^e / d, to w words *)
-Definition quo n e d w := let len := to_Z (wlen d 0) in let (r,k) := recip 60 d len (Z.max 4 (w+3)) in
-  let j := k + len - e in if 0 <=? j then shrw (Z.to_nat j) (mulb n r) else shlw (Z.to_nat (-j)) (mulb n r).
-(* below 2^(54 k) / sqrt 5 *)
-Fixpoint isq5 n k0 : BigUint*Z := match n with
-  | S n => if k0 <=? 4 then (ofZ (Z.sqrt (2^(108*4) / 5)), 4) else
-    let (y,k) := isq5 n (k0/2+1) in let e := BigUint.sub (bpw (2*k)) (mulb y (mla y 0 5 0)) in
-    (BigUint.add (shlw (Z.to_nat (k0-k)) y) (shrb 1 (shrw (Z.to_nat (3*k-k0)) (mulb y e))), k0)
-  | O => (BigUintNil, 4) end.
-
 Section Ser.
-Variables (V : Z) (H c : nat) (g : Z) (p q : int*int).
+Variables (V : Z) (H c : nat) (g : Z) (p q : int).
 (* s is the sum of the series of c 2^H terms, x = (b,t) their node and Q the power of q *)
 Notation num := (BigUint*Z)%type.
 Definition fin (x:num*num) (Q:num) (s:BigUint) : bool :=
@@ -36,10 +14,6 @@ Definition fin (x:num*num) (Q:num) (s:BigUint) : bool :=
       H 26) &&
     (o <=? 2^50) && (2^g * cval p^16 <=? cval q^16) && (0 <=? g) && (54*V <=? g * (o/16)) && (0 <=? e) &&
     BigUint.leb Y X && BigUint.leb X (BigUint.add Y (BigUint.add d d)).
-Definition ser : option BigUint :=
-  let W := Uint63.of_Z (V+3) in let W1 := Uint63.of_Z (V+2) in
-  let '(l,_,Q,o) := lev W W1 p q c H in let x := node W W1 p q c l 0 in let D := nm W W1 (fst x) Q in
-  let s := quo (fst (snd x)) (snd (snd x) + V - snd D) (fst D) V in if fin x Q s then Some s else None.
 End Ser.
 Lemma Kf_le h : Z.of_nat (Kf h) + 1 = 4^Z.of_nat h.
 Proof.
@@ -183,19 +157,4 @@ Proof.
     replace (IZR (toZ (fst t)) * bw (snd t) * bw V)%R with (IZR (toZ (fst t)) * bw e * bw (snd D))%R by
       (rewrite !Rmult_assoc, Ee; reflexivity). split; lra.
   - replace (((1+u)^K - 1) * bw V)%R with ((1+u)^K * bw V - bw V)%R by ring. nra.
-Qed.
-Lemma ser_ok V H c g p q s y : ser V H c g p q = Some s -> (0 < y)%R -> (y*y = IZR (cval p) / IZR (cval q))%R ->
-  let L := (y/2 * (ln (1+y) - ln (1-y)) * bw V)%R in (IZR (toZ s) - 1 <= L <= IZR (toZ s) + 4)%R.
-Proof.
-  intros E Hy Y. unfold ser in E. pose proof (lev_ok (Uint63.of_Z (V+3)) (Uint63.of_Z (V+2)) p q c) as T.
-  destruct (lev _ _ p q c H) as [ [ [l P] Q] o] eqn:El. cbv zeta in E.
-  match type of E with (if ?b then _ else _) = _ => destruct b eqn:C; [|discriminate] end. injection E as E. rewrite E
-      in C.
-  pose proof C as C'. unfold fin in C'. destruct (node _ _ p q c l 0) as [b t] eqn:En. cbv zeta in C'.
-  repeat (rewrite andb_true_iff in C'; destruct C' as [C' ?]). repeat match goal with K : (_ <=? _) = true |- _ =>
-      apply Z.leb_le in K
-    | K : (_ <? _) = true |- _ => apply Z.ltb_lt in K end.
-  specialize (T ltac:(assumption) ltac:(assumption) ltac:(lia) H). rewrite El in T. destruct T as (_ & [_ IQ] & T).
-  refine (fin_ok V H c g p q (b,t) Q s y IQ _ C Hy Y). rewrite <-En. apply T; [lia|].
-  rewrite Nat2Z.inj_mul, Nat2Z.inj_pow. lia.
 Qed.

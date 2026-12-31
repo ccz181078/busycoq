@@ -16,7 +16,7 @@ Fixpoint wlen a n := match a with BigUintNil => n | BigUintCons _ a => wlen a (n
 (* the smallest transform for n words, up to 2^23 (6 GB) *)
 Fixpoint pick t k n a b := match t with O => None | S t => let s := BigNtt.si k in
   if n + n <=? s then BigNtt.ntm 1 k a b else if n <=? s then BigNtt.ntm 2 k a b else pick t (S k) n a b end.
-Fixpoint mulf n a b := match n with O => mulv a b | S n =>
+Fixpoint mulf n a b := match n with O => product a b | S n =>
   let la := wlen a 0 in let lb := wlen b 0 in
   let '(a,b,la,lb) := if la <=? lb then (b,a,lb,la) else (a,b,la,lb) in
   if lb <=? 48 then mulk a b else let (a0,a1) := cut a a in
@@ -54,7 +54,7 @@ Proof. intros. replace (_ - _) with (a*d+b*c) by ring. apply Z.max_r, Z.add_nonn
     Z.mul_nonneg_nonneg. Qed.
 Lemma mulf_ok n : forall a b, toZ (mulf n a b) = toZ a * toZ b.
 Proof.
-  induction n as [|n IH]; intros a b; [apply mulv_ok|]. cbn [mulf]. generalize (wlen a 0) (wlen b 0). intros la lb.
+  induction n as [|n IH]; intros a b; [apply product_ok|]. cbn [mulf]. generalize (wlen a 0) (wlen b 0). intros la lb.
   assert (G : exists a' b' la' lb', (if (la <=? lb)%uint63 then (b,a,lb,la) else (a,b,la,lb)) = (a',b',la',lb') /\
     toZ a * toZ b = toZ a' * toZ b') by (destruct (la <=? lb)%uint63; do 4 eexists; (split; [reflexivity|]); [apply
         Z.mul_comm|reflexivity]).

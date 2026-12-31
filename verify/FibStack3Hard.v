@@ -463,7 +463,8 @@ Inductive Round s t : Prop :=
 Inductive Rounds : nat*nat*list nat*nat -> nat*nat*list nat*nat -> Prop :=
 | rs_refl s : Rounds s s
 | rs_step s t u : Round s t -> Rounds t u -> Rounds s u.
-Definition Dead s := exists t, Rounds s t /\ (Fatal t \/ ExactHalt t).
+(* the states from which the machine halts *)
+Definition Dead s := good s -> halts tm (cfg s).
 
 Ltac pos_tac := unfold pos in *; repeat match goal with
   | |- Forall _ (_ ++ _) => apply Forall_app; split
@@ -494,11 +495,11 @@ Proof.
   - apply exact_halts_a; assumption.
 Qed.
 
-Theorem dead_halts s : good s -> Dead s -> halts tm (cfg s).
+Lemma dead_back s t : Rounds s t -> Dead t -> Dead s.
 Proof.
-  intros G (t & H & E). revert G. induction H as [s|s t u R _ IH]; intro G.
-  - destruct E as [E|E]; [|apply exact_halts; assumption].
-    destruct E. destruct G as [Hr HN]. inversion Hr. apply fatal; assumption.
-  - assert (Hs : good t /\ cfg s -->* cfg t) by (destruct R as [R|R]; [apply next|apply hard]; assumption).
-    destruct Hs as [G' Hs]. eapply halts_evstep; [exact (IH E G')|apply Hs].
+  induction 1 as [s|s t u R _ IH]; [easy|]. intros D G.
+  assert (Hs : good t /\ cfg s -->* cfg t) by (destruct R as [R|R]; [apply next|apply hard]; assumption).
+  destruct Hs as [G' Hs]. exact (halts_evstep _ _ _ (IH D G') Hs).
 Qed.
+Lemma dead_fatal s : Fatal s -> Dead s.
+Proof. intros [m z r N] [Hr HN]. inversion Hr. apply fatal; assumption. Qed.

@@ -147,7 +147,7 @@ Proof.
 Qed.
 End Ops.
 Ltac inj2 H := apply some_inj in H; apply pair_equal_spec in H as [<- <-].
-Export FibStackHalt.TM1.Writer(nwt, near).
+Export FibStackHalt.TM1.Writer(segB(..), vg, xst, XI, XD, xstep, xiter, pst, PI, PD, push, spare, pstep, piter, itn).
 Section Run.
 Context {Rr : Reader}.
 Variables (c : CB) (lo hi E : Z) (e : BZ) (G0 : Z) (cs : list cellB) (c0 g : BZ) (rs : list rowB) (jf : BZ ->
@@ -199,9 +199,6 @@ Fixpoint climb n (r:rst) k q z : option rst := if (k =? (bz 0))%B then Some r el
   | None => match (if ((bz 12) <=? k)%B then farj r k q else None) with
     | Some (r,k) => climb n r k q z
     | None => match pairj r q with Some r => climb n r (k - (bz 1))%B q z | None => None end end end end.
-(* the segments on machine words *)
-Inductive segB := OneB (f:fac) (i:BZ) (q:bool) | ClmB (i k:BZ) (q:bool).
-Definition vg (x:segB) := match x with OneB f i q => One f (val i) q | ClmB i k q => Clm (val i) (val k) q end.
 
 Lemma farj_ok r k q r' k' : fine_st r -> 0 <= val k -> farj r k q = Some (r',k') -> let '(s,_,i,_) := r in
   let '(s',_,i',_) := r' in
@@ -308,148 +305,6 @@ Proof.
 Qed.
 End Run.
 
-Section Rounds.
-Context {Gl : Goal}.
-(** ** Several rounds at once, for states with N + 1 = sum + j *)
-Definition DT m j r := DM m j r (sm r + j - 1).
-Lemma DM_eq m j r N m' j' r' N' : DM m' j' r' N' -> m = m' -> j = j' -> r = r' -> N = N' -> DM m j r N.
-Proof. now intros H -> -> -> ->. Qed.
-Lemma cons_eq (a b:Z) l l' : a = b -> l = l' -> a::l = b::l'. Proof. congruence. Qed.
-Ltac fin G := refine (DM_eq _ _ _ _ _ _ _ _ G _ _ _ _); cbn [List.app]; rewrite <-?app_assoc; cbn [List.app];
-  repeat first [reflexivity | apply cons_eq | apply (f_equal (List.app _))]; rewrite ?sm_app; cbn [fold_right];
-  rewrite ?sm_app; cbn [fold_right]; try lia.
-Ltac rule R := apply R; try lia; try (pzs; fail); rewrite ?sm_app; cbn [fold_right]; rewrite ?sm_app;
-  cbn [fold_right]; try lia.
-Section Tie.
-Variables (m : Z) (r : list Z).
-Hypothesis (Hm : 0 <= m) (Hr : pz r).
-Ltac vs := pose proof (V_ge m); pose proof (V_ge (m+1)); pose proof (V_ge (m+2)); pose proof (V_rec m Hm);
-  pose proof (V_rec1 m Hm); pose proof (V_pos m Hm); pose proof (sm_pz r Hr).
-Lemma t_up j : V m + 2 <= j -> DT (m+1) (j - V m - 1) (r ++ [sm r + j]) -> DT m j r.
-Proof. intros H G. unfold DT in *. vs. rule z_up. fin G. Qed.
-Lemma t_climb j : 1 <= j < V (m+2) -> let b := 3 * sm r + j + V (m+2) - 2 in let c :=
-  4 * sm r + 2 * j + V (m+2) + V (m+1) + 1 in
-  DT (m+2) (j+2) (r ++ [b; c]) -> DT (m+2) j r.
-Proof.
-  intros H b c G. unfold DT in *. vs. destruct (Z.eq_dec (V (m+2)) (j+1)) as [E|E].
-  - rule z_below. rule z_up. fin G.
-  - rule z_down. rule z_up. rule z_up. fin G.
-Qed.
-Lemma t_eat a : 0 <= a -> let b := a + sm r + V (m+1) + V (m+2) + 2 in let c := sm r + b + a + V (m+1) + 2 in
-  DT (m+2) (a+1) (r ++ [b; c]) -> DT (m+1) (V (m+1)) (a::r).
-Proof. intros H b c G. unfold DT in *. vs. cbn [fold_right]. rule z_eat. rule z_up. rule z_up. fin G. Qed.
-Lemma t_bump a : 0 <= a -> a + 2 <= V (m+2) -> let s := a + sm r in let b := s + V (m+1) + 1 in let c :=
-  3 * (s + V (m+1)) + 3 * sm r + a + V (m+2) + 1 in
-  let d := s + 1 + b + c + V (m+1) + 2 in DT (m+2) 1 (a+1 :: r ++ [b; c; d]) -> DT (m+1) (V (m+1) + 1) (a::r).
-Proof. intros H H' s b c d G. unfold DT in *. vs. cbn [fold_right]. rule z_bump. rule z_up. rule z_up. fin G. Qed.
-Lemma t_mid a : V (m+1) + 2 <= a -> a + 3 <= V (m+3) -> let s := a + sm r in let b := s + V m + 1 in let c :=
-  2 * s + V m + 1 in
-  let d := 6 * (s + V m) + 6 * sm r + 4 * a + V m + 5 in DT (m+1) 1 (a+1 :: r ++ [b; c; d]) -> DT m (V m + 1) (a::r).
-Proof. intros H H' s b c d G. unfold DT in *. vs. cbn [fold_right]. rule z_mid. rule z_up. fin G. Qed.
-End Tie.
-Lemma t_upper m r a : 0 <= m -> pz r -> V (m+4) + 1 <= a -> a + 2 <= 2 * V (m+4) -> 3 <= V (m+2) -> let s :=
-  a + sm r in let w := V (m+1) in let b := s + w + 1 in let c := 2 * s + w + 1 in
-  let d := 4 * s + 2 * w + 1 - V (m+2) in
-  let N := 24 * s - 2 * a + 12 * w + 6 - 3 * V (m+2) in
-  let t := s + 1 + b + c + d in
-  let y := 2 * N + t + V (m+2) - 1 in let z := 2 * N + 2 * t + V (m+2) + w + 3 in
-  DT (m+2) 3 (a+1 :: r ++ [b; c; d; y; z]) -> DT (m+1) (V (m+1) + 1) (a::r).
-Proof.
-  intros Hm Hr H H' H3 s w b c d N t y z G. unfold DT in *.
-  pose proof (V_ge m); pose proof (V_ge (m+1)); pose proof (V_ge (m+2)); pose proof (V_rec m Hm);
-    pose proof (V_rec1 m Hm); pose proof (sm_pz r Hr).
-  cbn [fold_right]. pose proof (V_rec1 (m+1) ltac:(lia)) as R1. replace (m+1+3) with (m+4) in R1 by lia.
-  replace (m+1+2) with (m+3) in R1 by lia. replace (m+1+1) with (m+2) in R1 by lia.
-  rule z_upper; replace (m+1+3) with (m+4) by lia; replace (m+1+1) with (m+2) by lia; try lia. rule z_down. rule z_up.
-  rule z_up. fin G.
-Qed.
-(** ** The first rounds, on exact numbers *)
-(* level m, V m, V (m+1), j, the blocks and their sum *)
-Definition xst := (Z*BZ*BZ*BZ*list BZ*BZ)%type.
-Definition XI (t:xst) := let '(m,v0,v1,j,r,T0) := t in
-  val v0 = V m /\ val v1 = V (m+1) /\ 0 <= m /\ 1 <= val j /\ val T0 = sm (map val r) /\ pz (map val r).
-Definition XD (t:xst) := let '(m,_,_,j,r,_) := t in DT m (val j) (map val r).
-Definition xstep (t:xst) : option xst := let '(m,v0,v1,j,r,T0) := t in let w1 := (v0+v1+$2)%B in let v3 :=
-  (v1+w1+$2)%B in
-  if (v0+$2 <=? j)%B then Some (m+1,v1,w1,(j-v0-$1)%B,r++[(T0+j)%B],($2*T0+j)%B) else
-  if (j <? v0)%B then if 2 <=? m then let b := ($3*T0+j+v0-$2)%B in let c := ($4*T0+$2*j+v1-$1)%B in
-    Some (m,v0,v1,(j+$2)%B,r++[b;c],(T0+b+ c)%B) else None else
-  match r with [] => None | a::r => let R := (T0 - a)%B in
-  if (j =? v0)%B then if 1 <=? m then let b := (T0+v0+v1+$2)%B in let c := (R+b+a+v0+$2)%B in
-    Some (m+1,v1,w1,(a+$1)%B,r++[b;c],(R+b+ c)%B) else None else
-  let b := (T0+v0+$1)%B in
-  if (1 <=? m) && (a+$2 <=? v1)%B then let c := ($3*(T0+v0)+$3*R+a+v1+$1)%B in let d := (T0+$1+b+ c+v0+$2)%B in
-    Some (m+1,v1,w1,($1)%B,(a+$1)%B::r++[b;c;d],(T0+$1+b+ c+d)%B) else
-  let c := ($2*T0+v0+$1)%B in
-  if (v1+$2 <=? a)%B && (a+$3 <=? v3)%B then let d := ($6*(T0+v0)+$6*R+$4*a+v0+$5)%B in
-    Some (m+1,v1,w1,($1)%B,(a+$1)%B::r++[b;c;d],(T0+$1+b+ c+d)%B) else
-  if (1 <=? m) && (v3+$1 <=? a)%B && (a+$2 <=? $2*v3)%B && ($3 <=? v1)%B then let d := ($4*T0+$2*v0+$1-v1)%B in
-    let N := ($24*T0-$2*a+$12*v0+$6-$3*v1)%B in let t := (T0+$1+b+ c+d)%B in
-    let y := ($2*N+t+v1-$1)%B in let z := ($2*N+$2*t+v1+v0+$3)%B in
-      Some (m+1,v1,w1,($3)%B,(a+$1)%B::r++[b;c;d;y;z],(t+y+z)%B) else None end.
-Ltac view := repeat (progress (cbn [map]; rewrite ?map_app)); vals.
-Lemma list_eq2 (a b a' b':Z) l : a = a' -> b = b' -> l ++ [a;b] = l ++ [a';b']. Proof. now intros -> ->. Qed.
-Lemma xstep_ok t t' : XI t -> xstep t = Some t' -> XI t' /\ (XD t' -> XD t).
-Proof.
-  destruct t as [ [ [ [ [m v0] v1] j] r] T0]. unfold XI, XD. intros (E0 & E1 & Hm & Hj & ES & Hr) K.
-  unfold xstep in K. cbv zeta in K.
-  pose proof (V_ge m) as W0. pose proof (V_ge (m+1)) as W1. pose proof (V_rec m Hm) as W2.
-  pose proof (V_rec1 m Hm) as W3. pose proof (V_S m Hm) as W4. pose proof (sm_pz _ Hr) as Sr. rewrite <-E0, <-E1 in *.
-  assert (W2' : (val v0) + (val v1) + 2 = V (m+1+1)) by (replace (m+1+1) with (m+2) by lia; lia).
-  destruct (v0+$2 <=? j)%B eqn:Q1; [|destruct (j <? v0)%B eqn:Q2; [|destruct r as [|a R];
-    [discriminate|destruct (j =? v0)%B eqn:Q3] ] ]; vals;
-    rewrite ?Z.leb_le, ?Z.leb_gt, ?Z.ltb_lt, ?Z.ltb_ge, ?Z.eqb_eq, ?Z.eqb_neq in *.
-  - apply some_inj in K. subst t'; view. split; [|rewrite ES, E0; apply t_up; try assumption; lia]. rewrite sm_app.
-    cbn [fold_right]. repeat (split; [lia|]). pzs.
-  - destruct (2 <=? m) eqn:M; [|discriminate]. apply Z.leb_le in M. apply some_inj in K. subst t'; view.
-    pose proof (t_climb (m-2) (map val r) ltac:(lia) Hr (val j)) as T. replace (m-2+2) with m in T by lia.
-    replace (m-2+1) with (m-1) in T by lia.
-    pose proof (V_rec1 (m-2) ltac:(lia)) as R1. replace (m-2+3) with (m+1) in R1 by lia.
-    replace (m-2+2) with m in R1 by lia. replace (m-2+1) with (m-1) in R1 by lia. pose proof (V_ge (m-1)).
-    rewrite <-?E0, <-?E1 in *.
-    specialize (T ltac:(lia)). cbv zeta in T. split; [rewrite sm_app; cbn [fold_right]; repeat (split; [lia|]); pzs;
-      lia|].
-    intro G. apply T. refine (eq_ind _ (DT m ((val j)+2)) G _ _). apply list_eq2; lia.
-  - destruct (1 <=? m) eqn:M; [|discriminate]. apply Z.leb_le in M. apply some_inj in K. subst t'; view.
-    cbn [map fold_right] in ES, Sr, Hr. assert (HR : pz (map val R)) by now inversion Hr.
-    assert (Ha : 0 <= (val a)) by now inversion Hr. pose proof (sm_pz (map val R) HR).
-    pose proof (t_eat (m-1) (map val R) ltac:(lia) HR (val a) Ha) as T. replace (m-1+1) with m in T by lia.
-    replace (m-1+2) with (m+1) in T by lia. rewrite <-E0, <-E1 in T. cbv zeta in T.
-    split; [rewrite sm_app; cbn [fold_right]; repeat (split; [lia|]); pzs; lia|]. intro G. rewrite Q3. apply T.
-    refine (eq_ind _ (DT (m+1) ((val a)+1)) G _ _). apply list_eq2; lia.
-  - cbn [map fold_right] in ES, Sr, Hr. assert (HR : pz (map val R)) by now inversion Hr.
-    assert (Ha : 0 <= (val a)) by now inversion Hr. pose proof (sm_pz (map val R) HR).
-    assert (Ej : (val j) = (val v0)+1) by lia.
-    destruct ((1 <=? m) && _) eqn:Q; [|destruct ((_ + 2 <=? _) && (_ + 3 <=? _)) eqn:Q';
-      [|destruct ((1 <=? m) && _ && _ && _) eqn:Q''; [|discriminate] ] ]; apply some_inj in K; subst t'; view;
-      rewrite ES; replace (val a + sm (map val R) - val a) with (sm (map val R)) by lia.
-    + vals; rewrite !andb_true_iff, !Z.leb_le in Q.
-      pose proof (t_bump (m-1) (map val R) ltac:(lia) HR (val a) Ha) as T. replace (m-1+1) with m in T by lia.
-      replace (m-1+2) with (m+1) in T by lia. rewrite <-E0, <-E1 in T. specialize (T ltac:(lia)). cbv zeta in T.
-      split; [cbn [fold_right]; rewrite sm_app; cbn [fold_right]; repeat (split; [lia|]); pzs; lia|]. rewrite Ej.
-      exact T.
-    + vals; rewrite !andb_true_iff, !Z.leb_le in Q'.
-      pose proof (t_mid m (map val R) Hm HR (val a)) as T. rewrite <-E0, <-E1 in T.
-      specialize (T ltac:(lia) ltac:(lia)). cbv zeta in T.
-      split; [cbn [fold_right]; rewrite sm_app; cbn [fold_right]; repeat (split; [lia|]); pzs; lia|]. rewrite Ej.
-      exact T.
-    + vals; rewrite !andb_true_iff, !Z.leb_le in Q''.
-      pose proof (t_upper (m-1) (map val R) (val a) ltac:(lia) HR) as T. replace (m-1+1) with m in T by lia.
-      replace (m-1+2) with (m+1) in T by lia. replace (m-1+4) with (m+3) in T by lia. rewrite <-E0, <-E1 in T.
-      specialize (T ltac:(lia) ltac:(lia) ltac:(lia)). cbv zeta in T.
-      split; [cbn [fold_right]; rewrite sm_app; cbn [fold_right]; repeat (split; [lia|]); pzs; lia|]. rewrite Ej.
-      exact T.
-Qed.
-
-(** ** Many rounds, with the new blocks known only by approximate size *)
-(* level m, V m, V (m+1), j, the old blocks, then e, lo, hi and s: the sum is between 2^e lo and 2^e hi with
-   parity s; then the new blocks, last one first *)
-Definition pst := (Z*BZ*BZ*BZ*list BZ*BZ*BZ*BZ*bool*list segB)%type.
-Definition PI (t:pst) r := let '(m,v0,v1,j,L,e,lo,hi,s,g) := t in
-  val v0 = V m /\ val v1 = V (m+1) /\ 0 <= m /\ 1 <= val j /\ 0 <= val e /\ 0 < val lo /\
-  2^val e * val lo <= sm r <= 2^val e * val hi /\ Z.odd (sm r) = s /\ pz r /\
-  exists l, r = map val L ++ l /\ Bs (val lo) (val hi) (rev (map vg g)) l.
-Definition PJ (t:pst) := let '(_,_,_,_,_,_,_,_,_,g) := t in segs_ok (rev (map vg g)) = true.
 Lemma Bl_mono lo hi lo' hi' f i a : 0 <= i -> lo' <= lo -> hi <= hi' -> Bl lo hi f i a -> Bl lo' hi' f i a.
 Proof.
   unfold Bl. intros Hi A B [K1 K2]. pose proof (Z.pow_pos_nonneg 2 i ltac:(lia) Hi).
@@ -476,217 +331,6 @@ Proof.
 Qed.
 Lemma segs_app g' : forall g, segs_ok (g++g') = segs_ok g && segs_ok g'.
 Proof. induction g as [|[f i q|i k q] g IH]; cbn [segs_ok List.app]; rewrite ?IH, ?andb_assoc; reflexivity. Qed.
-Definition ones e (nw:list nwt) := map (fun x => let '(f,i,q) := x in OneB f (e+$i)%B q) nw.
-Definition push (t:pst) m v0 v1 j L nw de d s' : option pst := let '(_,_,_,_,_,e,lo,hi,_,g) := t in let w :=
-  width d e in
-  if ($0 <? lo - w)%B && ($0 <? d)%B then Some (m,v0,v1,j,L,(e+$de)%B,(lo-w)%B,(hi+w)%B,s',rev_append (ones e nw) g)
-    else None.
-Definition PD (t:pst) := forall r, PI t r -> PJ t -> let '(m,_,_,j,_,_,_,_,_,_) := t in DT m (val j) r.
-Lemma push_ok m1 u0 u1 j1 L1 e lo hi s1 g m v0 v1 j L nw de d s' t' r l nb j' Y : let t :=
-  (m1,u0,u1,j1,L1,e,lo,hi,s1,g) in
-  push t m v0 v1 j L nw de d s' = Some t' -> PD t' -> PI t r -> PJ t -> Bs (val lo) (val hi) (rev (map vg g)) l ->
-    r = map val L1 ++ l ->
-  Y = map val L ++ l ++ nb -> j' = val j -> val v0 = V m -> val v1 = V (m+1) -> 0 <= m -> 1 <= val j -> 0 <= de ->
-    pz (map val L) ->
-  Forall2 (near (sm r) (val d)) nw nb -> 2^de * sm r - val d <= sm Y <= 2^de * sm r + val d -> Z.odd (sm Y) = s' ->
-    DT m j' Y.
-Proof.
-  intros t K G (_ & _ & _ & _ & P1 & P2 & P3 & _ & P4 & _) J Hl Er -> -> V0' V1' Hm Hj Hde HL N Sm Hs. subst t.
-  unfold push in K. destruct ((_ <? _)%B && _) eqn:Q; [|discriminate]. vals. rewrite andb_true_iff, !Z.ltb_lt in Q.
-  destruct Q as [Q1 Q2]. apply some_inj in K. subst t'.
-  refine ((fun H => G (map val L ++ l ++ nb) (proj1 H) (proj2 H)) _); clear G.
-  destruct (width_ok d e Q2 P1) as [W1 W0]. unfold PI, PJ in *. vals. set (w := val (width d e)) in *. clearbody w.
-  pose proof (Z.pow_pos_nonneg 2 (val e) ltac:(lia) P1) as E0. set (S := sm r) in *.
-  rewrite rev_append_rev, map_app, map_rev, rev_app_distr, rev_involutive.
-  assert (F : forall x, 0 <= x -> 2^(val e+x) = 2^val e * 2^x) by (intros; apply Z.pow_add_r; lia).
-  assert (G : forall x, 1 <= x -> x * (2^val e * (val lo-w)) <= x*S - val d /\
-    x*S + val d <= x * (2^val e * (val hi+w))).
-  { intros x Hx. assert (x * (2^val e*val lo) <= x*S) by (apply Z.mul_le_mono_nonneg_l; lia).
-    assert (x*S <= x * (2^val e*val hi)) by (apply Z.mul_le_mono_nonneg_l; lia).
-    assert (1 * (w*2^val e) <= x * (w*2^val e)) by (apply Z.mul_le_mono_nonneg_r; lia). lia. }
-  assert (Zn : pz nb /\ Bs (val lo-w) (val hi+w) (map vg (ones e nw)) nb /\ segs_ok (map vg (ones e nw)) = true).
-  { clear -N F G P1. induction N as [|[ [f i] q] b nw nb X _ IH]; [repeat split; constructor|].
-    destruct X as (X0 & X1 & X2 & X3). destruct IH as (I1 & I2 & I3).
-    split; [now constructor|]. split; [|cbn [segs_ok ones map vg]; vals; apply andb_true_iff; split; [apply Z.leb_le;
-      lia|exact I3] ].
-    cbn [ones map vg Bs]. vals. exists b, nb. split; [reflexivity|]. split; [|split; [exact X2|exact I2] ]. unfold Bl.
-    rewrite F by exact X0. pose proof (Z.pow_pos_nonneg 2 i ltac:(lia) X0).
-    specialize (G (fz f * 2^i) ltac:(destruct f; cbn [fz]; lia)). lia. }
-  destruct Zn as (Z1 & Z2 & Z3). rewrite Er in P4. apply Forall_app in P4 as [_ P4].
-  split; [|rewrite segs_app, J, Z3; reflexivity]. do 4 (split; [assumption|]). split; [lia|]. split; [exact Q1|].
-  split. { rewrite F by exact Hde. pose proof (Z.pow_pos_nonneg 2 de ltac:(lia) Hde).
-  specialize (G (2^de) ltac:(lia)). lia. }
-  split; [exact Hs|]. split; [pzs|]. exists (l++nb). split; [reflexivity|].
-  apply Bs_app; [|exact Z2]. apply (Bs_mono (val lo) (val hi)); try assumption; lia.
-Qed.
-
-Definition pstep (t:pst) : option pst := let '(m,v0,v1,j,L,e,lo,hi,s,g) := t in
-  let o := bodd in let w1 := (v0+v1+$2)%B in let v3 := (v1+w1+$2)%B in
-  if (v0+$2 <=? j)%B then push t (m+1) v1 w1 (j-v0-$1)%B L [(F1,0,xorb s (o j))] 1 j (o j) else
-  if (j <? v0)%B then let k := bhalf (v0+$1-j)%B in let q := negb (o v1) in let w := width v0 e in
-    if (2 <=? m) && ($1 <=? k)%B && eqb (xorb s (o (j+v0)%B)) q then
-      Some (m,v0,v1,(j+$2*k)%B,L,(e+$3*k)%B,lo,(hi+w)%B,s,ClmB e k q::g) else None else
-  match L with [] => None | a::L =>
-  if (j =? v0)%B then if (1 <=? m) && ($0 <=? a)%B then push t (m+1) v1 w1 (a+$1)%B L [(F1,0,xorb s (o (v0+v1)%B));
-    (F1,1,o v1)] 2 (a+$3*v0+$2*v1+$6)%B (o (a+v0)%B) else None else
-  if (1 <=? m) && ($0 <=? a)%B && (a+$2 <=? v1)%B then push t (m+1) v1 w1 ($1)%B ((a+$1)%B::L) [(F1,0,xorb s (o
-    (v0+$1)%B)); (F3,1,o (v0+v1+$1)%B); (F1,3,o (v0+v1+$1)%B)] 4 ($4*a+$9*v0+$2*v1+$8)%B (o v0) else
-  if (v1+$2 <=? a)%B && (a+$3 <=? v3)%B then push t (m+1) v1 w1 ($1)%B ((a+$1)%B::L) [(F1,0,xorb s (o (v0+$1)%B));
-    (F1,1,o (v0+$1)%B); (F3,2,o (v0+$1)%B)] 4 ($4*a+$9*v0+$2*v1+$8)%B (o v0) else
-  if (1 <=? m) && (v3+$1 <=? a)%B && (a+$2 <=? $2*v3)%B && ($3 <=? v1)%B then
-    push t (m+1) v1 w1 ($3)%B ((a+$1)%B::L) [(F1,0,xorb s (o (v0+$1)%B)); (F1,1,o (v0+$1)%B); (F1,2,o (v1+$1)%B);
-      (F7,3,true); (F1,6,o (v0+v1+$1)%B)] 7 ($8*a+$65*v0+$14*v1+$42)%B (o v0) else None end.
-(* k rounds of a climb *)
-Lemma climb_n lo hi e q m : 2 <= m -> 0 <= e -> 0 < lo -> q = Z.odd (V (m+1) + 1) -> forall n i r j Y, 0 <= i ->
-  1 <= j -> j + 2 * Z.of_nat n <= V m + 1 -> pz r ->
-  2^(e+i) * lo <= sm r -> sm r + V m <= Y -> Y <= 2^(e+i) * hi -> Z.odd (sm r + j + V m) = q ->
-  exists l, Cl lo hi q (e+i) n l /\ pz l /\ 2^(e+i+3*Z.of_nat n) * lo <= sm (r++l) /\
-    sm (r++l) + V m <= 2^(e+i+3*Z.of_nat n) * hi /\ (n <> O -> Z.odd (sm (r++l) + j + V m) = q) /\
-  (DT m (j + 2 * Z.of_nat n) (r++l) -> DT m j r).
-Proof.
-  intros Hm He Hlo Hq. induction n as [|n IH]; intros i r j Y Hi Hj Hn Hr A1 A2 A3 Hp.
-  - exists []. rewrite app_nil_r. change (Z.of_nat 0) with 0. rewrite Z.mul_0_r, !Z.add_0_r. split; [reflexivity|].
-    split; [constructor|]. split; [exact A1|]. split; [lia|]. split; [congruence|auto].
-  - pose proof (V_ge m). pose proof (V_ge (m-1)). pose proof (V_ge (m-2)). pose proof (V_rec (m-2) ltac:(lia)) as R1.
-    pose proof (V_rec1 (m-2) ltac:(lia)) as R2.
-    replace (m-2+2) with m in * by lia. replace (m-2+1) with (m-1) in * by lia. replace (m-2+3) with (m+1) in * by lia.
-    pose proof (sm_pz r Hr) as Sr. pose proof (t_climb (m-2) r ltac:(lia) Hr j) as T.
-    replace (m-2+2) with m in T by lia. replace (m-2+1) with (m-1) in T by lia. specialize (T ltac:(lia)).
-    cbv zeta in T.
-    set (b := 3 * sm r + j + V m - 2) in *. set (c := 4 * sm r + 2 * j + V m + V (m-1) + 1) in *.
-    assert (Srb : sm (r ++ [b;c]) = 8 * sm r + 3 * j + 2 * V m + V (m-1) - 1) by (rewrite sm_app; cbn [fold_right];
-      unfold b, c; lia).
-    assert (F : forall x, 0 <= x -> 2^(e+i+x) = 2^(e+i) * 2^x) by (intros; apply Z.pow_add_r; lia).
-    assert (F3' : 2^(e+(i+3)) = 2^(e+i)*8) by (rewrite Z.add_assoc, F by lia; reflexivity).
-    assert (F2' : 2^(e+i+2) = 2^(e+i)*4) by (rewrite F by lia; reflexivity).
-    assert (Ob : Z.odd b = q) by (rewrite <-Hp; unfold b; rewrite !Z.odd_sub, !Z.odd_add, Z.odd_mul;
-      destruct (Z.odd (sm r)), (Z.odd j), (Z.odd (V m)); reflexivity).
-    assert (Oc : Z.odd c = q) by (rewrite Hq, R2; unfold c; rewrite !Z.odd_add, !Z.odd_mul;
-      destruct (Z.odd (V (m-1))), (Z.odd (V m)); reflexivity).
-    destruct (IH (i+3) (r++[b;c]) (j+2) (8*Y) ltac:(lia) ltac:(lia) ltac:(lia) ltac:(pzs; lia) ltac:(rewrite F3', Srb;
-      lia) ltac:(rewrite Srb; lia) ltac:(rewrite F3'; lia)) as (l & L1 & L2 & L3 & L4 & L5 & L6).
-    { rewrite Srb, Hq, R2. rewrite !Z.odd_add, ?Z.odd_sub, !Z.odd_add, !Z.odd_mul.
-      destruct (Z.odd j), (Z.odd (V (m-1))), (Z.odd (V m)); reflexivity. }
-    rewrite <-app_assoc in *. cbn [List.app] in *. exists (b::c::l).
-    replace (e+i+3*Z.of_nat (S n)) with (e+(i+3)+3*Z.of_nat n) by lia.
-    split. { exists b, c, l. split; [reflexivity|]. unfold Bl; cbn [fz]; rewrite F2'. split; [unfold b; lia|].
-    split; [unfold c; lia|]. split; [exact Ob|]. split; [exact Oc|]. replace (e+i+3) with (e+(i+3)) by lia. exact L1.
-    }
-    split; [pzs; lia|]. split; [exact L3|]. split; [exact L4|]. split.
-    + intros _. destruct n as [|n]; [|specialize (L5 ltac:(discriminate));
-      replace (sm (r ++ b::c::l) + (j+2) + V m) with (sm (r ++ b::c::l) + j + V m + 2*1) in L5 by lia;
-      rewrite Z.odd_add_mul_2 in L5; exact L5].
-      cbn [Cl] in L1. subst l. rewrite Srb, Hq, R2. rewrite !Z.odd_add, ?Z.odd_sub, !Z.odd_add, !Z.odd_mul.
-      destruct (Z.odd j), (Z.odd (V (m-1))), (Z.odd (V m)); reflexivity.
-    + intro G. apply T. apply L6. now replace (j + 2 + 2 * Z.of_nat n) with (j + 2 * Z.of_nat (S n)) by lia.
-Qed.
-Ltac lets := try match goal with x := _ : list Z |- _ => unfold x end.
-Ltac par := subst; lets; cbn [map fold_right List.app]; rewrite ?sm_app;
-  repeat progress rewrite ?Z.odd_sub, ?Z.odd_add, ?Z.odd_mul;
-  repeat match goal with |- context[Z.odd (val ?x)] => destruct (Z.odd (val x)) | |- context[Z.odd (sm ?x)] =>
-    destruct (Z.odd (sm x))
-  | |- context[Z.odd (V ?x)] => destruct (Z.odd (V x)) end; vm_compute; reflexivity.
-Ltac nears := repeat (apply Forall2_cons || apply Forall2_nil); (split; [lia|split; [cbn [fz]; lia|split;
-  [par|lia] ] ]).
-Ltac sums := rewrite ?sm_app; cbn [fold_right List.app]; rewrite ?sm_app; cbn [fold_right].
-Lemma pstep_ok t t' : pstep t = Some t' -> PD t' -> PD t.
-Proof.
-  destruct t as [ [ [ [ [ [ [ [ [m v0] v1] j] L] e] lo] hi] s] g]. intros K G r HP J.
-  pose proof HP as (E0 & E1 & Hm & Hj & He & Hlo & Hs & Ps & Hr & l & Er & Hl).
-  pose proof (V_ge m) as W0. pose proof (V_ge (m+1)) as W1. pose proof (V_rec m Hm) as W2.
-  pose proof (V_rec1 m Hm) as W3.
-  pose proof (V_S m Hm) as W4. rewrite <-E0, <-E1 in *.
-  assert (W2' : val v0 + val v1 + 2 = V (m+1+1)) by (replace (m+1+1) with (m+2) by lia; lia).
-  Ltac use K G HP J Hl Er := eapply push_ok; [exact K|exact G|exact HP|exact J|exact Hl|exact Er|lets; view;
-    rewrite <-?app_assoc; reflexivity|now vals|..];
-    vals; try assumption; try reflexivity; try lia.
-  unfold pstep in K. cbv zeta in K.
-  destruct (v0+$2 <=? j)%B eqn:Q1; [|destruct (j <? v0)%B eqn:Q2; [|destruct L as [|a L];
-    [discriminate|destruct (j =? v0)%B eqn:Q3] ] ]; vals.
-  - apply Z.leb_le in Q1. rewrite Er in Hr. apply Forall_app in Hr as [HL Hr'].
-    assert (Hr : pz r) by (rewrite Er; now apply Forall_app).
-    apply (t_up m r Hm Hr (val j)); [lia|]. rewrite <-E0. rewrite Er at 1. rewrite <-app_assoc.
-    use K G HP J Hl Er; rewrite ?app_assoc, <-?Er; [nears|sums; lia|sums; par].
-  - (* a climb *)
-    apply Z.ltb_lt in Q2. destruct (_ && _ && _) eqn:Q; [|discriminate]. vals. rewrite !andb_true_iff, !Z.leb_le in Q.
-    destruct Q as [ [M2 K1] K2]. apply eqb_prop in K2. apply some_inj in K. subst t'.
-    set (kb := bhalf _) in *. assert (Ek : val kb = (val v0+1-val j)/2) by (unfold kb; now vals).
-    set (k := (val v0+1-val j)/2) in *.
-    pose proof (Z.div_mod (val v0+1-val j) 2 ltac:(lia)) as D1.
-    pose proof (Z.mod_pos_bound (val v0+1-val j) 2 ltac:(lia)) as D2. fold k in D1.
-    destruct (width_ok v0 e ltac:(lia) He) as [X1 X2]. unfold PD, PI, PJ in G. vals. rewrite Ek in G.
-    set (w := val (width v0 e)) in *. clearbody w k. pose proof (Z.pow_pos_nonneg 2 (val e) ltac:(lia) He) as X3.
-    destruct (climb_n (val lo) (val hi+w) (val e) (negb (Z.odd (val v1))) m M2 He Hlo ltac:(rewrite <-E1, Z.odd_add;
-      destruct (Z.odd (val v1)); reflexivity)
-      (Z.to_nat k) 0 r (val j) (2^val e*(val hi+w)) ltac:(lia) Hj ltac:(lia) Hr ltac:(rewrite Z.add_0_r;
-        lia) ltac:(lia) ltac:(rewrite Z.add_0_r; lia)) as (l' & L1 & L2 & L3 & L4 & L5 & L6).
-    { rewrite <-K2, <-E0, <-Ps, <-Z.add_assoc, (Z.odd_add (sm r)). reflexivity. }
-    rewrite Z.add_0_r, Z2Nat.id in * by lia. specialize (L5 ltac:(lia)). apply L6. subst r. rewrite <-app_assoc in *.
-    apply G.
-    + do 4 (split; [try assumption; lia|]). split; [lia|]. split; [exact Hlo|]. split; [lia|].
-      split; [|split; [rewrite app_assoc; apply Forall_app; split; assumption|] ].
-      { rewrite <-K2, <-E0 in L5. rewrite <-Z.add_assoc, Z.odd_add in L5.
-        destruct (Z.odd (sm (map val L++l++l'))), s, (Z.odd (val j+val v0)); cbn in *; congruence. }
-      exists (l++l'). split; [reflexivity|]. cbn [map vg rev]. vals. rewrite Ek.
-      apply Bs_app; [apply (Bs_mono (val lo) (val hi)); try assumption; lia|].
-      exists l', []. rewrite app_nil_r. repeat split. exact L1.
-    + cbn [map vg rev]. rewrite segs_app. apply andb_true_iff. split; [exact J|]. cbn. rewrite andb_true_r.
-      now apply Z.leb_le.
-  - (* a block is eaten *)
-    apply Z.eqb_eq in Q3. destruct (_ && _) eqn:Q; [|discriminate]. vals. rewrite andb_true_iff, !Z.leb_le in Q.
-    destruct Q as [M1 Ha].
-    assert (Er' := Er). cbn [map List.app] in Er'. set (R := map val L++l) in *.
-    assert (HR : pz R) by (rewrite Er' in Hr; now inversion Hr).
-    assert (SR : sm r = val a + sm R) by (rewrite Er'; reflexivity).
-    pose proof (sm_pz R HR). assert (HL : pz (map val L)) by (unfold R in HR; now apply Forall_app in HR).
-    pose proof (t_eat (m-1) R ltac:(lia) HR (val a) Ha) as T. replace (m-1+1) with m in T by lia.
-    replace (m-1+2) with (m+1) in T by lia.
-    rewrite <-E0, <-E1 in T. cbv zeta in T. rewrite Er', Q3.
-    apply T.  use K G HP J Hl Er; fold R; [nears|sums; lia|sums; par].
-  - (* a block is reset *)
-    apply Z.leb_gt in Q1. apply Z.ltb_ge in Q2. apply Z.eqb_neq in Q3. assert (Ej : val j = val v0+1) by lia.
-    assert (Er' := Er). cbn [map List.app] in Er'. set (R := map val L++l) in *.
-    assert (HR : pz R) by (rewrite Er' in Hr; now inversion Hr).
-    assert (SR : sm r = val a + sm R) by (rewrite Er'; reflexivity).
-    pose proof (sm_pz R HR). assert (HL : pz (map val L)) by (unfold R in HR; now apply Forall_app in HR).
-    assert (Ha : 0 <= val a) by (rewrite Er' in Hr; now inversion Hr).
-    assert (HL' : pz (map val ((a+$1)%B::L))) by (view; constructor; [lia|exact HL]). rewrite Er', Ej.
-    destruct ((1 <=? m) && _ && _) eqn:Q; [|destruct ((_ + 2 <=? _) && _) eqn:Q';
-      [|destruct ((1 <=? m) && _ && _ && _) eqn:Q''; [|discriminate] ] ].
-    + vals. rewrite !andb_true_iff, !Z.leb_le in Q.
-      pose proof (t_bump (m-1) R ltac:(lia) HR (val a) Ha) as T. replace (m-1+1) with m in T by lia.
-      replace (m-1+2) with (m+1) in T by lia.
-      rewrite <-E0, <-E1 in T. specialize (T ltac:(lia)). apply T.
-      use K G HP J Hl Er; fold R; [nears|sums; lia|sums; par].
-    + vals. rewrite !andb_true_iff, !Z.leb_le in Q'.
-      pose proof (t_mid m R Hm HR (val a)) as T. rewrite <-E0, <-E1 in T. specialize (T ltac:(lia) ltac:(lia)).
-      apply T. use K G HP J Hl Er; fold R; [nears|sums; lia|sums; par].
-    + vals. rewrite !andb_true_iff, !Z.leb_le in Q''.
-      pose proof (t_upper (m-1) R (val a) ltac:(lia) HR) as T. replace (m-1+1) with m in T by lia.
-      replace (m-1+2) with (m+1) in T by lia. replace (m-1+4) with (m+3) in T by lia.
-      rewrite <-E0, <-E1 in T. specialize (T ltac:(lia) ltac:(lia) ltac:(lia)). apply T.
-      use K G HP J Hl Er; fold R; [nears|sums; lia|sums; par].
-Qed.
-
-Fixpoint itn {A} (f:A -> option A) n x := match n with O => Some x | S n => match f x with Some y => itn f n y | None
-  => None end end.
-Lemma xiter n : forall t t', XI t -> itn xstep n t = Some t' -> XI t' /\ (XD t' -> XD t).
-Proof.
-  induction n as [|n IH]; intros t t' I K; cbn [itn] in K; [apply some_inj in K; subst; auto|].
-  destruct (xstep t) as [t1|] eqn:E; [|discriminate].
-  destruct (xstep_ok _ _ I E) as [I1 G1]. destruct (IH _ _ I1 K) as [I2 G2]. auto.
-Qed.
-
-End Rounds.
-
-(** ** The table, and good fractions near 3 log 2 *)
-Definition spec := (Z*Z*Z*Z*bool)%type.
-Section Conv.
-Variables (C : Con) (sp : list spec).
-Notation D := (cD C).
-Variable (n0 : nat).
-Hypothesis (HP : cP C = wz n0) (HD : D = 2^cP C).
-End Conv.
 Definition ofC C := {| bu := cu C; w := Z.to_nat (cP C / 54); d2 := bz (2 * cD C); bt1 := bz (t1 C); bt2 := bz (t2 C);
   bh1 :=
   bz (h1 C); bh2 := bz (h2 C); bs1 := bz (s1 C); bs2 := bz (s2 C); bb1 := bz (b1 C); bb2 := bz (b2 C) |}.
@@ -695,7 +339,20 @@ Proof. intros W D. unfold cv. rewrite W. unfold ofC. cbn [bu d2 bt1 bt2 bh1 bh2 
   destruct C. split; reflexivity. Qed.
 (* the smaller of k / 6 and (A - g D) / (18 log 2 - g), from the leading parts and the numbers 2^(2P) / (18 log 2 - g)
   in l *)
+Fixpoint len a := match a with BigUint.BigUintNil => O | BigUint.BigUintCons _ a => S (len a) end.
 Definition blen x := match x with Bp a => len a | Bn _ => O end.
+Lemma len_ok a : BigUint.toZ a < 2^wz (len a).
+Proof.
+  induction a as [|a0 a IH]; [reflexivity|]. cbn [len BigUint.toZ]. rewrite wz_S, BigUint.mask_spec.
+  pose proof (Z.mod_pos_bound (Uint63.to_Z a0) (2^54) ltac:(lia)). lia.
+Qed.
+Transparent val.
+(* a bound for the number of bits *)
+Definition bsz x := bz (wz (blen x)).
+Lemma bsz_ok x : val x < 2^val (bsz x).
+Proof. unfold bsz. rewrite bz_ok. destruct x as [a|a]; [apply len_ok|]. cbn [val blen]. pose proof (BigUint.toZ_ge0 a). change (2^wz 0) with 1.
+  lia. Qed.
+Opaque val.
 Definition jfB (c:CB) (l:list (Z*BZ)) (A k _:BZ) (g:Z) : BZ := let k6 := bdiv6 k in let A := (A - bshl (w c) $g)%B in
   if (bmul $18 (bt2 c) <=? bshl (w c) $g)%B then k6 else match find (fun x => fst x =? g) l with None => ($0)%B | Some
     (_,r) =>
@@ -704,6 +361,3 @@ Definition jfB (c:CB) (l:list (Z*BZ)) (A k _:BZ) (g:Z) : BZ := let k6 := bdiv6 k
 Definition ivB c i := ((bb1 c + i * bt1 c)%B, (bb2 c + i * bt2 c)%B).
 Lemma ivB_ok c i : vp (ivB c i) = iv (cv c) F1 (val i).
 Proof. unfold vp, ivB, iv. cbn [fst snd]. now rewrite !badd_ok, !bmul_ok. Qed.
-Section Final.
-Context {Gl : Goal} {Ff : Fat Gl}.
-End Final.

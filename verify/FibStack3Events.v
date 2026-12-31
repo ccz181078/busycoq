@@ -623,41 +623,13 @@ Qed.
 Definition more (t:pst) U : pst := let '(m,v0,v1,j,L,e,lo,hi,s,g) := t in (m,v0,v1,j,(L++U)%list,e,lo,hi,s,g).
 Lemma pstep_more U t t' : pstep t = Some t' -> pstep (more t U) = Some (more t' U).
 Proof.
-  destruct t as [ [ [ [ [ [ [ [ [m v0] v1] j] L] e] lo] hi] s] g].
-  assert (P : forall m' v0' v1' j' L' nw de d s' t', push (m,v0,v1,j,L,e,lo,hi,s,g) m' v0' v1' j' L' nw de d s' = Some
-    t' ->
-    push (m,v0,v1,j,(L++U)%list,e,lo,hi,s,g) m' v0' v1' j' (L'++U)%list nw de d s' = Some (more t' U)).
-  { intros m' v0' v1' j' L' nw de d s' t2. unfold push. cbv zeta. destruct (_ && _)%bool; [|discriminate].
-    intro K. apply some_inj in K. now subst t2. }
-  unfold more at 1. unfold pstep. cbv zeta. destruct (_ <=? j)%B; [apply P|]. destruct (j <? v0)%B.
-  { destruct (_ && _ && _); [|discriminate]. intro K. apply some_inj in K. now subst t'. }
-  destruct L as [|a L]; [discriminate|]. cbn [List.app].
-  assert (P' : forall m' v0' v1' j' L' nw de d s' t', push (m,v0,v1,j,(a::L)%list,e,lo,hi,s,g) m' v0' v1' j' L' nw de d
-    s' = Some t' ->
-    push (m,v0,v1,j,(a::L++U)%list,e,lo,hi,s,g) m' v0' v1' j' (L'++U)%list nw de d s' = Some (more t' U)) by exact P.
-  repeat match goal with |- context[if ?b then _ else _] => destruct b end; try discriminate; intro K;
-    try exact (P' _ _ _ _ _ _ _ _ _ _ K); exact (P' _ _ _ _ (_::_)%list _ _ _ _ _ K).
+  destruct t as [ [ [ [ [ [ [ [ [m v0] v1] j] L] e] lo] hi] s] g]. unfold more at 1. unfold pstep, push. cbv zeta.
+  destruct L as [|a L]; cbn [List.app];
+    repeat match goal with |- context[if ?b then _ else _] => destruct b end; try discriminate; intros [= <-];
+    reflexivity.
 Qed.
-Lemma pgo_ok n U t t' r : itn pstep n t = Some t' -> PI (more t U) r -> PJ t -> exists r', PI (more t' U) r' /\ PJ t' /\
-  let '(m,_,_,j,_,_,_,_,_,_) := t in let '(m',_,_,j',_,_,_,_,_,_) := t' in Rounds (sT m (val j) r) (sT m' (val j') r').
+Lemma piter_more U n : forall t t', itn pstep n t = Some t' -> itn pstep n (more t U) = Some (more t' U).
 Proof.
-  revert t t' r. induction n as [|n IH]; intros t t' r K I J; cbn [itn] in K.
-  { apply some_inj in K. subst t'. exists r. split; [exact I|]. split; [exact J|].
-    destruct t as [ [ [ [ [ [ [ [ [? ?] ?] ?] ?] ?] ?] ?] ?] ?]. apply rs_refl. }
-  destruct (pstep t) as [t1|] eqn:E; [|discriminate]. apply (pstep_more U) in E.
-  set (Tg := fun s => exists r1, PI (more t1 U) r1 /\ PJ t1 /\ let '(m',_,_,j',_,_,_,_,_,_) := t1 in Rounds s (sT m'
-    (val j') r1)).
-  assert (Bk : forall s u, Next s u -> Tg u -> Tg s).
-  { intros s u N (r1 & A & B & R). exists r1. split; [exact A|]. split; [exact B|].
-    destruct t1 as [ [ [ [ [ [ [ [ [? ?] ?] ?] ?] ?] ?] ?] ?] ?]. exact (rs_step _ _ _ (r_next _ _ N) R). }
-  pose proof (@pstep_ok {| Shown := Tg; back := Bk |} _ _ E) as X.
-  assert (A : Tg (let '(m,_,_,j,_,_,_,_,_,_) := t in sT m (val j) r)).
-  { assert (Y : @PD {| Shown := Tg; back := Bk |} (more t1 U)).
-    { unfold PD. intros r1 I1 J1. subst Tg. destruct t1 as [ [ [ [ [ [ [ [ [? ?] ?] ?] ?] ?] ?] ?] ?] ?]. exists r1.
-      split; [exact I1|]. split; [exact J1|]. apply rs_refl. }
-    specialize (X Y r I). destruct t as [ [ [ [ [ [ [ [ [? ?] ?] ?] ?] ?] ?] ?] ?] ?]. exact (X J). }
-  destruct A as (r1 & I1 & J1 & R1). destruct (IH _ _ _ K I1 J1) as (r' & I' & J' & R'). exists r'. split; [exact I'|].
-    split; [exact J'|].
-  destruct t as [ [ [ [ [ [ [ [ [? ?] ?] ?] ?] ?] ?] ?] ?] ?], t' as [ [ [ [ [ [ [ [ [? ?] ?] ?] ?] ?] ?] ?] ?] ?],
-    t1 as [ [ [ [ [ [ [ [ [? ?] ?] ?] ?] ?] ?] ?] ?] ?]. eapply Rounds_trans; eassumption.
+  induction n as [|n IH]; intros t t' K; cbn [itn] in *; [now injection K as ->|].
+  destruct (pstep t) as [t1|] eqn:E; [|discriminate]. rewrite (pstep_more U _ _ E). now apply IH.
 Qed.

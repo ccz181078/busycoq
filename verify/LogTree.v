@@ -147,30 +147,23 @@ Qed.
 End Num.
 
 (** ** The tree *)
-(* a constant below 2^54 in two halves *)
-Definition cval (o:int*int) := to_Z (fst o) * 2^27 + to_Z (snd o).
-Definition pok (o:int*int) := (fst o <? 134217728)%uint63 && (snd o <? 134217728)%uint63.
-Definition mp x (o:int*int) := mla x (fst o) (snd o) 0%uint63.
-Definition cz (x:Z) := let o := Uint63.of_Z x in ((o >> hwB')%uint63, (o land hmask)%uint63).
+(* a constant below 2^54 *)
+Definition cval (o:int) := to_Z o.
+Definition pok (o:int) := (o <? 18014398509481984)%uint63.
+Definition mp x o := mac x o 0%uint63 BigUintNil.
+Definition cz (x:Z) := Uint63.of_Z x.
 Lemma mp_ok x o : pok o = true -> toZ (mp x o) = toZ x * cval o.
 Proof.
-  intro H. apply andb_true_iff in H. destruct H as [A B]. apply Uint63.ltb_spec in A, B. change (to_Z 134217728) with
-      (2^27) in *.
-  unfold mp, cval. rewrite mla_ok by (assumption || reflexivity). change (to_Z 0) with 0. ring.
+  intro H. apply Uint63.ltb_spec in H. unfold mp. rewrite mac_ok by (assumption || reflexivity).
+  cbn [toZ]. change (to_Z 0) with 0. unfold cval. ring.
 Qed.
 Lemma cz_ok x : 0 <= x < 2^54 -> pok (cz x) = true /\ cval (cz x) = x.
 Proof.
-  intro H. unfold cz, pok, cval. cbn [fst snd]. assert (E : to_Z (Uint63.of_Z x) = x) by (rewrite of_Z_spec; apply
-      Z.mod_small;
-    change wB with (2^63); lia).
-  set (o := Uint63.of_Z x) in *. assert (A : to_Z (o >> hwB')%uint63 = x / 2^27) by (rewrite lsr_Z, E; reflexivity).
-  assert (B : to_Z (o land hmask)%uint63 = x mod 2^27) by (rewrite hmask_spec, E; reflexivity).
-  pose proof (Z.mod_pos_bound x (2^27) ltac:(lia)). pose proof (Z.div_mod x (2^27) ltac:(lia)).
-  split; [|rewrite A, B; lia]. apply andb_true_iff. split; apply Uint63.ltb_spec; change (to_Z 134217728) with (2^27);
-    rewrite ?A, ?B; [apply Z.div_lt_upper_bound; lia|lia].
+  intro H. assert (E : cval (cz x) = x) by (unfold cval, cz; rewrite of_Z_spec; apply Z.mod_small;
+    change wB with (2^63); lia). split; [|exact E]. apply Uint63.ltb_spec. fold (cval (cz x)). rewrite E. apply H.
 Qed.
 Section Tree.
-Variables (W W1 : int) (p q : int*int) (c : nat).
+Variables (W W1 : int) (p q : int) (c : nat).
 Notation nm := (nm W W1).
 Notation na := (na W1).
 Fixpoint leaf n a := match n with O => (BigUintCons 1 BigUintNil, BigUintCons 1 BigUintNil, BigUintNil) | S n =>

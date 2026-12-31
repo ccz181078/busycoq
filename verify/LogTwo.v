@@ -61,14 +61,7 @@ Definition rat (V : Z) (s1 s2 s3 s4 s5 r l : BigUint) : bool :=
     BigUint.leb (shlw (Z.to_nat (2*V)) (ofZ 5)) (mulb (r [+] ofZ 2) (r [+] ofZ 2)) && 
     BigUint.leb (Y [+] mulb l' e2) (mulb r (BigUint.sub U e1)) &&
     BigUint.leb (mulb (r [+] ofZ 2) (U [+] e1) [+] mulb l' e2 [+] shlw 2 e2) (Y [+] W').
-(* such r and l *)
-Definition rt5 V := let (y,k) := isq5 60 (Z.max 4 (V+1)) in shrw (Z.to_nat (k-V)) (kz 5 y).
-Definition l2q V s1 s2 s3 s4 s5 r := quo (mulb r (BigUint.sub (kz 468 s1 [+] kz 69992 s3) (kz 9602 s2))) (-2) (kz 45
-    s4 [+] kz 73 s5) (V-2).
 Definition Est V s x := IZR (toZ s) - 1 <= Lx x * bw V <= IZR (toZ s) + 4.
-Lemma ser_est V H c g p q x : 0 < x -> x*x = IZR (cval p) / IZR (cval q) -> forall s, ser V H c g p q = Some s -> Est
-    V s x.
-Proof. intros X Z s E. exact (ser_ok V H c g p q s x E X Z). Qed.
 Lemma ratio_ok s G T b b2 c L r U W u w e1 e2 : s*s = 5 -> 0 < s -> 1 <= c -> 1 <= b2 -> b = c*b2 -> 0 <= L -> 0 <= r ->
   5*G*b = s*w -> u = T*b -> U-e1 < u < U+e1 -> W-e2 < w < W+e2 -> 0 <= U-e1 -> 0 <= W-e2 -> r*r <= 5*(b*b) ->
   5*(b*b) <= (r+2)*(r+2) -> L*b2*W + L*b2*e2 <= r*(U-e1) -> (r+2)*(U+e1) + L*b2*e2 + e2*b2 <= L*b2*W + W*b2 ->

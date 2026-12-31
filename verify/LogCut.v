@@ -43,7 +43,7 @@ Qed.
 
 (* a series to V words with c 2^H terms; its terms from i c 2^h on, for the next c 2^h *)
 Section Cut.
-Variables (V : Z) (c : nat) (g : Z) (p q : int*int).
+Variables (V : Z) (c : nat) (g : Z) (p q : int).
 Notation W := (Uint63.of_Z (V+3)).
 Notation W1 := (Uint63.of_Z (V+2)).
 Definition part h i := let '(l,_,_,o) := lev W W1 p q c h in let (b,t) := node W W1 p q c l (i*o) in (pk2 b, pk2 t).

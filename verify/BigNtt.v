@@ -111,8 +111,6 @@ Variable ph : Z -> K.
 Hypothesis ph_add : forall x y, ph (x+y) = ad (ph x) (ph y).
 Hypothesis ph_mul : forall x y, ph (x*y) = ml_ (ph x) (ph y).
 Hypothesis ph_1 : ph 1 = l.
-Lemma ph_0 : ph 0 = o.
-Proof. assert (ph 0 = sb (ph (0+0)) (ph 0)) as -> by (rewrite ph_add; ring). change (0+0) with 0. ring. Qed.
 Lemma ph_sub x y : ph (x-y) = sb (ph x) (ph y).
 Proof. replace (ph x) with (ph ((x-y)+y)) by (f_equal; ring). rewrite ph_add. ring. Qed.
 Definition ps x := ph (to_Z x).
@@ -180,7 +178,7 @@ Proof.
         Z.mod_mod by lia. }
   assert (0 <= m < 2^32) by (rewrite M; apply Z.mod_pos_bound; lia). exists m. split; [|assumption].
   pose proof (to_Z_bounded s). assert (0 <= m*P <= 2^32*2^29) by nia.
-  rewrite lsr_Z, add_spec, mul_spec. fold m. change (to_Z 32) with 32. change wB with (2^63) in *.
+  rewrite lsr_spec, add_spec, mul_spec. fold m. change (to_Z 32) with 32. change wB with (2^63) in *.
   rewrite (Z.mod_small (m*P)), Z.mod_small by lia.
   assert ((to_Z s + m*P) mod 2^32 = 0) as D.
   { rewrite M, Z.add_mod, Z.mul_mod_idemp_l, <-Z.add_mod by lia.
@@ -235,7 +233,6 @@ Ltac st := repeat match goal with
       destruct (mo_1 a b ltac:(lia) ltac:(lia)) as [H E]; set (y := mo (a*b)%uint63) in *; clearbody y; pose proof
           (to_Z_bounded y) end.
 Notation I := (om i).
-Lemma I2 x : (I * (I * x))%K = (- x)%K. Proof. transitivity ((I * I) * x)%K; [ring|]. unfold om. rewrite Kpi. ring. Qed.
 Definition app (m:K*K*K*K) a b c e := let '(u,v,w,x) := m in (u*a + v*b + w*c + x*e)%K.
 (* a map on four digits that is linear with rows M1 .. M4 *)
 Definition tr (h : forall A, int->int->int->int->(int->int->int->int->A)->A) B B' M1 M2 M3 M4 := forall a b c e,
@@ -728,7 +725,6 @@ End Zn.
 Notation id := (fun x:Z => x).
 Notation evz := (ev Z Z.add Z.mul id).
 Notation evlz := (evl Z 0 Z.add Z.mul id).
-Definition Zr : ring_theory 0 1 Z.add Z.mul Z.sub Z.opp eq := Zth.
 Section One.
 Variables p q r i f0 s0 : int.
 Variable rho : Z.
@@ -947,10 +943,10 @@ Proof.
     set (u := to_Z u0). vm_compute in u. subst u. rewrite !Z.mod_small by lia. reflexivity. }
   set (m := ((n >> 27) + z*u1 + o1)%uint63). pose proof (to_Z_bounded n).
   assert (N2 : to_Z m = to_Z n / B + to_Z z * to_Z u1 + to_Z o1).
-  { unfold m. rewrite !add_spec, !mul_spec, lsr_Z. change (to_Z 27) with 27. change wB with (2^63).
+  { unfold m. rewrite !add_spec, !mul_spec, lsr_spec. change (to_Z 27) with 27. change wB with (2^63).
     set (u := to_Z u1). vm_compute in u. subst u. rewrite !Z.mod_small by (Z.div_mod_to_equations; lia). reflexivity. }
   pose proof (to_Z_bounded m). assert (N3 : to_Z ((m >> 27) + z*u2)%uint63 = to_Z m / B + to_Z z * 3).
-  { rewrite add_spec, mul_spec, lsr_Z. change (to_Z 27) with 27. change wB with (2^63). change (to_Z u2) with 3.
+  { rewrite add_spec, mul_spec, lsr_spec. change (to_Z 27) with 27. change wB with (2^63). change (to_Z u2) with 3.
     rewrite !Z.mod_small by (Z.div_mod_to_equations; lia). reflexivity. }
   rewrite N3, !(land_spec' _ h27). change (to_Z h27) with (Z.ones 27). rewrite !Z.land_ones by lia.
   revert N1 N2. set (u := to_Z u0). vm_compute in u. subst u. set (u := to_Z u1). vm_compute in u. subst u. intros N1
@@ -1055,7 +1051,8 @@ Proof. rewrite land_spec'. change (to_Z h27) with (Z.ones 27). rewrite Z.land_on
     Qed.
 Lemma w_eq x : to_Z (x land mask)%uint63 = wl x + B * wh x.
 Proof.
-  rewrite mask_spec, !(land_spec' _ h27), lsr_Z. change (to_Z h27) with (Z.ones 27). change (to_Z 27) with 27. rewrite
+  rewrite mask_spec, !(land_spec' _ h27), lsr_spec. change (to_Z h27) with (Z.ones 27). change (to_Z 27) with 27.
+    rewrite
       !Z.land_ones by lia.
   change (2^54) with (B*B). rewrite Z.rem_mul_r by lia. ring.
 Qed.

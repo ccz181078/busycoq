@@ -15,7 +15,7 @@ Fixpoint col2 a r c := match a with [] => [c land hmask; c >> hwB'] | _::a' => l
 Fixpoint col1 a b r c := match b with [] => col2 (tl a) r c | d::b => let r := d::r in let s := ip r a c in
   (s land hmask) :: col1 a b r (s >> hwB') end.
 (* b has at most 128 words *)
-Definition mulk a b := let d := dg b in if Nat.leb (length d) 256 then undg (col1 (dg a) d [] 0) else mulv a b.
+Definition mulk a b := let d := dg b in if Nat.leb (length d) 256 then undg (col1 (dg a) d [] 0) else product a b.
 
 Local Open Scope Z_scope.
 Notation X := (2^27).
@@ -50,7 +50,7 @@ Proof.
 Qed.
 Lemma spl s : to_Z (s land hmask)%uint63 + X * to_Z (s >> hwB')%uint63 = to_Z s /\ to_Z (s land hmask)%uint63 < X.
 Proof.
-  rewrite hmask_spec, lsr_Z. change (to_Z hwB') with 27. pose proof (Z.div_mod (to_Z s) X ltac:(lia)).
+  rewrite hmask_spec, lsr_spec. change (to_Z hwB') with 27. pose proof (Z.div_mod (to_Z s) X ltac:(lia)).
   pose proof (Z.mod_pos_bound (to_Z s) X ltac:(lia)). lia.
 Qed.
 Lemma sm_tl a : sm a -> sm (tl a). Proof. intros [|]; [constructor|assumption]. Qed.
@@ -59,7 +59,7 @@ Lemma step r a c : sm r -> sm a -> (length r <= 256)%nat -> to_Z c < 2^36 -> let
 Proof.
   intros R A L C s. assert (L' : Z.of_nat (length r) <= 256) by lia. assert (E : to_Z s = to_Z c + ipz r a) by (apply
       ip_ok; try assumption; lia). split; [exact E|].
-  pose proof (ipz_bd r a R A). clearbody s. rewrite lsr_Z. change (2^to_Z hwB') with X. apply Z.div_lt_upper_bound;
+  pose proof (ipz_bd r a R A). clearbody s. rewrite lsr_spec. change (2^to_Z hwB') with X. apply Z.div_lt_upper_bound;
       [lia|]. lia.
 Qed.
 Lemma col2_ok r : sm r -> (length r <= 256)%nat -> forall a c, sm a -> to_Z c < 2^36 ->
@@ -67,7 +67,7 @@ Lemma col2_ok r : sm r -> (length r <= 256)%nat -> forall a c, sm a -> to_Z c < 
 Proof.
   intros R L. induction a as [|x a IH]; intros c A C.
   - cbn [col2 dv]. rewrite cross_nil. destruct (spl c) as [E B]. split; [repeat constructor; [exact B|]|lia].
-    rewrite lsr_Z. apply Z.div_lt_upper_bound; change (2^to_Z hwB') with X; lia.
+    rewrite lsr_spec. apply Z.div_lt_upper_bound; change (2^to_Z hwB') with X; lia.
   - cbn [col2 dv]. destruct (step r (x::a) c R A L C) as [E B]. set (s := ip r (x::a) c) in *. destruct (spl s) as [E'
       B'].
     destruct (IH (s >> hwB')%uint63 (sm_tl _ A) B) as [I1 I2]. split; [now constructor|]. rewrite I2, (cross_ip r
@@ -94,7 +94,7 @@ Proof.
   { rewrite !hmask_spec, M. change (2^54) with (X*X). rewrite Z.rem_mul_r by lia. rewrite (Z.mul_comm X), Z.mod_add,
       Z.mod_mod; lia. }
   rewrite E2 in E. split; [|change (2^54) with (X*X); lia]. constructor; [apply spl|constructor; [|exact IH1] ].
-  rewrite lsr_Z. apply Z.div_lt_upper_bound; change (2^to_Z hwB') with X; lia.
+  rewrite lsr_spec. apply Z.div_lt_upper_bound; change (2^to_Z hwB') with X; lia.
 Qed.
 Lemma undg_ok : forall l, sm l -> toZ (undg l) = dv l.
 Proof.
@@ -106,7 +106,7 @@ Proof.
 Qed.
 Lemma mulk_ok a b : toZ (mulk a b) = toZ a * toZ b.
 Proof.
-  unfold mulk. destruct (Nat.leb_spec (length (dg b)) 256) as [L|]; [|apply mulv_ok].
+  unfold mulk. destruct (Nat.leb_spec (length (dg b)) 256) as [L|]; [|apply product_ok].
   destruct (dg_ok a) as [A Ea], (dg_ok b) as [B Eb]. destruct (col1_ok (dg a) A (dg b) [] 0%uint63 ltac:(constructor)
       B L
     ltac:(cbn; lia)) as [C Ec]. rewrite undg_ok, Ec, Ea, Eb by exact C. cbn [cross]. change (to_Z 0) with 0. ring.

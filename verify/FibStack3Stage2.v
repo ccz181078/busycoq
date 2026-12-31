@@ -91,7 +91,8 @@ Proof.
   assert (Lo1 : V (a1 + 3*z + 1) < b).
   { assert (B2b : Bl lo hi F1 (u+0) (2*b)) by (rewrite Z.add_0_r; unfold Bl; cbn [fz]; rewrite Bu; split; lia).
     pose proof (sint_Sz C lo hi u z d F1 0 (2*b) OK u0 (Z.le_refl 0) Sh B2b) as S.
-    pose proof (c_gt2 (Rr:=par_reader Dead R κ) C e E HE eq_refl (oD _ _ _ OK) (ot2 _ _ _ OK) (oL2 _ _ _ OK) _ _ (a1 + 3*z + 1) S ltac:(lia)) as
+    pose proof (c_gt2 (Rr:=par_reader Dead R κ) C e E HE eq_refl (oD _ _ _ OK) (ot2 _ _ _ OK) (oL2 _ _ _ OK)
+      _ _ (a1 + 3*z + 1) S ltac:(lia)) as
       K.
     unfold sh in K. cbn [fst] in K. pose proof (div_level (fst (sint C d F1 0) - t2 C - e) (cD C) (a1+1) D0 ltac:(unfold
       a1; lia)).
@@ -181,6 +182,10 @@ Qed.
 Fixpoint sparB g := match g with [] => false | OneB _ _ q :: g => xorb q (sparB g) | ClmB _ _ _ :: g => sparB g end.
 Lemma sparB_ok g : sparB g = spar (map vg g).
 Proof. induction g as [|[] g IH]; cbn [sparB spar map vg]; now rewrite ?IH. Qed.
+Definition segsB := forallb (fun x => match x with OneB _ i _ | ClmB i _ _ => ($0 <=? i)%B end).
+Lemma segsB_ok g : segsB g = segs_ok (map vg g).
+Proof. unfold segsB. induction g as [|[] g IH]; cbn [forallb segs_ok map vg]; [reflexivity|..]; rewrite IH;
+  now vals. Qed.
 
 (** ** The bound for the level *)
 Definition bmx x y := if (x <=? y)%B then y else x.
@@ -265,8 +270,9 @@ Definition stage2 (y:Mid1) : bool :=
     (0 <=? y_m y) && ($1 <=? y_x y)%B && ($0 <=? y_6 y)%B && ($0 <=? y_7 y)%B && ($1 <=? y_f y)%B && (0 <=? y_k y) &&
     (0 <? lo1) && (100 * hi1 <=? 101 * lo1) && ($0 <=? l2)%B && (y_T y <=? bshlb (y_e2 y) (bz (y_hi y)))%B &&
     forallb (fun u => ($0 <=? u)%B && let (z,d) := shiftOf mu P q l2 ($(y_e2 y) + u)%B in farOk C0 E z d) (y_us y) then
-  let (v0,v1) := vf mu (y_m y) in let s0 := negb (xorb (xorb (bodd (y_x y)) (bodd v0)) (bodd v1)) in
-  match itn pstep 8 (y_m y, v0, v1, y_x y, [y_6 y; y_7 y; y_f y], e0, bz (y_lo y), bz (y_hi y), s0, []) with
+  let (v0,v1) := vf mu (y_m y) in if negb (bsz ($64*(v0+v1+$4)) <=? e0)%B then false else
+  let s0 := negb (xorb (xorb (bodd (y_x y)) (bodd v0)) (bodd v1)) in
+  match itn pstep 8 (y_m y, v0, v1, y_x y, [y_6 y; y_7 y; y_f y], e0, bz (y_lo y - 1), bz (y_hi y + 1), s0, []) with
   | Some (m,v0,v1,j,[f],_,lo,hi,s,g) => let ss := rev g in let pre := firstn 8 ss in let lo := val lo in let hi := val
     hi in
     match skipn 8 ss with
@@ -280,6 +286,7 @@ Definition stage2 (y:Mid1) : bool :=
       (cP C =? P) && (j =? $3)%B && (f =? y_f y + $1)%B && (46 <=? m) && ($100 * y_f y <=? $797 * v0)%B && (lo1 <=? lo)
         &&
       (hi <=? hi1) && (100 <=? hi) && (y_hi y <=? hi) && (1 <=? KP) && ($1 <=? k1)%B && (u <=? eF)%B &&
+      segsB ss &&
       chkB 0 F1 (e0 - $1)%B (pre ++ [ClmB i k false; OneB f1 e1 q1; OneB f2 e2 q2; OneB f3 e3 q3]) &&
       match gsegsB (hBdB C) (g0 + $3 * ($(2 + 2 * y_k y) + y_n y))%B pre with None => false | Some g' =>
         winOkB C E κ g' k1 (One F1 2 false :: Clm 3 (KP-1) false :: sb) fF (val (eF-u)%B) z d end
@@ -318,8 +325,7 @@ Proof.
     split; lia.
 Qed.
 
-Variable Dead : nat*nat*list nat*nat -> Prop.
-Hypothesis R : Rules Dead.
+Notation R := rules.
 Theorem stage2_ok y s w N : Mid1_ok y s w N -> stage2 y = true -> Dead s.
 Proof.
   intros [O1 O2 O3 O4 O5 O6] K. unfold stage2 in K.
@@ -337,6 +343,9 @@ Proof.
   pose proof (OC0 true) as OK0. pose proof (olo _ _ _ OK0) as ylo. pose proof (olh _ _ _ OK0) as ylh.
   destruct (vf_ok mu mu_ok (y_m y) ltac:(assumption)) as [Vm0 Vm1]. destruct (vf mu (y_m y)) as [v0 v1].
     cbn [fst snd] in Vm0, Vm1.
+  destruct (negb _) eqn:Sp in K; [discriminate|]. apply negb_false_iff in Sp. vals. apply Z.leb_le in Sp.
+    fold e0 in Sp. pose proof (bsz_ok ($64*(v0+v1+$4))%B) as Sp'. pose proof (Z.pow_le_mono_r 2 _ _ ltac:(lia) Sp).
+    clear Sp. rename Sp' into Sp. vals.
   destruct (itn pstep 8 _) as [ [ [ [ [ [ [ [ [ [m v0'] v1'] j] [|f [|] ] ] e'] lo] hi] sg] g]|] eqn:EP;
     try discriminate.
   destruct (skipn 8 (rev g)) as [|[|iB kB [|] ] sr] eqn:EsB; try discriminate.
@@ -344,12 +353,13 @@ Proof.
   destruct (mkCon true P pr (val lo) (val hi)) as [C|] eqn:EC; [|discriminate].
   destruct (hBdB _ (bz (y_e2 y + 10))) as [bB|] eqn:Hb0; [|discriminate].
   set (uB := (iB + $3*(kB - $KP))%B) in *. destruct (shiftOf mu P q l2 uB) as [z d] eqn:Sz0.
-  rewrite chkB_ok, map_app, sparB_ok in K.
+  rewrite chkB_ok, map_app, sparB_ok, segsB_ok in K.
   destruct (_ && _) eqn:Q' in K; [|discriminate]. repeat (apply andb_true_iff in Q' as [Q' ?]). vals.
   repeat match goal with H : (_ <=? _) = true |- _ => apply Z.leb_le in H | H : (_ <? _) = true |- _ => apply Z.ltb_lt
     in H
     | H : (_ =? _) = true |- _ => apply Z.eqb_eq in H end.
   match goal with H : chk _ _ _ _ = true |- _ => rename H into Hchk end.
+  match goal with H : segs_ok _ = true |- _ => rename H into J1 end. rewrite map_rev in J1.
   destruct (gsegsB _ _ _) as [gB|] eqn:G; [|discriminate]. clear K.
   match goal with H : winOkB _ _ _ _ _ _ _ _ _ _ = true |- _ => rename H into Hwin end.
   assert (Es : skipn 8 (rev (map vg g)) = Clm (val iB) (val kB) false :: One f1 (val e1B) q1 :: One f2 (val e2B) q2 ::
@@ -383,18 +393,22 @@ Proof.
   assert (Pr : pz r) by (unfold r; cbn [List.app map]; repeat (constructor; [lia|]); exact PU).
   pose proof (list_sum_len r Pr) as Sr. rewrite Er in Sr. destruct O2 as [T1 T2].
   set (t0 := (_, _, _, _, _, _, _, _, _, _)) in EP at 1.
+  assert (ylo1 : 1 < y_lo y) by (pose proof (Z.mul_div_le (999 * y_lo y) 1000 ltac:(lia)); unfold lo1 in *; lia).
   assert (I0 : PI (more t0 U) r).
   { unfold t0, more, PI. vals. fold e0. split; [exact Vm0|]. split; [exact Vm1|]. split; [lia|]. split; [lia|].
     split; [lia|].
-    split; [lia|]. split; [rewrite <-Sr; destruct O4 as [B1 B2]; cbn [fz] in B1, B2; lia|].
+    split; [lia|]. split; [rewrite <-Sr; destruct O4 as [B1 B2]; cbn [fz] in B1, B2; unfold spare;
+      fold e0 in B1, B2; lia|].
     split; [|split; [exact Pr|exists []; split; [symmetry; apply app_nil_r|reflexivity] ] ].
     rewrite <-Sr, Vm0, Vm1. apply (f_equal Z.of_nat) in T2. rewrite Nat2Z.inj_mod in T2.
       change (Z.of_nat 2) with 2 in T2.
     rewrite Zmod_odd in T2. rewrite !Nat2Z.inj_add, vVS, vV, !Z2Nat.id, !Z.odd_add in T2 by (try apply V_ge; lia).
     destruct (Z.odd (Z.of_nat _)), (Z.odd (val (y_x y))), (Z.odd (V (y_m y))), (Z.odd (V (y_m y + 1))); cbn in T2;
       try discriminate; reflexivity. }
-  destruct (pgo_ok 8 U _ _ r EP I0 eq_refl) as (r' & I1 & J1 & Rr). unfold t0 in Rr. clear I0 EP t0.
-  unfold PJ in J1. fold ss in J1. unfold more, PI in I1. fold ss in I1.
+  assert (EN : (Z.to_nat (y_m y), natB (y_x y), y_r y w, N) = sT (y_m y) (val (y_x y)) r).
+  { unfold sT. rewrite Er. f_equal. rewrite <-Sr. lia. }
+  rewrite EN in O1. apply O1, DT_dead, (piter 8 _ _ (piter_more U 8 _ _ EP)); [|exact I0]. clear I0 EP t0.
+  intros r' I1. unfold more in I1 |- *. unfold PI in I1. fold ss in I1. apply DT_dead.
   destruct I1 as (V0' & V1' & m0 & _ & _ & _ & _ & Os & Pr' & l & Er' & Bl').
   rewrite <-(firstn_skipn 8 ss), Es in Bl', J1. set (pre := firstn 8 ss) in *. clearbody pre. clear Es.
   rewrite segs_app in J1. apply andb_true_iff in J1 as [Jp J1].
@@ -460,9 +474,7 @@ Proof.
   (* the states *)
   match goal with H : val j = 3 |- _ => rename H into Hj end.
     match goal with H : val f = _ |- _ => rename H into Hf end.
-  assert (EN : (Z.to_nat (y_m y), natB (y_x y), y_r y w, N) = sT (y_m y) (val (y_x y)) r).
-  { unfold sT. rewrite Er. f_equal. rewrite <-Sr. lia. }
-  rewrite EN in O1. apply (ru_back R _ _ (Rounds_trans _ _ _ O1 Rr)). unfold sT. rewrite Hj.
+  unfold sT. rewrite Hj.
     change (Z.to_nat 3) with 3%nat.
   set (N' := Z.to_nat (sm r' + 3 - 1)). clearbody N'.
   assert (Er2 : NL r' = (natB (y_f y) + 1)%nat :: (nU ++ NL D1) ++ NL (qa ++ qb ++ [F]) ++ NL lr).

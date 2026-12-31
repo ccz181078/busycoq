@@ -119,7 +119,7 @@ Proof.
     destruct (pow_S Q ltac:(lia)) as [_ P2].
     eapply (IH _ _ _ _ _ (A*A)%O (B * pw φ (if b then 1 else 0) * (B * pw φ (if b then 1 else 0)))%O) in
       E' as (P & P' & S1 & S2);
-      vals;
+      rewrite ?badd_ok, ?bsr_ok in *; vals;
       [|lia|apply shr_0; lia|pose proof (shr_0 _ 1 I2); lia|apply shr_0; nia
        |pose proof (shr_0 _ (Q+1) (Z.square_nonneg (val h))); lia|nn|nn| | | |].
     + set (s := (if b then 1 else 0)%nat) in *.

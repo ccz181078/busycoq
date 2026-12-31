@@ -19,25 +19,27 @@ Proof.
   assert (Et : let '(m,a,b,j,r,s) := t in (m,val a,val b,val j,map val r,val s) = (3,6,11,1,xr x4,13283)).
   { vm_compute in E. apply some_inj in E. subst t. vm_compute. reflexivity. }
   destruct t as [ [ [ [ [m a] b] j] r] s]. injection Et as -> Ea Eb Ej Er Es.
-  pose proof (fun G => proj2 (@xiter G 4 _ _ I E)) as X. cbn [XD] in X. rewrite Ej, Er in X. cbn [map] in X.
+  destruct (xiter 4 _ _ I E) as [_ X]. cbn [XD] in X. rewrite Ej, Er in X. cbn [map] in X.
     rewrite !bz_ok in X.
-  apply DT_rounds in X. constructor; cbn [x4 xm x0 x1 xj xS]; vals; try reflexivity; try lia; [exact X|].
+  constructor; cbn [x4 xm x0 x1 xj xS]; vals; try reflexivity; try lia;
+    [intro D; exact (proj1 (DT_dead 0 2 [1;3;6]) (X D))|].
   unfold xr, x4. cbn [xF xA xB map pcs flat_map rev List.app pcl]. vals. pzs.
 Qed.
 
 (** ** The state after a reading *)
+#[local] Instance any_reader : Reader. Proof. exists false (fun _ _ _ => True); trivial. Qed.
 Lemma Bl_nat f n lo hi e a : 0 <= lo -> 0 <= hi -> 0 <= e -> fz f = Z.of_nat n ->
   (n * 2^Z.to_nat e * Z.to_nat lo <= a)%nat -> (a <= n * 2^Z.to_nat e * Z.to_nat hi)%nat -> Bl lo hi f e (Z.of_nat a).
 Proof.
   intros H0 H1 H2 E A B. unfold Bl. rewrite E, <-(two_nat e H2). apply Nat2Z.inj_le in A, B.
   rewrite !Nat2Z.inj_mul in A, B. rewrite !Z2Nat.id in A, B by assumption. now split.
 Qed.
-Lemma mid_core s0 m0 j0 m x e lo hi e2 l R us : Rounds s0 (sT m0 j0 (l++R)) -> 0 <= m0 -> 1 <= j0 -> pz (l++R) ->
+Lemma mid_core s0 m0 j0 m x e lo hi e2 l R us : (DT m0 j0 (l++R) -> Dead s0) -> 0 <= m0 -> 1 <= j0 -> pz (l++R) ->
   EvOk 0 [] m0 j0 l m x e us -> let S := sm (l++R) in let a0 := j0 + V (m0+1) + sm l + Z.of_nat (length l) in
   Z.odd (S + j0 + V m0 + V (m0+1)) = true -> 1000*1000*10 * (a0 + 1) <= S -> 0 <= lo -> 0 <= hi -> 0 <= e2 ->
   2^e2 * lo + 1000 * (x + V (m+1) + 1) <= S -> S + 1000 * (x + V (m+1) + 1) <= 2^e2 * hi ->
-  exists w N, let T := sum (NL R ++ w) in Rounds s0 (Z.to_nat m, Z.to_nat x, NL R ++ w,
-    N) /\ Tied (Z.to_nat m) (Z.to_nat x) T N /\
+  exists w N, let T := sum (NL R ++ w) in (Dead (Z.to_nat m, Z.to_nat x, NL R ++ w, N) -> Dead s0) /\
+    Tied (Z.to_nat m) (Z.to_nat x) T N /\
     Z.of_nat (length w) = x + V (m+1) - a0 /\ Bl lo hi F1 (e2 + e) (Z.of_nat T) /\
     (forall b, Half b (Z.to_nat S) -> Ch (Ev (Z.to_nat lo) (Z.to_nat hi) (Z.to_nat e2) (NL us)) 0 b w T) /\ Gw (1024 *
       Z.to_nat S) w.
@@ -64,7 +66,7 @@ Proof.
   specialize (P1 _ _ _ _ (le_n _) Z0). assert (B1 : (1000*1000*10 * Z.to_nat (a0+1) <= Sn)%nat) by lia.
   specialize (fun b => P3 B1 _ _ _ _ (le_n _) Z0 b). destruct (P4 ltac:(lia) B1) as [_ P5].
   replace (Z.to_nat S) with Sn by lia. exists w, N. cbv zeta. split.
-  { eapply Rounds_trans; [exact R0|]. unfold sT. rewrite map_app. exact r1. }
+  { intro D. apply R0, DT_dead. unfold sT. rewrite map_app. exact (dead_back _ _ r1 D). }
   split; [exact t1|]. split; [change (sum []) with O in A1; cbn [length] in A1; lia|]. split.
   { destruct P1 as [Q1 Q2]. replace (Z.to_nat e2 + d)%nat with (Z.to_nat (e2+e)) in * by (clear - Ed He2; lia).
     apply (Bl_nat F1 1); try assumption; [clear - Ed He2; lia|reflexivity| |]; rewrite Nat.mul_1_l; clear - Q1 Q2; lia.
@@ -109,7 +111,7 @@ Record Mid1 := { y_m : Z; y_x : BZ; y_6 : BZ; y_7 : BZ; y_f : BZ; y_9 : BZ; y_u 
 Definition y_c y := NL (climbL (val (y_u y)) (val (y_w y)) (Z.to_nat (y_k y)) (val (y_S y)) (val (y_j y))).
 Definition y_r y w := natB (y_6 y) :: natB (y_7 y) :: natB (y_f y) :: natB (y_9 y) :: y_c y ++ w.
 Record Mid1_ok y s w N : Prop := {
-  o_rounds : Rounds s (Z.to_nat (y_m y), natB (y_x y), y_r y w, N);
+  o_dead : Dead (Z.to_nat (y_m y), natB (y_x y), y_r y w, N) -> Dead s;
   o_tied : Tied (Z.to_nat (y_m y)) (natB (y_x y)) (sum (y_r y w)) N;
   o_len : Z.of_nat (length w) = val (y_n y);
   o_size : Bl (y_lo y) (y_hi y) F1 (y_e2 y + val (y_e y)) (Z.of_nat (sum (y_r y w)));
@@ -190,7 +192,7 @@ Proof.
   destruct (readC _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _) as [ [ [ [ [m [v0 v1] ] x'] e] us]|] eqn:RC;
     [|discriminate K].
   assert (OC : forall Rr:Reader, Ok C lo0 (lo0+3)) by (intro Rr; refine (mkCon_ok _ _ _ _ _ _ _ EC); discriminate).
-  pose proof (oD _ _ _ (OC (goal_reader (to s)))) as D.
+  pose proof (oD _ _ _ (OC any_reader)) as D.
   destruct (ofC_ok C W0 D) as [CV D2].
   destruct (_ && _) eqn:K1 in K; [|discriminate K]. apply some_inj in K.
   assert (Eps : pcs ps = (pcs (firstn i1 ps) ++ [val (cb1 u0 s0 j0)]) ++ (val (cb2 w0 s0 j0) :: pcs (firstn i3 ps') ++
@@ -238,7 +240,8 @@ Proof.
     now rewrite app_nil_r. }
   assert (In1 : forall c, In c (NL (pcs R)) -> (c <= Z.to_nat S1)%nat).
   { intros c Hc. apply in_sum in Hc. pose proof (list_sum_len _ HR). lia. }
-  rewrite ER in *. change (Rounds s (Z.to_nat m, natB x', y_r y w4, N)) in Q1. change (_ ++ w4) with (y_r y w4) in *.
+  rewrite ER in *. change (Dead (Z.to_nat m, natB x', y_r y w4, N) -> Dead s) in Q1.
+    change (_ ++ w4) with (y_r y w4) in *.
   rewrite <-K in *. constructor; cbn [y_m y_x y_n y_lo y_hi y_e2 y_e y_us y_f y_9 y_T] in *; try assumption.
   - vals. fold S1. lia.
   - exists O. split; [apply t43; unfold Near; lia|]. split; [discriminate|].
